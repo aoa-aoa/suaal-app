@@ -1,0 +1,4802 @@
+[
+ {
+  "id": "nuh1",
+  "chapter": "nuh",
+  "stars": 1,
+  "text": "What did Allah tell Nuh to build?",
+  "options": [
+   "A wall",
+   "The Ark",
+   "A tower"
+  ],
+  "answer": 1,
+  "why": "Allah told him to build it under His watch.",
+  "source": "Qur'an 11:37",
+  "about": "Nuh"
+ },
+ {
+  "id": "nuh2",
+  "chapter": "nuh",
+  "stars": 1,
+  "text": "How long did Nuh stay among his people?",
+  "options": [
+   "500 years",
+   "950 years",
+   "100 years"
+  ],
+  "answer": 1,
+  "why": "The Qur'an says a thousand years less fifty.",
+  "source": "Qur'an 29:14",
+  "about": "Nuh"
+ },
+ {
+  "id": "nuh3",
+  "chapter": "nuh",
+  "stars": 2,
+  "text": "Where did the Ark come to rest?",
+  "options": [
+   "Mount Uhud",
+   "Tuwa",
+   "al-Judi"
+  ],
+  "answer": 2,
+  "why": "The earth was told to swallow its water, and the Ark settled on al-Judi.",
+  "source": "Qur'an 11:44",
+  "about": "Nuh"
+ },
+ {
+  "id": "nuh4",
+  "chapter": "nuh",
+  "stars": 2,
+  "text": "Wadd, Suwa' and Yaghuth were first the names of what?",
+  "options": [
+   "Kings of Egypt",
+   "Righteous men",
+   "Rivers"
+  ],
+  "answer": 1,
+  "why": "Statues were made to remember them, and later people worshipped them.",
+  "source": "Bukhari 4920",
+  "about": "Nuh"
+ },
+ {
+  "id": "nuh5",
+  "chapter": "nuh",
+  "stars": 2,
+  "text": "What did Nuh's people do so that they would not hear him?",
+  "options": [
+   "Left the city",
+   "Put their fingers in their ears",
+   "Shouted poems"
+  ],
+  "answer": 1,
+  "why": "They also covered themselves with their clothes.",
+  "source": "Qur'an 71:7",
+  "about": "Nuh"
+ },
+ {
+  "id": "nuh6",
+  "chapter": "nuh",
+  "stars": 2,
+  "text": "What did Nuh take on board from every kind?",
+  "options": [
+   "Seven",
+   "One",
+   "A pair"
+  ],
+  "answer": 2,
+  "why": "He was told to take a pair of every kind.",
+  "source": "Qur'an 11:40",
+  "about": "Nuh"
+ },
+ {
+  "id": "nuh7",
+  "chapter": "nuh",
+  "stars": 2,
+  "text": "What did Nuh's son say would protect him from the water?",
+  "options": [
+   "A mountain",
+   "A boat of his own",
+   "A palace"
+  ],
+  "answer": 0,
+  "why": "Nuh told him that nothing could protect anyone that day except the mercy of Allah.",
+  "source": "Qur'an 11:43",
+  "about": "Nuh"
+ },
+ {
+  "id": "nuh8",
+  "chapter": "nuh",
+  "stars": 3,
+  "text": "What did Nuh's people want him to do with the poor believers?",
+  "options": [
+   "Teach them to read",
+   "Give them gold",
+   "Send them away"
+  ],
+  "answer": 2,
+  "why": "He refused to drive away anyone who believed.",
+  "source": "Qur'an 11:29",
+  "about": "Nuh"
+ },
+ {
+  "id": "nuh9",
+  "chapter": "nuh",
+  "stars": 3,
+  "text": "What will people call Nuh when they come to him on the Day of Judgement?",
+  "options": [
+   "The builder",
+   "The father of prophets",
+   "The first messenger to the people of the earth"
+  ],
+  "answer": 2,
+  "why": "They will also say that Allah called him a grateful servant.",
+  "source": "Bukhari 3340",
+  "about": "Nuh"
+ },
+ {
+  "id": "nuh10",
+  "chapter": "nuh",
+  "stars": 3,
+  "text": "Who will bear witness that Nuh delivered the message?",
+  "options": [
+   "The angels of the sea",
+   "The people of Makkah",
+   "Muhammad ﷺ and his nation"
+  ],
+  "answer": 2,
+  "why": "His own people will deny it, and we will be asked to speak for him.",
+  "source": "Bukhari 3339",
+  "about": "Nuh"
+ },
+ {
+  "id": "ibrahim1",
+  "chapter": "ibrahim",
+  "stars": 1,
+  "text": "What did Allah make the fire for Ibrahim?",
+  "options": [
+   "Smaller",
+   "Far away",
+   "Cool and safe"
+  ],
+  "answer": 2,
+  "why": "Allah commanded it to be coolness and safety for him.",
+  "source": "Qur'an 21:69",
+  "about": "Ibrahim"
+ },
+ {
+  "id": "ibrahim2",
+  "chapter": "ibrahim",
+  "stars": 1,
+  "text": "Who helped Ibrahim raise the foundations of the Kaaba?",
+  "options": [
+   "Isma'il",
+   "Yusuf",
+   "Lut"
+  ],
+  "answer": 0,
+  "why": "They built it together, asking Allah to accept it.",
+  "source": "Qur'an 2:127",
+  "about": "Ibrahim"
+ },
+ {
+  "id": "ibrahim3",
+  "chapter": "ibrahim",
+  "stars": 1,
+  "text": "Which idol did Ibrahim leave standing?",
+  "options": [
+   "The smallest",
+   "The golden one",
+   "The largest"
+  ],
+  "answer": 2,
+  "why": "He told his people to ask it what had happened.",
+  "source": "Qur'an 21:58",
+  "about": "Ibrahim"
+ },
+ {
+  "id": "ibrahim4",
+  "chapter": "ibrahim",
+  "stars": 2,
+  "text": "What did Ibrahim say as he was thrown into the fire?",
+  "options": [
+   "Save me, my people",
+   "I am leaving",
+   "Allah is enough for us"
+  ],
+  "answer": 2,
+  "why": "He said that Allah is the best One to trust.",
+  "source": "Bukhari 4563",
+  "about": "Ibrahim"
+ },
+ {
+  "id": "ibrahim5",
+  "chapter": "ibrahim",
+  "stars": 2,
+  "text": "Between which two hills did Hajar run?",
+  "options": [
+   "Safa and Marwah",
+   "Hira' and Thawr",
+   "Uhud and Thawr"
+  ],
+  "answer": 0,
+  "why": "She was looking for help, and pilgrims still walk there.",
+  "source": "Bukhari 3364",
+  "about": "Ibrahim"
+ },
+ {
+  "id": "ibrahim6",
+  "chapter": "ibrahim",
+  "stars": 2,
+  "text": "What is the name of the water that came up for Hajar?",
+  "options": [
+   "Rumah",
+   "Kawthar",
+   "Zamzam"
+  ],
+  "answer": 2,
+  "why": "An angel dug at the ground and the water flowed.",
+  "source": "Bukhari 3364",
+  "about": "Ibrahim"
+ },
+ {
+  "id": "ibrahim7",
+  "chapter": "ibrahim",
+  "stars": 2,
+  "text": "What did Ibrahim ask the king to do?",
+  "options": [
+   "Bring the sun from the west",
+   "Stop the rain",
+   "Move a mountain"
+  ],
+  "answer": 0,
+  "why": "The king had no answer.",
+  "source": "Qur'an 2:258",
+  "about": "Ibrahim"
+ },
+ {
+  "id": "ibrahim8",
+  "chapter": "ibrahim",
+  "stars": 3,
+  "text": "Which things in the sky did Ibrahim point to?",
+  "options": [
+   "Rain, thunder and cloud",
+   "A star, the moon and the sun",
+   "Only the moon"
+  ],
+  "answer": 1,
+  "why": "Each one set, so none of them could be a lord.",
+  "source": "Qur'an 6:76-78",
+  "about": "Ibrahim"
+ },
+ {
+  "id": "ibrahim9",
+  "chapter": "ibrahim",
+  "stars": 3,
+  "text": "How many birds was Ibrahim told to take?",
+  "options": [
+   "Two",
+   "Seven",
+   "Four"
+  ],
+  "answer": 2,
+  "why": "Allah showed him how He gives life to the dead.",
+  "source": "Qur'an 2:260",
+  "about": "Ibrahim"
+ },
+ {
+  "id": "ibrahim10",
+  "chapter": "ibrahim",
+  "stars": 3,
+  "text": "What title did Allah give Ibrahim?",
+  "options": [
+   "The one with two lights",
+   "A close friend of Allah",
+   "The grateful king"
+  ],
+  "answer": 1,
+  "why": "Allah took Ibrahim as a close friend.",
+  "source": "Qur'an 4:125",
+  "about": "Ibrahim"
+ },
+ {
+  "id": "musa1",
+  "chapter": "musa",
+  "stars": 1,
+  "text": "Where did Musa's mother place him to save him?",
+  "options": [
+   "In a cave",
+   "In the river",
+   "In a well"
+  ],
+  "answer": 1,
+  "why": "Allah promised to return him to her.",
+  "source": "Qur'an 28:7",
+  "about": "Musa"
+ },
+ {
+  "id": "musa2",
+  "chapter": "musa",
+  "stars": 1,
+  "text": "What did Musa's staff become?",
+  "options": [
+   "A tree",
+   "A moving serpent",
+   "A river"
+  ],
+  "answer": 1,
+  "why": "It happened when he threw it down in the valley of Tuwa.",
+  "source": "Qur'an 20:20",
+  "about": "Musa"
+ },
+ {
+  "id": "musa3",
+  "chapter": "musa",
+  "stars": 1,
+  "text": "Whom did Musa ask Allah to give him as a helper?",
+  "options": [
+   "His father",
+   "His brother Harun",
+   "Yusha'"
+  ],
+  "answer": 1,
+  "why": "He asked for Harun by name.",
+  "source": "Qur'an 20:29-30",
+  "about": "Musa"
+ },
+ {
+  "id": "musa4",
+  "chapter": "musa",
+  "stars": 2,
+  "text": "How were Musa and Harun told to speak to Pharaoh?",
+  "options": [
+   "Gently",
+   "In secret",
+   "Loudly"
+  ],
+  "answer": 0,
+  "why": "So that he might take heed.",
+  "source": "Qur'an 20:44",
+  "about": "Musa"
+ },
+ {
+  "id": "musa5",
+  "chapter": "musa",
+  "stars": 2,
+  "text": "What did Pharaoh's magicians do when they saw the truth?",
+  "options": [
+   "Fell down in prostration",
+   "Asked for more money",
+   "Ran away"
+  ],
+  "answer": 0,
+  "why": "They declared their faith, even under threat of death.",
+  "source": "Qur'an 20:70",
+  "about": "Musa"
+ },
+ {
+  "id": "musa6",
+  "chapter": "musa",
+  "stars": 2,
+  "text": "What did Musa say when his people thought they were caught?",
+  "options": [
+   "My Lord is with me, He will guide me",
+   "Turn back",
+   "Fight them"
+  ],
+  "answer": 0,
+  "why": "Then he struck the sea with his staff and it split.",
+  "source": "Qur'an 26:62",
+  "about": "Musa"
+ },
+ {
+  "id": "musa7",
+  "chapter": "musa",
+  "stars": 2,
+  "text": "How many springs flowed from the rock?",
+  "options": [
+   "Twelve",
+   "Three",
+   "Seven"
+  ],
+  "answer": 0,
+  "why": "One for each tribe.",
+  "source": "Qur'an 2:60",
+  "about": "Musa"
+ },
+ {
+  "id": "musa8",
+  "chapter": "musa",
+  "stars": 2,
+  "text": "On which day did Allah save Musa from Pharaoh?",
+  "options": [
+   "Friday",
+   "The first of Ramadan",
+   "'Ashura"
+  ],
+  "answer": 2,
+  "why": "The Prophet ﷺ fasted it and told the Muslims to fast it.",
+  "source": "Bukhari 2004",
+  "about": "Musa"
+ },
+ {
+  "id": "musa9",
+  "chapter": "musa",
+  "stars": 3,
+  "text": "To which place did Musa go when he left Egypt?",
+  "options": [
+   "Makkah",
+   "Madyan",
+   "Nineveh"
+  ],
+  "answer": 1,
+  "why": "He watered the flock of two women there.",
+  "source": "Qur'an 28:22-24",
+  "about": "Musa"
+ },
+ {
+  "id": "musa10",
+  "chapter": "musa",
+  "stars": 3,
+  "text": "Who did Musa travel to learn from?",
+  "options": [
+   "Dawud",
+   "Shu'ayb",
+   "al-Khidr"
+  ],
+  "answer": 2,
+  "why": "Allah had given him knowledge that Musa did not have.",
+  "source": "Bukhari 3401",
+  "about": "Musa"
+ },
+ {
+  "id": "isa1",
+  "chapter": "isa",
+  "stars": 1,
+  "text": "Who was the mother of 'Isa?",
+  "options": [
+   "Maryam",
+   "Hajar",
+   "Asiyah"
+  ],
+  "answer": 0,
+  "why": "An angel brought her the news of a pure son.",
+  "source": "Qur'an 19:19",
+  "about": "'Isa"
+ },
+ {
+  "id": "isa2",
+  "chapter": "isa",
+  "stars": 1,
+  "text": "Where did 'Isa first speak?",
+  "options": [
+   "In the cradle",
+   "In a boat",
+   "On a mountain"
+  ],
+  "answer": 0,
+  "why": "He said that he was the servant of Allah.",
+  "source": "Qur'an 19:29-30",
+  "about": "'Isa"
+ },
+ {
+  "id": "isa3",
+  "chapter": "isa",
+  "stars": 2,
+  "text": "What fell when Maryam shook the tree?",
+  "options": [
+   "Olives",
+   "Fresh dates",
+   "Figs"
+  ],
+  "answer": 1,
+  "why": "There was also a stream beneath her.",
+  "source": "Qur'an 19:24-25",
+  "about": "'Isa"
+ },
+ {
+  "id": "isa4",
+  "chapter": "isa",
+  "stars": 2,
+  "text": "Who looked after Maryam as she grew up?",
+  "options": [
+   "'Imran's brother",
+   "Yahya",
+   "Zakariyya"
+  ],
+  "answer": 2,
+  "why": "He used to find food with her, provided by Allah.",
+  "source": "Qur'an 3:37",
+  "about": "'Isa"
+ },
+ {
+  "id": "isa5",
+  "chapter": "isa",
+  "stars": 2,
+  "text": "What did 'Isa shape from clay, by Allah's permission?",
+  "options": [
+   "A lamp",
+   "A boat",
+   "A bird"
+  ],
+  "answer": 2,
+  "why": "He breathed into it and it became a bird.",
+  "source": "Qur'an 3:49",
+  "about": "'Isa"
+ },
+ {
+  "id": "isa6",
+  "chapter": "isa",
+  "stars": 2,
+  "text": "What did the disciples ask 'Isa for?",
+  "options": [
+   "A sign in the moon",
+   "A kingdom",
+   "A table of food from heaven"
+  ],
+  "answer": 2,
+  "why": "They wanted their hearts to be at rest.",
+  "source": "Qur'an 5:112-113",
+  "about": "'Isa"
+ },
+ {
+  "id": "isa7",
+  "chapter": "isa",
+  "stars": 2,
+  "text": "What happened to 'Isa when his enemies plotted against him?",
+  "options": [
+   "He went to Egypt",
+   "Allah raised him up",
+   "He was crucified"
+  ],
+  "answer": 1,
+  "why": "They did not kill him or crucify him.",
+  "source": "Qur'an 4:157-158",
+  "about": "'Isa"
+ },
+ {
+  "id": "isa8",
+  "chapter": "isa",
+  "stars": 3,
+  "text": "By what name did 'Isa foretell the messenger after him?",
+  "options": [
+   "Idris",
+   "Ahmad",
+   "Yahya"
+  ],
+  "answer": 1,
+  "why": "It is another name of the Prophet Muhammad ﷺ.",
+  "source": "Qur'an 61:6",
+  "about": "'Isa"
+ },
+ {
+  "id": "isa9",
+  "chapter": "isa",
+  "stars": 3,
+  "text": "How many prophets were there between 'Isa and Muhammad ﷺ?",
+  "options": [
+   "None",
+   "Three",
+   "Ten"
+  ],
+  "answer": 0,
+  "why": "The Prophet ﷺ said that he was the closest of people to 'Isa.",
+  "source": "Bukhari 3442",
+  "about": "'Isa"
+ },
+ {
+  "id": "isa10",
+  "chapter": "isa",
+  "stars": 3,
+  "text": "What will 'Isa do when he returns?",
+  "options": [
+   "Judge with justice",
+   "Bring a new religion",
+   "Build a new mosque in Egypt"
+  ],
+  "answer": 0,
+  "why": "Wealth will be so plentiful that nobody will accept it.",
+  "source": "Bukhari 3448",
+  "about": "'Isa"
+ },
+ {
+  "id": "revelation1",
+  "chapter": "revelation",
+  "stars": 1,
+  "text": "In which cave did the first revelation come?",
+  "options": [
+   "Hira'",
+   "Thawr",
+   "Uhud"
+  ],
+  "answer": 0,
+  "why": "He used to worship alone there.",
+  "source": "Bukhari 3",
+  "about": "Muhammad ﷺ"
+ },
+ {
+  "id": "revelation2",
+  "chapter": "revelation",
+  "stars": 1,
+  "text": "What was the first word revealed?",
+  "options": [
+   "Read",
+   "Pray",
+   "Rise"
+  ],
+  "answer": 0,
+  "why": "The first ayahs revealed were from Surah al-'Alaq.",
+  "source": "Qur'an 96:1; Bukhari 3",
+  "about": "Muhammad ﷺ"
+ },
+ {
+  "id": "revelation3",
+  "chapter": "revelation",
+  "stars": 1,
+  "text": "Who comforted the Prophet ﷺ when he came home?",
+  "options": [
+   "Fatimah",
+   "Hafsah",
+   "Khadijah"
+  ],
+  "answer": 2,
+  "why": "She told him that Allah would never disgrace him.",
+  "source": "Bukhari 3",
+  "about": "Muhammad ﷺ"
+ },
+ {
+  "id": "revelation4",
+  "chapter": "revelation",
+  "stars": 2,
+  "text": "Who recognised that this was the angel who came to Musa?",
+  "options": [
+   "Waraqah ibn Nawfal",
+   "Abu Bakr",
+   "Abu Talib"
+  ],
+  "answer": 0,
+  "why": "He was Khadijah's cousin and knew the earlier scriptures.",
+  "source": "Bukhari 3",
+  "about": "Muhammad ﷺ"
+ },
+ {
+  "id": "revelation5",
+  "chapter": "revelation",
+  "stars": 2,
+  "text": "How old was the Prophet ﷺ when revelation came?",
+  "options": [
+   "Twenty-five",
+   "Forty",
+   "Sixty"
+  ],
+  "answer": 1,
+  "why": "He then stayed in Makkah for thirteen years.",
+  "source": "Bukhari 3851",
+  "about": "Muhammad ﷺ"
+ },
+ {
+  "id": "revelation6",
+  "chapter": "revelation",
+  "stars": 2,
+  "text": "In which month was the Qur'an sent down?",
+  "options": [
+   "Rajab",
+   "Muharram",
+   "Ramadan"
+  ],
+  "answer": 2,
+  "why": "Allah names it in the Qur'an.",
+  "source": "Qur'an 2:185",
+  "about": "Muhammad ﷺ"
+ },
+ {
+  "id": "revelation7",
+  "chapter": "revelation",
+  "stars": 2,
+  "text": "Which hill did he climb to warn his people?",
+  "options": [
+   "Safa",
+   "Marwah",
+   "Uhud"
+  ],
+  "answer": 0,
+  "why": "They said that they had only known him to tell the truth.",
+  "source": "Bukhari 4770",
+  "about": "Muhammad ﷺ"
+ },
+ {
+  "id": "revelation8",
+  "chapter": "revelation",
+  "stars": 2,
+  "text": "What work did he do when he was young?",
+  "options": [
+   "He was a shepherd",
+   "He was a farmer",
+   "He was a blacksmith"
+  ],
+  "answer": 0,
+  "why": "He said that every prophet had been a shepherd.",
+  "source": "Bukhari 2262",
+  "about": "Muhammad ﷺ"
+ },
+ {
+  "id": "revelation9",
+  "chapter": "revelation",
+  "stars": 3,
+  "text": "What did revelation sometimes sound like?",
+  "options": [
+   "The ringing of a bell",
+   "Falling water",
+   "A strong wind"
+  ],
+  "answer": 0,
+  "why": "That was the hardest kind for him.",
+  "source": "Bukhari 2",
+  "about": "Muhammad ﷺ"
+ },
+ {
+  "id": "revelation10",
+  "chapter": "revelation",
+  "stars": 3,
+  "text": "How many daily prayers were first given on the Night Journey?",
+  "options": [
+   "Seven",
+   "Ten",
+   "Fifty"
+  ],
+  "answer": 2,
+  "why": "They were reduced to five, with the reward of fifty.",
+  "source": "Bukhari 349",
+  "about": "Muhammad ﷺ"
+ },
+ {
+  "id": "hijrah1",
+  "chapter": "hijrah",
+  "stars": 1,
+  "text": "Who went with the Prophet ﷺ on the Hijrah?",
+  "options": [
+   "'Ali",
+   "Abu Bakr",
+   "'Umar"
+  ],
+  "answer": 1,
+  "why": "He had prepared two camels for the journey.",
+  "source": "Bukhari 3905",
+  "about": "The Hijrah"
+ },
+ {
+  "id": "hijrah2",
+  "chapter": "hijrah",
+  "stars": 1,
+  "text": "In which cave did they hide?",
+  "options": [
+   "Hira'",
+   "Thawr",
+   "al-Khayf"
+  ],
+  "answer": 1,
+  "why": "They stayed there for three nights.",
+  "source": "Bukhari 3905",
+  "about": "The Hijrah"
+ },
+ {
+  "id": "hijrah3",
+  "chapter": "hijrah",
+  "stars": 1,
+  "text": "What did the Prophet ﷺ tell Abu Bakr in the cave?",
+  "options": [
+   "We must go back",
+   "Do not grieve, Allah is with us",
+   "Be silent"
+  ],
+  "answer": 1,
+  "why": "Allah mentions it in the Qur'an.",
+  "source": "Qur'an 9:40",
+  "about": "The Hijrah"
+ },
+ {
+  "id": "hijrah4",
+  "chapter": "hijrah",
+  "stars": 2,
+  "text": "What did Asma' tear to tie up the food?",
+  "options": [
+   "Her tent",
+   "Her cloak",
+   "Her belt"
+  ],
+  "answer": 2,
+  "why": "She became known as the one with the belt.",
+  "source": "Bukhari 3905",
+  "about": "The Hijrah"
+ },
+ {
+  "id": "hijrah5",
+  "chapter": "hijrah",
+  "stars": 2,
+  "text": "Who chased them on a horse?",
+  "options": [
+   "Abu Jahl",
+   "Umayyah",
+   "Suraqah"
+  ],
+  "answer": 2,
+  "why": "His horse's legs sank into the ground.",
+  "source": "Bukhari 3906",
+  "about": "The Hijrah"
+ },
+ {
+  "id": "hijrah6",
+  "chapter": "hijrah",
+  "stars": 2,
+  "text": "How was the place of the Prophet's ﷺ mosque chosen?",
+  "options": [
+   "His camel knelt there",
+   "It was the highest hill",
+   "By drawing lots"
+  ],
+  "answer": 0,
+  "why": "It belonged to two orphans, and he bought it from them.",
+  "source": "Bukhari 3906",
+  "about": "The Hijrah"
+ },
+ {
+  "id": "hijrah7",
+  "chapter": "hijrah",
+  "stars": 2,
+  "text": "Who brought them news of Makkah each night?",
+  "options": [
+   "Zayd",
+   "'Abdullah, the son of Abu Bakr",
+   "Bilal"
+  ],
+  "answer": 1,
+  "why": "He was back in Makkah by dawn so that nobody noticed.",
+  "source": "Bukhari 3905",
+  "about": "The Hijrah"
+ },
+ {
+  "id": "hijrah8",
+  "chapter": "hijrah",
+  "stars": 3,
+  "text": "How did 'Amir ibn Fuhayrah help them?",
+  "options": [
+   "He guarded the door",
+   "He built a boat",
+   "He brought sheep so they had milk"
+  ],
+  "answer": 2,
+  "why": "He brought his sheep past every evening.",
+  "source": "Bukhari 3905",
+  "about": "The Hijrah"
+ },
+ {
+  "id": "hijrah9",
+  "chapter": "hijrah",
+  "stars": 3,
+  "text": "What did Abu Bakr call the Prophet ﷺ when people asked who he was?",
+  "options": [
+   "A man showing me the way",
+   "A trader",
+   "My brother"
+  ],
+  "answer": 0,
+  "why": "They thought that he meant the road.",
+  "source": "Bukhari 3911",
+  "about": "The Hijrah"
+ },
+ {
+  "id": "hijrah10",
+  "chapter": "hijrah",
+  "stars": 3,
+  "text": "What does the Islamic calendar count from?",
+  "options": [
+   "The conquest of Makkah",
+   "The first revelation",
+   "The Hijrah"
+  ],
+  "answer": 2,
+  "why": "The Companions chose his arrival in Madinah.",
+  "source": "Bukhari 3934",
+  "about": null
+ },
+ {
+  "id": "badr1",
+  "chapter": "badr",
+  "stars": 1,
+  "text": "About how many Muslims were at Badr?",
+  "options": [
+   "Just over 310",
+   "About 1,000",
+   "About 3,000"
+  ],
+  "answer": 0,
+  "why": "The same number as those who crossed the river with Talut.",
+  "source": "Bukhari 3957",
+  "about": "Badr"
+ },
+ {
+  "id": "badr2",
+  "chapter": "badr",
+  "stars": 1,
+  "text": "About how many were in the army of Quraysh?",
+  "options": [
+   "1,000",
+   "300",
+   "10,000"
+  ],
+  "answer": 0,
+  "why": "About three times the number of Muslims.",
+  "source": "Muslim 1763",
+  "about": "Badr"
+ },
+ {
+  "id": "badr3",
+  "chapter": "badr",
+  "stars": 2,
+  "text": "What were the Muslims hoping to meet when they set out?",
+  "options": [
+   "A caravan",
+   "A group of pilgrims",
+   "An army"
+  ],
+  "answer": 0,
+  "why": "Allah had promised them one of the two groups.",
+  "source": "Qur'an 8:7",
+  "about": "Badr"
+ },
+ {
+  "id": "badr4",
+  "chapter": "badr",
+  "stars": 2,
+  "text": "What fell from the Prophet ﷺ while he made dua?",
+  "options": [
+   "His ring",
+   "His sword",
+   "His cloak"
+  ],
+  "answer": 2,
+  "why": "Abu Bakr put it back on his shoulders.",
+  "source": "Muslim 1763",
+  "about": "Badr"
+ },
+ {
+  "id": "badr5",
+  "chapter": "badr",
+  "stars": 2,
+  "text": "Whom did two young Ansari boys want to find?",
+  "options": [
+   "Abu Lahab",
+   "Suraqah",
+   "Abu Jahl"
+  ],
+  "answer": 2,
+  "why": "They had heard that he insulted the Prophet ﷺ.",
+  "source": "Bukhari 3141",
+  "about": "Badr"
+ },
+ {
+  "id": "badr6",
+  "chapter": "badr",
+  "stars": 2,
+  "text": "Whom did Allah send to support the believers?",
+  "options": [
+   "The jinn",
+   "Another tribe",
+   "Angels"
+  ],
+  "answer": 2,
+  "why": "They asked their Lord for help and He answered.",
+  "source": "Qur'an 8:9",
+  "about": "Badr"
+ },
+ {
+  "id": "badr7",
+  "chapter": "badr",
+  "stars": 2,
+  "text": "What came down the night before to make their feet firm?",
+  "options": [
+   "Snow",
+   "Rain",
+   "A cloud of dust"
+  ],
+  "answer": 1,
+  "why": "Allah also gave them a calm sleep.",
+  "source": "Qur'an 8:11",
+  "about": "Badr"
+ },
+ {
+  "id": "badr8",
+  "chapter": "badr",
+  "stars": 3,
+  "text": "Who said that they would fight on his right, left, front and back?",
+  "options": [
+   "Bilal",
+   "Talhah",
+   "al-Miqdad"
+  ],
+  "answer": 2,
+  "why": "The face of the Prophet ﷺ lit up with happiness.",
+  "source": "Bukhari 3952",
+  "about": "Badr"
+ },
+ {
+  "id": "badr9",
+  "chapter": "badr",
+  "stars": 3,
+  "text": "Who were the three who stepped forward first?",
+  "options": [
+   "Abu Bakr, 'Umar and 'Uthman",
+   "Hamzah, 'Ali and 'Ubaydah",
+   "Sa'd, Talhah and Bilal"
+  ],
+  "answer": 1,
+  "why": "A verse was revealed about the two groups.",
+  "source": "Bukhari 3965",
+  "about": "Badr"
+ },
+ {
+  "id": "badr10",
+  "chapter": "badr",
+  "stars": 3,
+  "text": "Where is Harithah, who was killed by a stray arrow?",
+  "options": [
+   "In al-Firdaws",
+   "In al-Baqi'",
+   "In Makkah"
+  ],
+  "answer": 0,
+  "why": "The Prophet ﷺ told his mother that it is the highest garden.",
+  "source": "Bukhari 3982",
+  "about": "Badr"
+ },
+ {
+  "id": "trench1",
+  "chapter": "trench",
+  "stars": 1,
+  "text": "What did the Muslims dig to defend Madinah?",
+  "options": [
+   "A tunnel",
+   "A well",
+   "A trench"
+  ],
+  "answer": 2,
+  "why": "They dug it on cold mornings, tired and hungry.",
+  "source": "Bukhari 4099",
+  "about": null
+ },
+ {
+  "id": "trench2",
+  "chapter": "trench",
+  "stars": 1,
+  "text": "What did the Prophet ﷺ carry during the work?",
+  "options": [
+   "Earth",
+   "Palm trunks",
+   "Water jars"
+  ],
+  "answer": 0,
+  "why": "He carried it until dust covered him.",
+  "source": "Bukhari 4104",
+  "about": "The Trench"
+ },
+ {
+  "id": "trench3",
+  "chapter": "trench",
+  "stars": 2,
+  "text": "What did the Prophet ﷺ tie to his stomach?",
+  "options": [
+   "A stone",
+   "A rope",
+   "A bag of dates"
+  ],
+  "answer": 0,
+  "why": "They had not eaten in three days.",
+  "source": "Bukhari 4101",
+  "about": "The Trench"
+ },
+ {
+  "id": "trench4",
+  "chapter": "trench",
+  "stars": 2,
+  "text": "Who invited the Prophet ﷺ to a small meal?",
+  "options": [
+   "Anas",
+   "Hudhayfah",
+   "Jabir"
+  ],
+  "answer": 2,
+  "why": "About a thousand people ate from it.",
+  "source": "Bukhari 4102",
+  "about": "The Trench"
+ },
+ {
+  "id": "trench5",
+  "chapter": "trench",
+  "stars": 2,
+  "text": "What happened to the rock when he struck it?",
+  "options": [
+   "It crumbled like sand",
+   "Water came out",
+   "It rolled away"
+  ],
+  "answer": 0,
+  "why": "Nobody else had been able to break it.",
+  "source": "Bukhari 4101",
+  "about": "The Trench"
+ },
+ {
+  "id": "trench6",
+  "chapter": "trench",
+  "stars": 2,
+  "text": "What did Allah send against the armies?",
+  "options": [
+   "A wind",
+   "An earthquake",
+   "A flood"
+  ],
+  "answer": 0,
+  "why": "And forces that could not be seen.",
+  "source": "Qur'an 33:9",
+  "about": "The Trench"
+ },
+ {
+  "id": "trench7",
+  "chapter": "trench",
+  "stars": 2,
+  "text": "What did seeing the armies do to the believers?",
+  "options": [
+   "Made them argue",
+   "Increased them in faith",
+   "Made them run"
+  ],
+  "answer": 1,
+  "why": "They said that this was what Allah had promised.",
+  "source": "Qur'an 33:22",
+  "about": "The Trench"
+ },
+ {
+  "id": "trench8",
+  "chapter": "trench",
+  "stars": 3,
+  "text": "Who was sent to bring news of the enemy at night?",
+  "options": [
+   "Hudhayfah",
+   "Sa'id",
+   "Mu'adh"
+  ],
+  "answer": 0,
+  "why": "He felt as if he was walking in a warm bath.",
+  "source": "Muslim 1788",
+  "about": "The Trench"
+ },
+ {
+  "id": "trench9",
+  "chapter": "trench",
+  "stars": 3,
+  "text": "Which prayer was delayed by the fighting?",
+  "options": [
+   "Fajr",
+   "'Isha",
+   "'Asr"
+  ],
+  "answer": 2,
+  "why": "They prayed it after sunset, and then Maghrib.",
+  "source": "Bukhari 596",
+  "about": "The Trench"
+ },
+ {
+  "id": "trench10",
+  "chapter": "trench",
+  "stars": 3,
+  "text": "What did he say after the armies left?",
+  "options": [
+   "We must leave Madinah",
+   "Rest for a year",
+   "Now we will go out to them"
+  ],
+  "answer": 2,
+  "why": "He said that they would not come to attack again.",
+  "source": "Bukhari 4110",
+  "about": "The Trench"
+ },
+ {
+  "id": "abubakr1",
+  "chapter": "abubakr",
+  "stars": 1,
+  "text": "What title was Abu Bakr known by?",
+  "options": [
+   "Abu Turab",
+   "as-Siddiq",
+   "Dhun-Nurayn"
+  ],
+  "answer": 1,
+  "why": "The Prophet ﷺ called him a siddiq on Mount Uhud.",
+  "source": "Bukhari 3675",
+  "about": "Abu Bakr as-Siddiq"
+ },
+ {
+  "id": "abubakr2",
+  "chapter": "abubakr",
+  "stars": 1,
+  "text": "What place did Abu Bakr have among the caliphs?",
+  "options": [
+   "Fourth",
+   "Second",
+   "First"
+  ],
+  "answer": 2,
+  "why": "The Muslims gave him their pledge after the Prophet ﷺ died.",
+  "source": "Bukhari 3668",
+  "about": "Abu Bakr as-Siddiq"
+ },
+ {
+  "id": "abubakr3",
+  "chapter": "abubakr",
+  "stars": 1,
+  "text": "Which Companion did Abu Bakr buy and set free?",
+  "options": [
+   "Mus'ab",
+   "Bilal",
+   "Anas"
+  ],
+  "answer": 1,
+  "why": "'Umar said that he freed our master.",
+  "source": "Bukhari 3754",
+  "about": "Abu Bakr as-Siddiq"
+ },
+ {
+  "id": "abubakr4",
+  "chapter": "abubakr",
+  "stars": 2,
+  "text": "Who was the most beloved man to the Prophet ﷺ?",
+  "options": [
+   "Khalid",
+   "'Amr",
+   "Abu Bakr"
+  ],
+  "answer": 2,
+  "why": "When asked which man, he said 'A'ishah's father.",
+  "source": "Bukhari 3662",
+  "about": null
+ },
+ {
+  "id": "abubakr5",
+  "chapter": "abubakr",
+  "stars": 2,
+  "text": "What did Abu Bakr refuse to separate from prayer?",
+  "options": [
+   "Hajj",
+   "Zakah",
+   "Fasting"
+  ],
+  "answer": 1,
+  "why": "He said he would fight those who held it back.",
+  "source": "Bukhari 1400",
+  "about": "Abu Bakr as-Siddiq"
+ },
+ {
+  "id": "abubakr6",
+  "chapter": "abubakr",
+  "stars": 2,
+  "text": "What did he have done after the battle of al-Yamamah?",
+  "options": [
+   "A wall was built",
+   "The Qur'an was gathered together",
+   "The Kaaba was rebuilt"
+  ],
+  "answer": 1,
+  "why": "Many who had memorised it had been killed.",
+  "source": "Bukhari 4986",
+  "about": "Abu Bakr as-Siddiq"
+ },
+ {
+  "id": "abubakr7",
+  "chapter": "abubakr",
+  "stars": 2,
+  "text": "Whom did the Prophet ﷺ tell to lead the prayer in his illness?",
+  "options": [
+   "Talhah",
+   "Abu Bakr",
+   "'Ali"
+  ],
+  "answer": 1,
+  "why": "He insisted on it.",
+  "source": "Bukhari 678",
+  "about": null
+ },
+ {
+  "id": "abubakr8",
+  "chapter": "abubakr",
+  "stars": 2,
+  "text": "From how many gates of Paradise did he hope Abu Bakr would be called?",
+  "options": [
+   "One",
+   "Three",
+   "All of them"
+  ],
+  "answer": 2,
+  "why": "Prayer, struggle, fasting and charity each have a gate.",
+  "source": "Bukhari 1897",
+  "about": "Abu Bakr as-Siddiq"
+ },
+ {
+  "id": "abubakr9",
+  "chapter": "abubakr",
+  "stars": 3,
+  "text": "Who did he give the task of collecting the Qur'an to?",
+  "options": [
+   "Zayd ibn Thabit",
+   "Ibn 'Umar",
+   "Abu Musa"
+  ],
+  "answer": 0,
+  "why": "Zayd said that moving a mountain would have been easier.",
+  "source": "Bukhari 4986",
+  "about": "Abu Bakr as-Siddiq"
+ },
+ {
+  "id": "abubakr10",
+  "chapter": "abubakr",
+  "stars": 3,
+  "text": "Which ayah did he recite when the Prophet ﷺ died?",
+  "options": [
+   "Read in the name of your Lord",
+   "Allah is the Light of the heavens",
+   "Muhammad is only a messenger"
+  ],
+  "answer": 2,
+  "why": "It was as if they had never heard it before.",
+  "source": "Qur'an 3:144; Bukhari 1242",
+  "about": "Abu Bakr as-Siddiq"
+ },
+ {
+  "id": "umar1",
+  "chapter": "umar",
+  "stars": 1,
+  "text": "What place did 'Umar have among the caliphs?",
+  "options": [
+   "Second",
+   "Third",
+   "First"
+  ],
+  "answer": 0,
+  "why": "He followed Abu Bakr.",
+  "source": "Bukhari 3700",
+  "about": "'Umar ibn al-Khattab"
+ },
+ {
+  "id": "umar2",
+  "chapter": "umar",
+  "stars": 1,
+  "text": "What does Shaytan do when he meets 'Umar on a path?",
+  "options": [
+   "Shouts",
+   "Takes a different one",
+   "Hides"
+  ],
+  "answer": 1,
+  "why": "The Prophet ﷺ told 'Umar this himself.",
+  "source": "Bukhari 3683",
+  "about": "'Umar ibn al-Khattab"
+ },
+ {
+  "id": "umar3",
+  "chapter": "umar",
+  "stars": 2,
+  "text": "What did the milk in the Prophet's ﷺ dream mean?",
+  "options": [
+   "Long life",
+   "Wealth",
+   "Knowledge"
+  ],
+  "answer": 2,
+  "why": "He gave the rest of it to 'Umar.",
+  "source": "Bukhari 3681",
+  "about": "'Umar ibn al-Khattab"
+ },
+ {
+  "id": "umar4",
+  "chapter": "umar",
+  "stars": 2,
+  "text": "What did 'Umar do with his land at Khaybar?",
+  "options": [
+   "Gave its fruit in charity",
+   "Built a palace",
+   "Sold it"
+  ],
+  "answer": 0,
+  "why": "It could never be sold or inherited.",
+  "source": "Bukhari 2737",
+  "about": "'Umar ibn al-Khattab"
+ },
+ {
+  "id": "umar5",
+  "chapter": "umar",
+  "stars": 2,
+  "text": "What did he load on a camel for a widow?",
+  "options": [
+   "Food, money and clothes",
+   "Books",
+   "Weapons"
+  ],
+  "answer": 0,
+  "why": "Her father had been at Hudaybiyyah.",
+  "source": "Bukhari 4160",
+  "about": "'Umar ibn al-Khattab"
+ },
+ {
+  "id": "umar6",
+  "chapter": "umar",
+  "stars": 2,
+  "text": "Why did 'Umar turn back from Syria?",
+  "options": [
+   "His camel was ill",
+   "It was too cold",
+   "There was a plague"
+  ],
+  "answer": 2,
+  "why": "He said that they went from the decree of Allah to the decree of Allah.",
+  "source": "Bukhari 5729",
+  "about": "'Umar ibn al-Khattab"
+ },
+ {
+  "id": "umar7",
+  "chapter": "umar",
+  "stars": 2,
+  "text": "Where was 'Umar stabbed?",
+  "options": [
+   "On a journey",
+   "In the market",
+   "In the mosque, at dawn prayer"
+  ],
+  "answer": 2,
+  "why": "He had asked Allah for martyrdom in Madinah.",
+  "source": "Bukhari 3700",
+  "about": "'Umar ibn al-Khattab"
+ },
+ {
+  "id": "umar8",
+  "chapter": "umar",
+  "stars": 2,
+  "text": "What did he advise a young man about as he lay dying?",
+  "options": [
+   "His trailing clothes",
+   "His debts",
+   "His horse"
+  ],
+  "answer": 0,
+  "why": "He called him back to advise him kindly.",
+  "source": "Bukhari 3700",
+  "about": "'Umar ibn al-Khattab"
+ },
+ {
+  "id": "umar9",
+  "chapter": "umar",
+  "stars": 3,
+  "text": "What grew huge in 'Umar's hand in the dream?",
+  "options": [
+   "A key",
+   "A bucket",
+   "A sword"
+  ],
+  "answer": 1,
+  "why": "He drew water until everyone had drunk their fill.",
+  "source": "Bukhari 3682",
+  "about": "'Umar ibn al-Khattab"
+ },
+ {
+  "id": "umar10",
+  "chapter": "umar",
+  "stars": 3,
+  "text": "Who beat 'Umar by giving everything he had?",
+  "options": [
+   "'Uthman",
+   "Abu Bakr",
+   "Talhah"
+  ],
+  "answer": 1,
+  "why": "'Umar had brought half of his wealth.",
+  "source": "Tirmidhi 3675",
+  "about": "'Umar ibn al-Khattab"
+ },
+ {
+  "id": "uthman1",
+  "chapter": "uthman",
+  "stars": 1,
+  "text": "What was 'Uthman especially known for?",
+  "options": [
+   "Archery",
+   "His loud voice",
+   "Modesty"
+  ],
+  "answer": 2,
+  "why": "Even the angels were shy of him.",
+  "source": "Muslim 2401",
+  "about": "'Uthman ibn 'Affan"
+ },
+ {
+  "id": "uthman2",
+  "chapter": "uthman",
+  "stars": 1,
+  "text": "What did 'Uthman send to every region?",
+  "options": [
+   "Gold coins",
+   "Soldiers",
+   "Copies of the Qur'an"
+  ],
+  "answer": 2,
+  "why": "People had begun to differ in recitation.",
+  "source": "Bukhari 4987",
+  "about": "'Uthman ibn 'Affan"
+ },
+ {
+  "id": "uthman3",
+  "chapter": "uthman",
+  "stars": 2,
+  "text": "Which well did he provide for the Muslims?",
+  "options": [
+   "Rumah",
+   "Zamzam",
+   "Badr"
+  ],
+  "answer": 0,
+  "why": "The Prophet ﷺ promised Paradise for it.",
+  "source": "Bukhari 2778",
+  "about": "'Uthman ibn 'Affan"
+ },
+ {
+  "id": "uthman4",
+  "chapter": "uthman",
+  "stars": 2,
+  "text": "What does Dhun-Nurayn mean?",
+  "options": [
+   "The one with two swords",
+   "The one with two lights",
+   "The one with two houses"
+  ],
+  "answer": 1,
+  "why": "He married two daughters of the Prophet ﷺ.",
+  "source": "Ibn Kathir, al-Bidaya wan-Nihaya",
+  "about": "'Uthman ibn 'Affan"
+ },
+ {
+  "id": "uthman5",
+  "chapter": "uthman",
+  "stars": 2,
+  "text": "What did the Prophet ﷺ use for 'Uthman's hand in the pledge?",
+  "options": [
+   "His own hand",
+   "A ring",
+   "A staff"
+  ],
+  "answer": 0,
+  "why": "'Uthman was in Makkah as his envoy.",
+  "source": "Bukhari 3698",
+  "about": "'Uthman ibn 'Affan"
+ },
+ {
+  "id": "uthman6",
+  "chapter": "uthman",
+  "stars": 2,
+  "text": "Which army did he help to equip?",
+  "options": [
+   "The army going to Tabuk",
+   "The army of Badr",
+   "The army of Uhud"
+  ],
+  "answer": 0,
+  "why": "It was called the army of hardship.",
+  "source": "Bukhari 2778",
+  "about": "'Uthman ibn 'Affan"
+ },
+ {
+  "id": "uthman7",
+  "chapter": "uthman",
+  "stars": 2,
+  "text": "Who are the best of you, in the hadith he narrated?",
+  "options": [
+   "Those who are strong",
+   "Those who travel",
+   "Those who learn the Qur'an and teach it"
+  ],
+  "answer": 2,
+  "why": "He heard it from the Prophet ﷺ.",
+  "source": "Bukhari 5027",
+  "about": "'Uthman ibn 'Affan"
+ },
+ {
+  "id": "uthman8",
+  "chapter": "uthman",
+  "stars": 2,
+  "text": "Why did he miss Badr?",
+  "options": [
+   "He was too young",
+   "He was travelling",
+   "He was caring for his sick wife"
+  ],
+  "answer": 2,
+  "why": "He was given the reward and share of a man who was there.",
+  "source": "Bukhari 3698",
+  "about": "'Uthman ibn 'Affan"
+ },
+ {
+  "id": "uthman9",
+  "chapter": "uthman",
+  "stars": 3,
+  "text": "What came with the good news of Paradise at the garden gate?",
+  "options": [
+   "A gift of land",
+   "A trial",
+   "A new name"
+  ],
+  "answer": 1,
+  "why": "'Uthman said that Allah is the One whose help is sought.",
+  "source": "Bukhari 3693, 3695",
+  "about": "'Uthman ibn 'Affan"
+ },
+ {
+  "id": "uthman10",
+  "chapter": "uthman",
+  "stars": 3,
+  "text": "Who had been keeping the first collected pages of the Qur'an?",
+  "options": [
+   "Asma'",
+   "Hafsah",
+   "Umm Salamah"
+  ],
+  "answer": 1,
+  "why": "'Uthman sent for them and returned them to her.",
+  "source": "Bukhari 4987",
+  "about": "'Uthman ibn 'Affan"
+ },
+ {
+  "id": "ali1",
+  "chapter": "ali",
+  "stars": 1,
+  "text": "How was 'Ali related to the Prophet ﷺ?",
+  "options": [
+   "His grandson",
+   "His uncle",
+   "His cousin and son-in-law"
+  ],
+  "answer": 2,
+  "why": "He married Fatimah.",
+  "source": "Bukhari 3703",
+  "about": "'Ali ibn Abi Talib"
+ },
+ {
+  "id": "ali2",
+  "chapter": "ali",
+  "stars": 1,
+  "text": "Which name did 'Ali love most?",
+  "options": [
+   "Abu Bakr",
+   "Abu Turab",
+   "Abu Musa"
+  ],
+  "answer": 1,
+  "why": "The Prophet ﷺ was wiping dust from his back.",
+  "source": "Bukhari 3703",
+  "about": "'Ali ibn Abi Talib"
+ },
+ {
+  "id": "ali3",
+  "chapter": "ali",
+  "stars": 2,
+  "text": "Where was 'Ali given the banner?",
+  "options": [
+   "Tabuk",
+   "Badr",
+   "Khaybar"
+  ],
+  "answer": 2,
+  "why": "He loves Allah and His Messenger, and they love him.",
+  "source": "Bukhari 4210",
+  "about": "'Ali ibn Abi Talib"
+ },
+ {
+  "id": "ali4",
+  "chapter": "ali",
+  "stars": 2,
+  "text": "What was wrong with 'Ali on the morning of Khaybar?",
+  "options": [
+   "He had lost his sword",
+   "He had sore eyes",
+   "He had a broken arm"
+  ],
+  "answer": 1,
+  "why": "The Prophet ﷺ prayed for him and he was cured.",
+  "source": "Bukhari 4210",
+  "about": "'Ali ibn Abi Talib"
+ },
+ {
+  "id": "ali5",
+  "chapter": "ali",
+  "stars": 2,
+  "text": "What did 'Ali write at Hudaybiyyah?",
+  "options": [
+   "A letter to Persia",
+   "A poem",
+   "The treaty"
+  ],
+  "answer": 2,
+  "why": "He could not bring himself to rub out the words Messenger of Allah.",
+  "source": "Bukhari 2699",
+  "about": "'Ali ibn Abi Talib"
+ },
+ {
+  "id": "ali6",
+  "chapter": "ali",
+  "stars": 2,
+  "text": "How many times do we say Allahu akbar in his bedtime habit?",
+  "options": [
+   "Thirty-four",
+   "One hundred",
+   "Ten"
+  ],
+  "answer": 0,
+  "why": "After thirty-three of subhanAllah and thirty-three of alhamdulillah.",
+  "source": "Bukhari 5362",
+  "about": "'Ali ibn Abi Talib"
+ },
+ {
+  "id": "ali7",
+  "chapter": "ali",
+  "stars": 2,
+  "text": "To whom did the Prophet ﷺ compare 'Ali's place with him?",
+  "options": [
+   "Isma'il with Ibrahim",
+   "Yusuf with Ya'qub",
+   "Harun with Musa"
+  ],
+  "answer": 2,
+  "why": "Except that there would be no prophet after him.",
+  "source": "Bukhari 4416",
+  "about": "'Ali ibn Abi Talib"
+ },
+ {
+  "id": "ali8",
+  "chapter": "ali",
+  "stars": 2,
+  "text": "Who did 'Ali say was the best person after the Prophet ﷺ?",
+  "options": [
+   "Abu Bakr",
+   "Hamzah",
+   "Himself"
+  ],
+  "answer": 0,
+  "why": "Then he named 'Umar.",
+  "source": "Bukhari 3671",
+  "about": "'Ali ibn Abi Talib"
+ },
+ {
+  "id": "ali9",
+  "chapter": "ali",
+  "stars": 3,
+  "text": "How did 'Ali say we should teach people?",
+  "options": [
+   "Only in writing",
+   "According to what they can understand",
+   "As quickly as possible"
+  ],
+  "answer": 1,
+  "why": "So that they do not come to reject the truth.",
+  "source": "Bukhari 127",
+  "about": "'Ali ibn Abi Talib"
+ },
+ {
+  "id": "ali10",
+  "chapter": "ali",
+  "stars": 3,
+  "text": "What is better than red camels?",
+  "options": [
+   "A long life",
+   "Winning a battle",
+   "One person guided through you"
+  ],
+  "answer": 2,
+  "why": "The Prophet ﷺ told him this at Khaybar.",
+  "source": "Bukhari 4210",
+  "about": "'Ali ibn Abi Talib"
+ },
+ {
+  "id": "talhah1",
+  "chapter": "talhah",
+  "stars": 1,
+  "text": "What did Talhah use to protect the Prophet ﷺ?",
+  "options": [
+   "A tree",
+   "A wall",
+   "His own hand"
+  ],
+  "answer": 2,
+  "why": "It was paralysed from that day.",
+  "source": "Bukhari 3724",
+  "about": "Talhah ibn 'Ubaydullah"
+ },
+ {
+  "id": "talhah2",
+  "chapter": "talhah",
+  "stars": 1,
+  "text": "In which battle did Talhah shield him?",
+  "options": [
+   "Khaybar",
+   "Badr",
+   "Uhud"
+  ],
+  "answer": 2,
+  "why": "Qays saw his hand years later.",
+  "source": "Bukhari 4063",
+  "about": "Talhah ibn 'Ubaydullah"
+ },
+ {
+  "id": "talhah3",
+  "chapter": "talhah",
+  "stars": 2,
+  "text": "Who else stayed beside the Prophet ﷺ at that time?",
+  "options": [
+   "Bilal",
+   "Khalid",
+   "Sa'd"
+  ],
+  "answer": 2,
+  "why": "There was a time when only the two of them were left.",
+  "source": "Bukhari 3722",
+  "about": "Talhah ibn 'Ubaydullah"
+ },
+ {
+  "id": "talhah4",
+  "chapter": "talhah",
+  "stars": 2,
+  "text": "What did Talhah lift the Prophet ﷺ onto?",
+  "options": [
+   "A horse",
+   "A rock",
+   "A roof"
+  ],
+  "answer": 1,
+  "why": "He was wearing two coats of armour.",
+  "source": "Tirmidhi 3738",
+  "about": "Talhah ibn 'Ubaydullah"
+ },
+ {
+  "id": "talhah5",
+  "chapter": "talhah",
+  "stars": 2,
+  "text": "What did the Prophet ﷺ say became certain for Talhah?",
+  "options": [
+   "Paradise",
+   "Wealth",
+   "Victory"
+  ],
+  "answer": 0,
+  "why": "He said it on the day of Uhud.",
+  "source": "Tirmidhi 3738",
+  "about": "Talhah ibn 'Ubaydullah"
+ },
+ {
+  "id": "talhah6",
+  "chapter": "talhah",
+  "stars": 2,
+  "text": "Whom did Talhah hurry to congratulate in the mosque?",
+  "options": [
+   "Abu Hurayrah",
+   "Ka'b ibn Malik",
+   "Salman"
+  ],
+  "answer": 1,
+  "why": "Ka'b never forgot it.",
+  "source": "Bukhari 4418",
+  "about": "Talhah ibn 'Ubaydullah"
+ },
+ {
+  "id": "talhah7",
+  "chapter": "talhah",
+  "stars": 2,
+  "text": "How was he described when someone asked about an ayah?",
+  "options": [
+   "The generous one",
+   "One of those who fulfilled their vow",
+   "The first to believe"
+  ],
+  "answer": 1,
+  "why": "The Prophet ﷺ pointed to him as he came in.",
+  "source": "Tirmidhi 3742",
+  "about": "Talhah ibn 'Ubaydullah"
+ },
+ {
+  "id": "talhah8",
+  "chapter": "talhah",
+  "stars": 2,
+  "text": "Talhah is one of how many named together as promised Paradise?",
+  "options": [
+   "Forty",
+   "Ten",
+   "Three"
+  ],
+  "answer": 1,
+  "why": "They are all named in one hadith.",
+  "source": "Tirmidhi 3747",
+  "about": "Talhah ibn 'Ubaydullah"
+ },
+ {
+  "id": "talhah9",
+  "chapter": "talhah",
+  "stars": 3,
+  "text": "What did as-Sa'ib hear Talhah talk about?",
+  "options": [
+   "His childhood",
+   "The day of Uhud",
+   "His business"
+  ],
+  "answer": 1,
+  "why": "He did not hear much else from him about the Prophet ﷺ.",
+  "source": "Bukhari 2824",
+  "about": "Talhah ibn 'Ubaydullah"
+ },
+ {
+  "id": "talhah10",
+  "chapter": "talhah",
+  "stars": 3,
+  "text": "Which group did 'Umar name Talhah in?",
+  "options": [
+   "Six men to choose a caliph",
+   "Seven judges",
+   "Three commanders"
+  ],
+  "answer": 0,
+  "why": "The Prophet ﷺ had been pleased with them when he died.",
+  "source": "Bukhari 3700",
+  "about": "Talhah ibn 'Ubaydullah"
+ },
+ {
+  "id": "zubayr1",
+  "chapter": "zubayr",
+  "stars": 1,
+  "text": "What did the Prophet ﷺ call az-Zubayr?",
+  "options": [
+   "His guide",
+   "His poet",
+   "His disciple"
+  ],
+  "answer": 2,
+  "why": "Every prophet has a disciple.",
+  "source": "Bukhari 3719",
+  "about": "az-Zubayr ibn al-'Awwam"
+ },
+ {
+  "id": "zubayr2",
+  "chapter": "zubayr",
+  "stars": 1,
+  "text": "Who was az-Zubayr's wife?",
+  "options": [
+   "Asma', daughter of Abu Bakr",
+   "Fatimah",
+   "Hafsah"
+  ],
+  "answer": 0,
+  "why": "She was known as the one with the belt.",
+  "source": "Bukhari 5224",
+  "about": "az-Zubayr ibn al-'Awwam"
+ },
+ {
+  "id": "zubayr3",
+  "chapter": "zubayr",
+  "stars": 2,
+  "text": "What did he offer to do in the battle of the Trench?",
+  "options": [
+   "Cook the food",
+   "Bring news of the enemy",
+   "Guard the gate"
+  ],
+  "answer": 1,
+  "why": "He answered each time the Prophet ﷺ asked.",
+  "source": "Bukhari 2846",
+  "about": "az-Zubayr ibn al-'Awwam"
+ },
+ {
+  "id": "zubayr4",
+  "chapter": "zubayr",
+  "stars": 2,
+  "text": "What could be seen of the man he fought at Badr?",
+  "options": [
+   "Only his hands",
+   "Only his eyes",
+   "Nothing"
+  ],
+  "answer": 1,
+  "why": "He struck him with his short spear.",
+  "source": "Bukhari 3998",
+  "about": "az-Zubayr ibn al-'Awwam"
+ },
+ {
+  "id": "zubayr5",
+  "chapter": "zubayr",
+  "stars": 2,
+  "text": "Which of his things did the Prophet ﷺ borrow?",
+  "options": [
+   "His horse",
+   "His ring",
+   "His spear"
+  ],
+  "answer": 2,
+  "why": "Later each of the four caliphs asked for it.",
+  "source": "Bukhari 3998",
+  "about": "az-Zubayr ibn al-'Awwam"
+ },
+ {
+  "id": "zubayr6",
+  "chapter": "zubayr",
+  "stars": 2,
+  "text": "What did his son play with as a child?",
+  "options": [
+   "His shield",
+   "A small bow",
+   "The scars on his shoulder"
+  ],
+  "answer": 2,
+  "why": "They were from Badr and al-Yarmuk.",
+  "source": "Bukhari 3721",
+  "about": "az-Zubayr ibn al-'Awwam"
+ },
+ {
+  "id": "zubayr7",
+  "chapter": "zubayr",
+  "stars": 2,
+  "text": "Whom did he tell his son to ask for help with his debt?",
+  "options": [
+   "Allah, his Master",
+   "The caliph",
+   "His brothers"
+  ],
+  "answer": 0,
+  "why": "Whenever it was hard, his son called on the Master of az-Zubayr.",
+  "source": "Bukhari 3129",
+  "about": "az-Zubayr ibn al-'Awwam"
+ },
+ {
+  "id": "zubayr8",
+  "chapter": "zubayr",
+  "stars": 2,
+  "text": "How did he treat money people left with him?",
+  "options": [
+   "As a gift",
+   "As a loan he had to repay",
+   "He refused it"
+  ],
+  "answer": 1,
+  "why": "He was afraid that it might be lost.",
+  "source": "Bukhari 3129",
+  "about": "az-Zubayr ibn al-'Awwam"
+ },
+ {
+  "id": "zubayr9",
+  "chapter": "zubayr",
+  "stars": 3,
+  "text": "Why did he narrate few hadith?",
+  "options": [
+   "He feared saying something false about the Prophet ﷺ",
+   "He had forgotten them",
+   "He was never there"
+  ],
+  "answer": 0,
+  "why": "He had heard a stern warning about it.",
+  "source": "Bukhari 107",
+  "about": "az-Zubayr ibn al-'Awwam"
+ },
+ {
+  "id": "zubayr10",
+  "chapter": "zubayr",
+  "stars": 3,
+  "text": "How many years did his son call out for people he might owe?",
+  "options": [
+   "Four",
+   "One",
+   "Ten"
+  ],
+  "answer": 0,
+  "why": "He announced it at the Hajj.",
+  "source": "Bukhari 3129",
+  "about": "az-Zubayr ibn al-'Awwam"
+ },
+ {
+  "id": "abdurrahman1",
+  "chapter": "abdurrahman",
+  "stars": 1,
+  "text": "What did 'Abdur-Rahman ask to be shown in Madinah?",
+  "options": [
+   "The mosque",
+   "The well",
+   "The market"
+  ],
+  "answer": 2,
+  "why": "He wanted to earn for himself.",
+  "source": "Bukhari 2048",
+  "about": "'Abdur-Rahman ibn 'Awf"
+ },
+ {
+  "id": "abdurrahman2",
+  "chapter": "abdurrahman",
+  "stars": 1,
+  "text": "What did Sa'd ibn ar-Rabi' offer him?",
+  "options": [
+   "A camel",
+   "A map",
+   "Half of his wealth"
+  ],
+  "answer": 2,
+  "why": "'Abdur-Rahman asked Allah to bless him in it.",
+  "source": "Bukhari 2048",
+  "about": "'Abdur-Rahman ibn 'Awf"
+ },
+ {
+  "id": "abdurrahman3",
+  "chapter": "abdurrahman",
+  "stars": 2,
+  "text": "What did he come back from the market with first?",
+  "options": [
+   "Gold",
+   "Dried yoghurt and butter",
+   "A horse"
+  ],
+  "answer": 1,
+  "why": "He kept going until he had enough to marry.",
+  "source": "Bukhari 2048",
+  "about": "'Abdur-Rahman ibn 'Awf"
+ },
+ {
+  "id": "abdurrahman4",
+  "chapter": "abdurrahman",
+  "stars": 2,
+  "text": "What did the Prophet ﷺ tell him to give when he married?",
+  "options": [
+   "A speech",
+   "A wedding feast",
+   "A garden"
+  ],
+  "answer": 1,
+  "why": "Even if it was only with one sheep.",
+  "source": "Bukhari 2048",
+  "about": "'Abdur-Rahman ibn 'Awf"
+ },
+ {
+  "id": "abdurrahman5",
+  "chapter": "abdurrahman",
+  "stars": 2,
+  "text": "Who stood on either side of him at Badr?",
+  "options": [
+   "Two of his sons",
+   "Two young boys",
+   "Hamzah and 'Ali"
+  ],
+  "answer": 1,
+  "why": "They asked him to point out Abu Jahl.",
+  "source": "Bukhari 3141",
+  "about": "'Abdur-Rahman ibn 'Awf"
+ },
+ {
+  "id": "abdurrahman6",
+  "chapter": "abdurrahman",
+  "stars": 2,
+  "text": "Whom did he remember when food was brought to him?",
+  "options": [
+   "His father",
+   "The king of Persia",
+   "Mus'ab ibn 'Umayr"
+  ],
+  "answer": 2,
+  "why": "Mus'ab had only one cloak to be buried in.",
+  "source": "Bukhari 1275",
+  "about": "'Abdur-Rahman ibn 'Awf"
+ },
+ {
+  "id": "abdurrahman7",
+  "chapter": "abdurrahman",
+  "stars": 2,
+  "text": "What hadith did he know that settled a debate?",
+  "options": [
+   "About fasting",
+   "About plague",
+   "About trade"
+  ],
+  "answer": 1,
+  "why": "Do not enter a land with plague, and do not flee from it.",
+  "source": "Bukhari 5729",
+  "about": "'Abdur-Rahman ibn 'Awf"
+ },
+ {
+  "id": "abdurrahman8",
+  "chapter": "abdurrahman",
+  "stars": 2,
+  "text": "What was he trusted to do after 'Umar?",
+  "options": [
+   "Keep the treasury",
+   "Choose the next caliph",
+   "Lead the army"
+  ],
+  "answer": 1,
+  "why": "He gave up his own claim first.",
+  "source": "Bukhari 7207",
+  "about": "'Abdur-Rahman ibn 'Awf"
+ },
+ {
+  "id": "abdurrahman9",
+  "chapter": "abdurrahman",
+  "stars": 3,
+  "text": "Who prayed behind 'Abdur-Rahman at Fajr?",
+  "options": [
+   "The Prophet ﷺ",
+   "The king of Abyssinia",
+   "Khalid"
+  ],
+  "answer": 0,
+  "why": "He had been delayed on the way to Tabuk.",
+  "source": "Muslim 274",
+  "about": "'Abdur-Rahman ibn 'Awf"
+ },
+ {
+  "id": "abdurrahman10",
+  "chapter": "abdurrahman",
+  "stars": 3,
+  "text": "For whom did he leave a garden?",
+  "options": [
+   "The Mothers of the Believers",
+   "His neighbours",
+   "The people of Makkah"
+  ],
+  "answer": 0,
+  "why": "It was sold for a great sum.",
+  "source": "Tirmidhi 3750",
+  "about": "'Abdur-Rahman ibn 'Awf"
+ },
+ {
+  "id": "sad1",
+  "chapter": "sad",
+  "stars": 1,
+  "text": "What was Sa'd the first Arab to do for Allah?",
+  "options": [
+   "Build a ship",
+   "Write a book",
+   "Shoot an arrow"
+  ],
+  "answer": 2,
+  "why": "He said it about himself.",
+  "source": "Bukhari 3728",
+  "about": "Sa'd ibn Abi Waqqas"
+ },
+ {
+  "id": "sad2",
+  "chapter": "sad",
+  "stars": 1,
+  "text": "What did the Prophet ﷺ say to him at Uhud?",
+  "options": [
+   "Shoot, may my parents be sacrificed for you",
+   "Go home",
+   "Bring me water"
+  ],
+  "answer": 0,
+  "why": "'Ali said that he had not heard him say it to others.",
+  "source": "Bukhari 4055, 4059",
+  "about": "Sa'd ibn Abi Waqqas"
+ },
+ {
+  "id": "sad3",
+  "chapter": "sad",
+  "stars": 2,
+  "text": "What did Sa'd's mother refuse until he left Islam?",
+  "options": [
+   "Food and drink",
+   "To see him",
+   "Sleep"
+  ],
+  "answer": 0,
+  "why": "He still had to be kind to her.",
+  "source": "Muslim 1748",
+  "about": "Sa'd ibn Abi Waqqas"
+ },
+ {
+  "id": "sad4",
+  "chapter": "sad",
+  "stars": 2,
+  "text": "What did he say he once was?",
+  "options": [
+   "A king",
+   "A third of Islam",
+   "A slave"
+  ],
+  "answer": 1,
+  "why": "He was one of the very first to believe.",
+  "source": "Bukhari 3727",
+  "about": "Sa'd ibn Abi Waqqas"
+ },
+ {
+  "id": "sad5",
+  "chapter": "sad",
+  "stars": 2,
+  "text": "Why did he come to the Prophet ﷺ one night in Madinah?",
+  "options": [
+   "To ask for money",
+   "To guard him",
+   "To say goodbye"
+  ],
+  "answer": 1,
+  "why": "The Prophet ﷺ had just wished for a good man to keep watch.",
+  "source": "Bukhari 2885",
+  "about": "Sa'd ibn Abi Waqqas"
+ },
+ {
+  "id": "sad6",
+  "chapter": "sad",
+  "stars": 2,
+  "text": "How much of his wealth could he give away when he was ill?",
+  "options": [
+   "All of it",
+   "A third",
+   "A half"
+  ],
+  "answer": 1,
+  "why": "He was told that a third is a lot.",
+  "source": "Bukhari 1295",
+  "about": "Sa'd ibn Abi Waqqas"
+ },
+ {
+  "id": "sad7",
+  "chapter": "sad",
+  "stars": 2,
+  "text": "Of which city was he governor?",
+  "options": [
+   "Damascus",
+   "Kufah",
+   "Makkah"
+  ],
+  "answer": 1,
+  "why": "'Umar appointed him.",
+  "source": "Bukhari 755",
+  "about": "Sa'd ibn Abi Waqqas"
+ },
+ {
+  "id": "sad8",
+  "chapter": "sad",
+  "stars": 2,
+  "text": "Which dua did the Prophet ﷺ make for him?",
+  "options": [
+   "That he be rich",
+   "That his dua be answered",
+   "That he have many sons"
+  ],
+  "answer": 1,
+  "why": "People were careful around him because of it.",
+  "source": "Tirmidhi 3751",
+  "about": "Sa'd ibn Abi Waqqas"
+ },
+ {
+  "id": "sad9",
+  "chapter": "sad",
+  "stars": 3,
+  "text": "Who were the two men in white he saw at Uhud?",
+  "options": [
+   "Two travellers",
+   "Two of the Ansar",
+   "Jibril and Mika'il"
+  ],
+  "answer": 2,
+  "why": "He never saw them before or after.",
+  "source": "Muslim 2306",
+  "about": "Sa'd ibn Abi Waqqas"
+ },
+ {
+  "id": "sad10",
+  "chapter": "sad",
+  "stars": 3,
+  "text": "Which empire did he lead the Muslims against?",
+  "options": [
+   "Egypt",
+   "Rome",
+   "Persia"
+  ],
+  "answer": 2,
+  "why": "They entered the white palace of its kings.",
+  "source": "Ibn Kathir, al-Bidaya wan-Nihaya",
+  "about": "Sa'd ibn Abi Waqqas"
+ },
+ {
+  "id": "said1",
+  "chapter": "said",
+  "stars": 1,
+  "text": "Who was Sa'id's father?",
+  "options": [
+   "Abu Quhafah",
+   "Zayd ibn 'Amr",
+   "al-Khattab"
+  ],
+  "answer": 1,
+  "why": "He searched for the truth before Islam.",
+  "source": "Bukhari 3827",
+  "about": "Sa'id ibn Zayd"
+ },
+ {
+  "id": "said2",
+  "chapter": "said",
+  "stars": 1,
+  "text": "Whose religion was his father looking for?",
+  "options": [
+   "Pharaoh's",
+   "Ibrahim's",
+   "The Persians'"
+  ],
+  "answer": 1,
+  "why": "He called on Allah to witness that he followed it.",
+  "source": "Bukhari 3827",
+  "about": "Sa'id ibn Zayd"
+ },
+ {
+  "id": "said3",
+  "chapter": "said",
+  "stars": 2,
+  "text": "What did Zayd save people from doing?",
+  "options": [
+   "Burying their baby daughters",
+   "Leaving Makkah",
+   "Selling their land"
+  ],
+  "answer": 0,
+  "why": "He would raise the girls himself.",
+  "source": "Bukhari 3828",
+  "about": "Sa'id ibn Zayd"
+ },
+ {
+  "id": "said4",
+  "chapter": "said",
+  "stars": 2,
+  "text": "What happened to Sa'id because he became a Muslim?",
+  "options": [
+   "He was given land",
+   "He was made a leader",
+   "He was tied up"
+  ],
+  "answer": 2,
+  "why": "His wife Fatimah was too.",
+  "source": "Bukhari 3862, 3867",
+  "about": "Sa'id ibn Zayd"
+ },
+ {
+  "id": "said5",
+  "chapter": "said",
+  "stars": 2,
+  "text": "What will hang around the neck of someone who steals land?",
+  "options": [
+   "A chain of gold",
+   "A snake",
+   "Seven earths"
+  ],
+  "answer": 2,
+  "why": "Even if it is only a hand span.",
+  "source": "Bukhari 3198",
+  "about": "Sa'id ibn Zayd"
+ },
+ {
+  "id": "said6",
+  "chapter": "said",
+  "stars": 2,
+  "text": "Who complained about Sa'id to the governor?",
+  "options": [
+   "Suraqah",
+   "Arwa",
+   "Hafsah"
+  ],
+  "answer": 1,
+  "why": "She said that he had taken some of her land.",
+  "source": "Bukhari 3198",
+  "about": "Sa'id ibn Zayd"
+ },
+ {
+  "id": "said7",
+  "chapter": "said",
+  "stars": 2,
+  "text": "What did he do about the land?",
+  "options": [
+   "Sold it",
+   "Went to war",
+   "Let her have it"
+  ],
+  "answer": 2,
+  "why": "Then he left the matter to Allah.",
+  "source": "Muslim 1610",
+  "about": "Sa'id ibn Zayd"
+ },
+ {
+  "id": "said8",
+  "chapter": "said",
+  "stars": 2,
+  "text": "Which battle's people is he counted among?",
+  "options": [
+   "Hunayn",
+   "Badr",
+   "Mu'tah"
+  ],
+  "answer": 1,
+  "why": "Ibn 'Umar rode out to him when he was ill.",
+  "source": "Bukhari 3990",
+  "about": "Sa'id ibn Zayd"
+ },
+ {
+  "id": "said9",
+  "chapter": "said",
+  "stars": 3,
+  "text": "What happened when he listed the ten promised Paradise?",
+  "options": [
+   "He put himself first",
+   "He forgot them",
+   "He stopped at nine"
+  ],
+  "answer": 2,
+  "why": "He named himself only when they pressed him.",
+  "source": "Tirmidhi 3757",
+  "about": "Sa'id ibn Zayd"
+ },
+ {
+  "id": "said10",
+  "chapter": "said",
+  "stars": 3,
+  "text": "What did he narrate is a cure for the eye?",
+  "options": [
+   "Olive oil",
+   "The water of truffles",
+   "Honey"
+  ],
+  "answer": 1,
+  "why": "Truffles are like the manna.",
+  "source": "Bukhari 5708",
+  "about": "Sa'id ibn Zayd"
+ },
+ {
+  "id": "abuubaydah1",
+  "chapter": "abuubaydah",
+  "stars": 1,
+  "text": "What was Abu 'Ubaydah's title?",
+  "options": [
+   "The trustworthy one of this ummah",
+   "The lion",
+   "The poet"
+  ],
+  "answer": 0,
+  "why": "Every nation has a trustworthy one.",
+  "source": "Bukhari 3744",
+  "about": "Abu 'Ubaydah ibn al-Jarrah"
+ },
+ {
+  "id": "abuubaydah2",
+  "chapter": "abuubaydah",
+  "stars": 1,
+  "text": "Which people asked for an honest man?",
+  "options": [
+   "The people of Najran",
+   "The people of Egypt",
+   "The people of Persia"
+  ],
+  "answer": 0,
+  "why": "The Prophet ﷺ said, Stand up, Abu 'Ubaydah.",
+  "source": "Bukhari 3745",
+  "about": "Abu 'Ubaydah ibn al-Jarrah"
+ },
+ {
+  "id": "abuubaydah3",
+  "chapter": "abuubaydah",
+  "stars": 2,
+  "text": "What did his men live on each day on the coast?",
+  "options": [
+   "A loaf of bread",
+   "One date",
+   "A fish"
+  ],
+  "answer": 1,
+  "why": "They would suck on it and drink water.",
+  "source": "Muslim 1935",
+  "about": "Abu 'Ubaydah ibn al-Jarrah"
+ },
+ {
+  "id": "abuubaydah4",
+  "chapter": "abuubaydah",
+  "stars": 2,
+  "text": "What did the sea throw out for them?",
+  "options": [
+   "An enormous fish",
+   "A ship",
+   "A box of gold"
+  ],
+  "answer": 0,
+  "why": "They ate from it for about half a month.",
+  "source": "Bukhari 4361",
+  "about": "Abu 'Ubaydah ibn al-Jarrah"
+ },
+ {
+  "id": "abuubaydah5",
+  "chapter": "abuubaydah",
+  "stars": 2,
+  "text": "What passed under the fish's rib?",
+  "options": [
+   "A boat",
+   "A rider",
+   "A bird"
+  ],
+  "answer": 1,
+  "why": "Abu 'Ubaydah had it stood upright.",
+  "source": "Bukhari 4362",
+  "about": "Abu 'Ubaydah ibn al-Jarrah"
+ },
+ {
+  "id": "abuubaydah6",
+  "chapter": "abuubaydah",
+  "stars": 2,
+  "text": "What did the Prophet ﷺ fear for us?",
+  "options": [
+   "Long journeys",
+   "That we would compete for this world",
+   "Poverty"
+  ],
+  "answer": 1,
+  "why": "He said it when Abu 'Ubaydah came with money from Bahrain.",
+  "source": "Bukhari 6425",
+  "about": "Abu 'Ubaydah ibn al-Jarrah"
+ },
+ {
+  "id": "abuubaydah7",
+  "chapter": "abuubaydah",
+  "stars": 2,
+  "text": "Where did he command the Muslims under 'Umar?",
+  "options": [
+   "Egypt",
+   "Syria",
+   "Yemen"
+  ],
+  "answer": 1,
+  "why": "He was there when the plague came.",
+  "source": "Bukhari 5729",
+  "about": "Abu 'Ubaydah ibn al-Jarrah"
+ },
+ {
+  "id": "abuubaydah8",
+  "chapter": "abuubaydah",
+  "stars": 2,
+  "text": "Who suggested him as caliph?",
+  "options": [
+   "Abu Bakr",
+   "Mu'adh",
+   "Suraqah"
+  ],
+  "answer": 0,
+  "why": "He told them to choose 'Umar or Abu 'Ubaydah.",
+  "source": "Bukhari 3668",
+  "about": "Abu 'Ubaydah ibn al-Jarrah"
+ },
+ {
+  "id": "abuubaydah9",
+  "chapter": "abuubaydah",
+  "stars": 3,
+  "text": "Whom did 'A'ishah name third, after Abu Bakr and 'Umar?",
+  "options": [
+   "Bilal",
+   "Abu 'Ubaydah",
+   "Talhah"
+  ],
+  "answer": 1,
+  "why": "She was asked whom the Prophet ﷺ would have chosen.",
+  "source": "Muslim 2385",
+  "about": null
+ },
+ {
+  "id": "abuubaydah10",
+  "chapter": "abuubaydah",
+  "stars": 3,
+  "text": "What is the plague for a Muslim who dies from it?",
+  "options": [
+   "A punishment",
+   "Martyrdom",
+   "A sign of weakness"
+  ],
+  "answer": 1,
+  "why": "Abu 'Ubaydah died in it.",
+  "source": "Bukhari 2830",
+  "about": "Abu 'Ubaydah ibn al-Jarrah"
+ },
+ {
+  "id": "yunus1",
+  "chapter": "yunus",
+  "stars": 1,
+  "text": "What swallowed Yunus?",
+  "options": [
+   "A wave",
+   "A great fish",
+   "A crocodile"
+  ],
+  "answer": 1,
+  "why": "It happened after lots were drawn on the ship.",
+  "source": "Qur'an 37:142",
+  "about": "Yunus"
+ },
+ {
+  "id": "yunus2",
+  "chapter": "yunus",
+  "stars": 1,
+  "text": "To which city was Yunus sent?",
+  "options": [
+   "Damascus",
+   "Makkah",
+   "Nineveh"
+  ],
+  "answer": 2,
+  "why": "It was near Mosul.",
+  "source": "Ibn Kathir, Qasas al-Anbiya",
+  "about": "Yunus"
+ },
+ {
+  "id": "yunus3",
+  "chapter": "yunus",
+  "stars": 1,
+  "text": "What did Yunus do inside the fish?",
+  "options": [
+   "Slept",
+   "Waited for the sailors",
+   "Called out to Allah"
+  ],
+  "answer": 2,
+  "why": "He said that he had been among the wrongdoers.",
+  "source": "Qur'an 21:87",
+  "about": "Yunus"
+ },
+ {
+  "id": "yunus4",
+  "chapter": "yunus",
+  "stars": 2,
+  "text": "How was it decided who would leave the ship?",
+  "options": [
+   "They drew lots",
+   "By age",
+   "By a vote"
+  ],
+  "answer": 0,
+  "why": "The lot fell on Yunus.",
+  "source": "Qur'an 37:141",
+  "about": "Yunus"
+ },
+ {
+  "id": "yunus5",
+  "chapter": "yunus",
+  "stars": 2,
+  "text": "What did Allah make grow over him on the shore?",
+  "options": [
+   "A vine of grapes",
+   "A palm tree",
+   "A gourd plant"
+  ],
+  "answer": 2,
+  "why": "He was weak and ill.",
+  "source": "Qur'an 37:146",
+  "about": "Yunus"
+ },
+ {
+  "id": "yunus6",
+  "chapter": "yunus",
+  "stars": 2,
+  "text": "How many people was he sent to?",
+  "options": [
+   "Forty",
+   "Three hundred",
+   "A hundred thousand or more"
+  ],
+  "answer": 2,
+  "why": "They all came to believe.",
+  "source": "Qur'an 37:147",
+  "about": "Yunus"
+ },
+ {
+  "id": "yunus7",
+  "chapter": "yunus",
+  "stars": 2,
+  "text": "What happened to his people in the end?",
+  "options": [
+   "They were drowned",
+   "They left the city",
+   "They believed"
+  ],
+  "answer": 2,
+  "why": "Allah lifted the punishment from them.",
+  "source": "Qur'an 10:98",
+  "about": "Yunus"
+ },
+ {
+  "id": "yunus8",
+  "chapter": "yunus",
+  "stars": 2,
+  "text": "What saved Yunus from staying in the fish?",
+  "options": [
+   "He was one of those who glorify Allah",
+   "The sailors came back",
+   "He was strong"
+  ],
+  "answer": 0,
+  "why": "Otherwise he would have stayed until the Day of Resurrection.",
+  "source": "Qur'an 37:143-144",
+  "about": "Yunus"
+ },
+ {
+  "id": "yunus9",
+  "chapter": "yunus",
+  "stars": 3,
+  "text": "What should nobody say, according to the Prophet ﷺ?",
+  "options": [
+   "Yunus was a king",
+   "Yunus was old",
+   "I am better than Yunus"
+  ],
+  "answer": 2,
+  "why": "It is a lesson in honouring the prophets.",
+  "source": "Bukhari 3412",
+  "about": null
+ },
+ {
+  "id": "yunus10",
+  "chapter": "yunus",
+  "stars": 3,
+  "text": "What does Allah do when a Muslim makes the dua of Yunus?",
+  "options": [
+   "Nothing special",
+   "Writes it for later only",
+   "Answers it"
+  ],
+  "answer": 2,
+  "why": "No Muslim asks with it for anything but Allah answers him.",
+  "source": "Tirmidhi 3505",
+  "about": "Yunus"
+ },
+ {
+  "id": "anas1",
+  "chapter": "anas",
+  "stars": 1,
+  "text": "Which battle had Anas missed?",
+  "options": [
+   "Badr",
+   "Uhud",
+   "The Trench"
+  ],
+  "answer": 0,
+  "why": "It weighed heavily on him.",
+  "source": "Bukhari 2805",
+  "about": "Anas ibn an-Nadr"
+ },
+ {
+  "id": "anas2",
+  "chapter": "anas",
+  "stars": 1,
+  "text": "Where did he keep his promise?",
+  "options": [
+   "Uhud",
+   "Khaybar",
+   "Badr"
+  ],
+  "answer": 0,
+  "why": "He pressed forward when the ranks broke.",
+  "source": "Bukhari 2805",
+  "about": "Anas ibn an-Nadr"
+ },
+ {
+  "id": "anas3",
+  "chapter": "anas",
+  "stars": 2,
+  "text": "What did he say he could smell?",
+  "options": [
+   "Smoke",
+   "Rain",
+   "Paradise"
+  ],
+  "answer": 2,
+  "why": "He said that it was coming from near Uhud.",
+  "source": "Bukhari 2805",
+  "about": "Anas ibn an-Nadr"
+ },
+ {
+  "id": "anas4",
+  "chapter": "anas",
+  "stars": 2,
+  "text": "Whom did he meet on the way?",
+  "options": [
+   "Abu Jahl",
+   "Sa'd ibn Mu'adh",
+   "Khalid"
+  ],
+  "answer": 1,
+  "why": "Sa'd said that he could not do what Anas did.",
+  "source": "Bukhari 2805",
+  "about": "Anas ibn an-Nadr"
+ },
+ {
+  "id": "anas5",
+  "chapter": "anas",
+  "stars": 2,
+  "text": "How did his sister recognise him?",
+  "options": [
+   "By his fingertips",
+   "By his cloak",
+   "By his sword"
+  ],
+  "answer": 0,
+  "why": "He had more than eighty wounds.",
+  "source": "Bukhari 2805",
+  "about": "Anas ibn an-Nadr"
+ },
+ {
+  "id": "anas6",
+  "chapter": "anas",
+  "stars": 2,
+  "text": "What did he ask Allah to excuse?",
+  "options": [
+   "His debts",
+   "His own absence",
+   "What his companions had done"
+  ],
+  "answer": 2,
+  "why": "He freed himself from what the idolaters had done.",
+  "source": "Bukhari 2805",
+  "about": "Anas ibn an-Nadr"
+ },
+ {
+  "id": "anas7",
+  "chapter": "anas",
+  "stars": 2,
+  "text": "Who said that an ayah was revealed about people like him?",
+  "options": [
+   "His nephew Anas ibn Malik",
+   "Abu Hurayrah",
+   "Bilal"
+  ],
+  "answer": 0,
+  "why": "Men who were true to what they promised Allah.",
+  "source": "Bukhari 2805",
+  "about": null
+ },
+ {
+  "id": "anas8",
+  "chapter": "anas",
+  "stars": 2,
+  "text": "Which ayah was it?",
+  "options": [
+   "Read in the name of your Lord",
+   "Men who were true to their promise",
+   "Allah is the Light"
+  ],
+  "answer": 1,
+  "why": "It is in Surah al-Ahzab.",
+  "source": "Qur'an 33:23",
+  "about": "Anas ibn an-Nadr"
+ },
+ {
+  "id": "anas9",
+  "chapter": "anas",
+  "stars": 3,
+  "text": "What had his sister ar-Rubayyi' broken?",
+  "options": [
+   "A girl's tooth",
+   "A promise",
+   "A jar"
+  ],
+  "answer": 0,
+  "why": "The girl's family forgave her in the end.",
+  "source": "Bukhari 2703",
+  "about": "Anas ibn an-Nadr"
+ },
+ {
+  "id": "anas10",
+  "chapter": "anas",
+  "stars": 3,
+  "text": "What does Allah do for some of His servants?",
+  "options": [
+   "Fulfils their oath when they swear by Him",
+   "Makes them kings",
+   "Hides their names"
+  ],
+  "answer": 0,
+  "why": "The Prophet ﷺ said it about this event.",
+  "source": "Bukhari 2703",
+  "about": "Anas ibn an-Nadr"
+ },
+ {
+  "id": "bilal1",
+  "chapter": "bilal",
+  "stars": 1,
+  "text": "What did the Prophet ﷺ tell Bilal to do?",
+  "options": [
+   "Lead the army",
+   "Call people to prayer",
+   "Write letters"
+  ],
+  "answer": 1,
+  "why": "Others had suggested a bell or a horn.",
+  "source": "Bukhari 604",
+  "about": "Bilal ibn Rabah"
+ },
+ {
+  "id": "bilal2",
+  "chapter": "bilal",
+  "stars": 1,
+  "text": "What did Bilal say while he was being hurt?",
+  "options": [
+   "Help me",
+   "I give in",
+   "One, One"
+  ],
+  "answer": 2,
+  "why": "He was one of the first to show his Islam openly.",
+  "source": "Ibn Majah 150",
+  "about": "Bilal ibn Rabah"
+ },
+ {
+  "id": "bilal3",
+  "chapter": "bilal",
+  "stars": 1,
+  "text": "Who set Bilal free?",
+  "options": [
+   "'Uthman",
+   "'Umar",
+   "Abu Bakr"
+  ],
+  "answer": 2,
+  "why": "'Umar called them both our masters.",
+  "source": "Bukhari 3754",
+  "about": "Bilal ibn Rabah"
+ },
+ {
+  "id": "bilal4",
+  "chapter": "bilal",
+  "stars": 2,
+  "text": "What did the Prophet ﷺ hear in Paradise?",
+  "options": [
+   "Bilal's footsteps",
+   "Bilal's name",
+   "Bilal's adhan"
+  ],
+  "answer": 0,
+  "why": "He asked him about his most hopeful deed.",
+  "source": "Bukhari 1149",
+  "about": null
+ },
+ {
+  "id": "bilal5",
+  "chapter": "bilal",
+  "stars": 2,
+  "text": "What did Bilal do every time he purified himself?",
+  "options": [
+   "Read a poem",
+   "Gave charity",
+   "Prayed"
+  ],
+  "answer": 2,
+  "why": "He prayed whatever Allah had written for him.",
+  "source": "Bukhari 1149",
+  "about": "Bilal ibn Rabah"
+ },
+ {
+  "id": "bilal6",
+  "chapter": "bilal",
+  "stars": 2,
+  "text": "What did he long for when he was ill in Madinah?",
+  "options": [
+   "The sea",
+   "The valley of Makkah",
+   "His old house"
+  ],
+  "answer": 1,
+  "why": "The Prophet ﷺ prayed for them to love Madinah.",
+  "source": "Bukhari 1889",
+  "about": "Bilal ibn Rabah"
+ },
+ {
+  "id": "bilal7",
+  "chapter": "bilal",
+  "stars": 2,
+  "text": "Whom did he recognise at Badr?",
+  "options": [
+   "Umayyah ibn Khalaf",
+   "Suraqah",
+   "Abu Lahab"
+  ],
+  "answer": 0,
+  "why": "He was one of the leaders of disbelief in Makkah.",
+  "source": "Bukhari 3971",
+  "about": "Bilal ibn Rabah"
+ },
+ {
+  "id": "bilal8",
+  "chapter": "bilal",
+  "stars": 2,
+  "text": "Which building did he enter with the Prophet ﷺ?",
+  "options": [
+   "The cave of Hira'",
+   "The Kaaba",
+   "The palace of Khosrow"
+  ],
+  "answer": 1,
+  "why": "Ibn 'Umar asked him where the Prophet ﷺ had prayed.",
+  "source": "Bukhari 505",
+  "about": "Bilal ibn Rabah"
+ },
+ {
+  "id": "bilal9",
+  "chapter": "bilal",
+  "stars": 3,
+  "text": "Who gave the call when it was time to stop eating suhoor?",
+  "options": [
+   "Ibn Umm Maktum",
+   "Anas",
+   "Zayd"
+  ],
+  "answer": 0,
+  "why": "Bilal called before dawn, to wake the sleepers.",
+  "source": "Bukhari 617",
+  "about": "Bilal ibn Rabah"
+ },
+ {
+  "id": "bilal10",
+  "chapter": "bilal",
+  "stars": 3,
+  "text": "Who saw the words of the adhan in a dream?",
+  "options": [
+   "'Abdullah ibn Zayd",
+   "Abu Dharr",
+   "Talhah"
+  ],
+  "answer": 0,
+  "why": "He taught them to Bilal, who had the more beautiful voice.",
+  "source": "Abu Dawud 499",
+  "about": "Bilal ibn Rabah"
+ },
+ {
+  "id": "khadijah1",
+  "chapter": "khadijah",
+  "stars": 1,
+  "text": "How was Khadijah related to the Prophet ﷺ?",
+  "options": [
+   "She was his aunt",
+   "She was his sister",
+   "She was his first wife"
+  ],
+  "answer": 2,
+  "why": "He married nobody else while she was alive.",
+  "source": "Muslim 2436",
+  "about": "Khadijah bint Khuwaylid"
+ },
+ {
+  "id": "khadijah2",
+  "chapter": "khadijah",
+  "stars": 1,
+  "text": "What did she do when he came home shaken?",
+  "options": [
+   "Called a doctor",
+   "Went to Safa",
+   "Covered and comforted him"
+  ],
+  "answer": 2,
+  "why": "She told him that Allah would never disgrace him.",
+  "source": "Bukhari 3",
+  "about": "Khadijah bint Khuwaylid"
+ },
+ {
+  "id": "khadijah3",
+  "chapter": "khadijah",
+  "stars": 2,
+  "text": "Who sent her greetings of peace?",
+  "options": [
+   "Waraqah",
+   "Allah and Jibril",
+   "The king of Abyssinia"
+  ],
+  "answer": 1,
+  "why": "Jibril told the Prophet ﷺ to pass them on.",
+  "source": "Bukhari 3820",
+  "about": "Khadijah bint Khuwaylid"
+ },
+ {
+  "id": "khadijah4",
+  "chapter": "khadijah",
+  "stars": 2,
+  "text": "What is her house in Paradise made of?",
+  "options": [
+   "Emerald",
+   "Hollow pearl",
+   "Gold bricks"
+  ],
+  "answer": 1,
+  "why": "There is no noise in it and no tiredness.",
+  "source": "Bukhari 3820",
+  "about": "Khadijah bint Khuwaylid"
+ },
+ {
+  "id": "khadijah5",
+  "chapter": "khadijah",
+  "stars": 2,
+  "text": "To whom did the Prophet ﷺ send meat after she died?",
+  "options": [
+   "Her tenants",
+   "Her friends",
+   "The poets"
+  ],
+  "answer": 1,
+  "why": "He never stopped remembering her.",
+  "source": "Bukhari 3818",
+  "about": "Khadijah bint Khuwaylid"
+ },
+ {
+  "id": "khadijah6",
+  "chapter": "khadijah",
+  "stars": 2,
+  "text": "Whose voice reminded him of her?",
+  "options": [
+   "Her servant's",
+   "Her sister Halah's",
+   "Her niece's"
+  ],
+  "answer": 1,
+  "why": "It moved him when she asked to come in.",
+  "source": "Bukhari 3821",
+  "about": "Khadijah bint Khuwaylid"
+ },
+ {
+  "id": "khadijah7",
+  "chapter": "khadijah",
+  "stars": 2,
+  "text": "To whom did she take him after the first revelation?",
+  "options": [
+   "Abu Talib",
+   "Waraqah",
+   "Abu Bakr"
+  ],
+  "answer": 1,
+  "why": "He was her cousin, and knew the earlier scriptures.",
+  "source": "Bukhari 3",
+  "about": "Khadijah bint Khuwaylid"
+ },
+ {
+  "id": "khadijah8",
+  "chapter": "khadijah",
+  "stars": 2,
+  "text": "What work did she do in Makkah?",
+  "options": [
+   "She was a farmer",
+   "She was a teacher",
+   "She ran her own trade"
+  ],
+  "answer": 2,
+  "why": "He took her goods to Syria.",
+  "source": "al-Raheeq al-Makhtum",
+  "about": "Khadijah bint Khuwaylid"
+ },
+ {
+  "id": "khadijah9",
+  "chapter": "khadijah",
+  "stars": 3,
+  "text": "Who is named with her among the best of women?",
+  "options": [
+   "Sarah",
+   "Hajar",
+   "Maryam"
+  ],
+  "answer": 2,
+  "why": "Each was the best of the women of her time.",
+  "source": "Bukhari 3815",
+  "about": "Khadijah bint Khuwaylid"
+ },
+ {
+  "id": "khadijah10",
+  "chapter": "khadijah",
+  "stars": 3,
+  "text": "What of hers did the Prophet ﷺ see after Badr?",
+  "options": [
+   "A letter",
+   "A ring",
+   "A necklace"
+  ],
+  "answer": 2,
+  "why": "Their daughter Zaynab had sent it.",
+  "source": "Abu Dawud 2692",
+  "about": "Khadijah bint Khuwaylid"
+ },
+ {
+  "id": "adam1",
+  "chapter": "adam",
+  "stars": 1,
+  "text": "What was Adam created from?",
+  "options": [
+   "Clay",
+   "Light",
+   "Fire"
+  ],
+  "answer": 0,
+  "why": "From a handful taken from the whole earth.",
+  "source": "Qur'an 38:71; Abu Dawud 4693",
+  "about": "Adam"
+ },
+ {
+  "id": "adam2",
+  "chapter": "adam",
+  "stars": 1,
+  "text": "Who refused to bow down to Adam?",
+  "options": [
+   "Mika'il",
+   "Iblis",
+   "Jibril"
+  ],
+  "answer": 1,
+  "why": "He said that he was better, because he was made from fire.",
+  "source": "Qur'an 7:11-12",
+  "about": "Adam"
+ },
+ {
+  "id": "adam3",
+  "chapter": "adam",
+  "stars": 1,
+  "text": "What greeting did Adam give the angels?",
+  "options": [
+   "Good morning",
+   "Marhaba",
+   "As-salamu 'alaykum"
+  ],
+  "answer": 2,
+  "why": "Allah told him that it would be the greeting of his children.",
+  "source": "Bukhari 3326",
+  "about": "Adam"
+ },
+ {
+  "id": "adam4",
+  "chapter": "adam",
+  "stars": 2,
+  "text": "What did Allah teach Adam?",
+  "options": [
+   "How to build ships",
+   "How to write poems",
+   "The names of all things"
+  ],
+  "answer": 2,
+  "why": "The angels did not know them.",
+  "source": "Qur'an 2:31",
+  "about": "Adam"
+ },
+ {
+  "id": "adam5",
+  "chapter": "adam",
+  "stars": 2,
+  "text": "What were Adam and his wife told not to go near?",
+  "options": [
+   "A gate",
+   "One tree",
+   "A river"
+  ],
+  "answer": 1,
+  "why": "Everything else in the Garden was theirs.",
+  "source": "Qur'an 2:35",
+  "about": "Adam"
+ },
+ {
+  "id": "adam6",
+  "chapter": "adam",
+  "stars": 2,
+  "text": "What did they do after eating from it?",
+  "options": [
+   "Blamed each other",
+   "Hid forever",
+   "Asked Allah to forgive them"
+  ],
+  "answer": 2,
+  "why": "Allah accepted their repentance.",
+  "source": "Qur'an 7:23",
+  "about": "Adam"
+ },
+ {
+  "id": "adam7",
+  "chapter": "adam",
+  "stars": 2,
+  "text": "On which day was Adam created?",
+  "options": [
+   "Friday",
+   "Thursday",
+   "Monday"
+  ],
+  "answer": 0,
+  "why": "It is the best day that the sun rises on.",
+  "source": "Muslim 854",
+  "about": "Adam"
+ },
+ {
+  "id": "adam8",
+  "chapter": "adam",
+  "stars": 2,
+  "text": "What did the angels add when they returned his greeting?",
+  "options": [
+   "A song",
+   "The mercy of Allah",
+   "His name"
+  ],
+  "answer": 1,
+  "why": "They said wa rahmatullah.",
+  "source": "Bukhari 3326",
+  "about": "Adam"
+ },
+ {
+  "id": "adam9",
+  "chapter": "adam",
+  "stars": 3,
+  "text": "Who argued with Adam and lost?",
+  "options": [
+   "Musa",
+   "'Isa",
+   "Nuh"
+  ],
+  "answer": 0,
+  "why": "Adam said that it had been written for him before he was created.",
+  "source": "Bukhari 3409",
+  "about": "Adam"
+ },
+ {
+  "id": "adam10",
+  "chapter": "adam",
+  "stars": 3,
+  "text": "What showed Adam's son how to bury his brother?",
+  "options": [
+   "A lion",
+   "A crow",
+   "A dream"
+  ],
+  "answer": 1,
+  "why": "Allah sent it, scratching at the ground.",
+  "source": "Qur'an 5:31",
+  "about": "Adam"
+ },
+ {
+  "id": "yusuf1",
+  "chapter": "yusuf",
+  "stars": 1,
+  "text": "Who was Yusuf's father?",
+  "options": [
+   "Ya'qub",
+   "Zakariyya",
+   "Dawud"
+  ],
+  "answer": 0,
+  "why": "He was a prophet, the son of a prophet.",
+  "source": "Bukhari 3383",
+  "about": "Yusuf"
+ },
+ {
+  "id": "yusuf2",
+  "chapter": "yusuf",
+  "stars": 1,
+  "text": "Where did his brothers leave him?",
+  "options": [
+   "On a ship",
+   "In a forest",
+   "In a well"
+  ],
+  "answer": 2,
+  "why": "A caravan later found him.",
+  "source": "Qur'an 12:15",
+  "about": "Yusuf"
+ },
+ {
+  "id": "yusuf3",
+  "chapter": "yusuf",
+  "stars": 1,
+  "text": "What did Yusuf see bowing in his dream?",
+  "options": [
+   "Seven cows",
+   "Twelve kings",
+   "Eleven stars, the sun and the moon"
+  ],
+  "answer": 2,
+  "why": "His father told him not to tell his brothers.",
+  "source": "Qur'an 12:4",
+  "about": "Yusuf"
+ },
+ {
+  "id": "yusuf4",
+  "chapter": "yusuf",
+  "stars": 2,
+  "text": "What did the brothers say had eaten him?",
+  "options": [
+   "A lion",
+   "A bear",
+   "A wolf"
+  ],
+  "answer": 2,
+  "why": "They brought back his shirt with false blood.",
+  "source": "Qur'an 12:17-18",
+  "about": "Yusuf"
+ },
+ {
+  "id": "yusuf5",
+  "chapter": "yusuf",
+  "stars": 2,
+  "text": "What proved that Yusuf was telling the truth?",
+  "options": [
+   "His shirt was torn from behind",
+   "A witness saw it all",
+   "A letter"
+  ],
+  "answer": 0,
+  "why": "He had been running away from her.",
+  "source": "Qur'an 12:26-28",
+  "about": "Yusuf"
+ },
+ {
+  "id": "yusuf6",
+  "chapter": "yusuf",
+  "stars": 2,
+  "text": "What did the seven fat cows mean?",
+  "options": [
+   "Seven rivers",
+   "Seven kings",
+   "Seven good years"
+  ],
+  "answer": 2,
+  "why": "Seven hard years would follow them.",
+  "source": "Qur'an 12:47-48",
+  "about": "Yusuf"
+ },
+ {
+  "id": "yusuf7",
+  "chapter": "yusuf",
+  "stars": 2,
+  "text": "What was Yusuf put in charge of?",
+  "options": [
+   "The ships",
+   "The army",
+   "The storehouses"
+  ],
+  "answer": 2,
+  "why": "The king trusted him completely.",
+  "source": "Qur'an 12:55",
+  "about": "Yusuf"
+ },
+ {
+  "id": "yusuf8",
+  "chapter": "yusuf",
+  "stars": 2,
+  "text": "What did Yusuf say to his brothers in the end?",
+  "options": [
+   "There is no blame on you today",
+   "Leave my city",
+   "You will be punished"
+  ],
+  "answer": 0,
+  "why": "He asked Allah to forgive them.",
+  "source": "Qur'an 12:92",
+  "about": "Yusuf"
+ },
+ {
+  "id": "yusuf9",
+  "chapter": "yusuf",
+  "stars": 3,
+  "text": "How did Ya'qub get his sight back?",
+  "options": [
+   "Yusuf's shirt was laid on his face",
+   "He washed in a river",
+   "After forty years"
+  ],
+  "answer": 0,
+  "why": "The smell of Yusuf had reached him from far away.",
+  "source": "Qur'an 12:94-96",
+  "about": null
+ },
+ {
+  "id": "yusuf10",
+  "chapter": "yusuf",
+  "stars": 3,
+  "text": "What did Yusuf ask for at the height of his power?",
+  "options": [
+   "To die as a Muslim",
+   "A longer life",
+   "A bigger kingdom"
+  ],
+  "answer": 0,
+  "why": "And to be joined with the righteous.",
+  "source": "Qur'an 12:101",
+  "about": "Yusuf"
+ },
+ {
+  "id": "sulayman1",
+  "chapter": "sulayman",
+  "stars": 1,
+  "text": "Who was Sulayman's father?",
+  "options": [
+   "Musa",
+   "Dawud",
+   "Ishaq"
+  ],
+  "answer": 1,
+  "why": "Allah gave them both knowledge.",
+  "source": "Qur'an 27:15",
+  "about": "Sulayman"
+ },
+ {
+  "id": "sulayman2",
+  "chapter": "sulayman",
+  "stars": 1,
+  "text": "Which tiny creature did Sulayman hear and smile at?",
+  "options": [
+   "A spider",
+   "A bee",
+   "An ant"
+  ],
+  "answer": 2,
+  "why": "It warned the others to go into their homes.",
+  "source": "Qur'an 27:18-19",
+  "about": "Sulayman"
+ },
+ {
+  "id": "sulayman3",
+  "chapter": "sulayman",
+  "stars": 1,
+  "text": "Which bird brought him news?",
+  "options": [
+   "The eagle",
+   "The crow",
+   "The hoopoe"
+  ],
+  "answer": 2,
+  "why": "It had seen a queen in Saba.",
+  "source": "Qur'an 27:20-22",
+  "about": "Sulayman"
+ },
+ {
+  "id": "sulayman4",
+  "chapter": "sulayman",
+  "stars": 2,
+  "text": "What did the people of Saba bow down to?",
+  "options": [
+   "The sun",
+   "A golden calf",
+   "A river"
+  ],
+  "answer": 0,
+  "why": "Their queen later submitted to Allah.",
+  "source": "Qur'an 27:24",
+  "about": "Sulayman"
+ },
+ {
+  "id": "sulayman5",
+  "chapter": "sulayman",
+  "stars": 2,
+  "text": "What was put under his command to carry him?",
+  "options": [
+   "The clouds",
+   "A winged horse",
+   "The wind"
+  ],
+  "answer": 2,
+  "why": "A month's journey in a morning.",
+  "source": "Qur'an 34:12",
+  "about": "Sulayman"
+ },
+ {
+  "id": "sulayman6",
+  "chapter": "sulayman",
+  "stars": 2,
+  "text": "How did his letter to the queen begin?",
+  "options": [
+   "With her titles",
+   "With a threat",
+   "In the name of Allah"
+  ],
+  "answer": 2,
+  "why": "In the name of Allah, the Most Merciful.",
+  "source": "Qur'an 27:30",
+  "about": "Sulayman"
+ },
+ {
+  "id": "sulayman7",
+  "chapter": "sulayman",
+  "stars": 2,
+  "text": "What did the queen think the glass floor was?",
+  "options": [
+   "Water",
+   "Ice",
+   "Silver"
+  ],
+  "answer": 0,
+  "why": "She understood then how wrong she had been.",
+  "source": "Qur'an 27:44",
+  "about": "Sulayman"
+ },
+ {
+  "id": "sulayman8",
+  "chapter": "sulayman",
+  "stars": 2,
+  "text": "How did he find the real mother of a baby?",
+  "options": [
+   "He waited a year",
+   "He asked for a knife",
+   "He asked the neighbours"
+  ],
+  "answer": 1,
+  "why": "The real mother gave up her claim to save him.",
+  "source": "Bukhari 3427",
+  "about": "Sulayman"
+ },
+ {
+  "id": "sulayman9",
+  "chapter": "sulayman",
+  "stars": 3,
+  "text": "What ate through his staff after he died?",
+  "options": [
+   "Fire",
+   "The sea",
+   "A creature of the earth"
+  ],
+  "answer": 2,
+  "why": "The jinn had not known that he was dead.",
+  "source": "Qur'an 34:14",
+  "about": "Sulayman"
+ },
+ {
+  "id": "sulayman10",
+  "chapter": "sulayman",
+  "stars": 3,
+  "text": "What did Sulayman say his power was?",
+  "options": [
+   "A test from his Lord",
+   "His by right",
+   "A secret"
+  ],
+  "answer": 0,
+  "why": "To see whether he would be thankful.",
+  "source": "Qur'an 27:40",
+  "about": "Sulayman"
+ },
+ {
+  "id": "aisha1",
+  "chapter": "aisha",
+  "stars": 1,
+  "text": "Who was 'A'ishah's father?",
+  "options": [
+   "Abu Bakr",
+   "'Umar",
+   "'Uthman"
+  ],
+  "answer": 0,
+  "why": "He was the closest friend of the Prophet ﷺ.",
+  "source": "Bukhari 3662",
+  "about": "'A'ishah bint Abi Bakr"
+ },
+ {
+  "id": "aisha2",
+  "chapter": "aisha",
+  "stars": 1,
+  "text": "Who sent greetings to 'A'ishah through the Prophet ﷺ?",
+  "options": [
+   "The king of Persia",
+   "Jibril",
+   "Maryam"
+  ],
+  "answer": 1,
+  "why": "She said that he could see what she could not.",
+  "source": "Bukhari 3768",
+  "about": "'A'ishah bint Abi Bakr"
+ },
+ {
+  "id": "aisha3",
+  "chapter": "aisha",
+  "stars": 2,
+  "text": "What did they mostly live on at home?",
+  "options": [
+   "Dates and water",
+   "Meat and bread",
+   "Fish"
+  ],
+  "answer": 0,
+  "why": "Two months could pass without a cooking fire.",
+  "source": "Bukhari 6459",
+  "about": "'A'ishah bint Abi Bakr"
+ },
+ {
+  "id": "aisha4",
+  "chapter": "aisha",
+  "stars": 2,
+  "text": "How many dates did she have to give a mother?",
+  "options": [
+   "Ten",
+   "Seven",
+   "One"
+  ],
+  "answer": 2,
+  "why": "The mother split it between her two daughters.",
+  "source": "Bukhari 1418",
+  "about": "'A'ishah bint Abi Bakr"
+ },
+ {
+  "id": "aisha5",
+  "chapter": "aisha",
+  "stars": 2,
+  "text": "How did she describe the character of the Prophet ﷺ?",
+  "options": [
+   "It was a mountain",
+   "It was the sea",
+   "It was the Qur'an"
+  ],
+  "answer": 2,
+  "why": "She was asked about it after he died.",
+  "source": "Muslim 746",
+  "about": "'A'ishah bint Abi Bakr"
+ },
+ {
+  "id": "aisha6",
+  "chapter": "aisha",
+  "stars": 2,
+  "text": "Where did Allah declare her innocence?",
+  "options": [
+   "In the Qur'an",
+   "In a letter",
+   "In a dream"
+  ],
+  "answer": 0,
+  "why": "In Surah an-Nur.",
+  "source": "Qur'an 24:11",
+  "about": "'A'ishah bint Abi Bakr"
+ },
+ {
+  "id": "aisha7",
+  "chapter": "aisha",
+  "stars": 2,
+  "text": "What was revealed when her necklace was lost?",
+  "options": [
+   "The fast of Ramadan",
+   "The direction of prayer",
+   "Permission to purify with earth"
+  ],
+  "answer": 2,
+  "why": "There was no water in that place.",
+  "source": "Bukhari 334",
+  "about": "'A'ishah bint Abi Bakr"
+ },
+ {
+  "id": "aisha8",
+  "chapter": "aisha",
+  "stars": 2,
+  "text": "Whose words did she repeat when she was slandered?",
+  "options": [
+   "The father of Yusuf",
+   "Ibrahim",
+   "The mother of Musa"
+  ],
+  "answer": 0,
+  "why": "Beautiful patience, and Allah is the One whose help is sought.",
+  "source": "Bukhari 4750",
+  "about": "'A'ishah bint Abi Bakr"
+ },
+ {
+  "id": "aisha9",
+  "chapter": "aisha",
+  "stars": 3,
+  "text": "What did she soften for the Prophet ﷺ in his last moments?",
+  "options": [
+   "A tooth-stick",
+   "Bread",
+   "A pillow"
+  ],
+  "answer": 0,
+  "why": "She saw him looking at it and knew that he wanted it.",
+  "source": "Bukhari 4449",
+  "about": "'A'ishah bint Abi Bakr"
+ },
+ {
+  "id": "aisha10",
+  "chapter": "aisha",
+  "stars": 3,
+  "text": "What did she choose when she was given a choice?",
+  "options": [
+   "A palace",
+   "To return to Makkah",
+   "Allah, His Messenger and the Hereafter"
+  ],
+  "answer": 2,
+  "why": "She said that there was no need to ask her parents.",
+  "source": "Bukhari 4785",
+  "about": "'A'ishah bint Abi Bakr"
+ },
+ {
+  "id": "fatimah1",
+  "chapter": "fatimah",
+  "stars": 1,
+  "text": "Who was Fatimah's father?",
+  "options": [
+   "al-'Abbas",
+   "The Prophet Muhammad ﷺ",
+   "Abu Bakr"
+  ],
+  "answer": 1,
+  "why": "He said that she was a part of him.",
+  "source": "Bukhari 3767",
+  "about": "Fatimah bint Muhammad ﷺ"
+ },
+ {
+  "id": "fatimah2",
+  "chapter": "fatimah",
+  "stars": 1,
+  "text": "Whom did Fatimah marry?",
+  "options": [
+   "az-Zubayr",
+   "'Ali",
+   "'Uthman"
+  ],
+  "answer": 1,
+  "why": "Their home was simple.",
+  "source": "Bukhari 3705",
+  "about": "Fatimah bint Muhammad ﷺ"
+ },
+ {
+  "id": "fatimah3",
+  "chapter": "fatimah",
+  "stars": 2,
+  "text": "What did the Prophet ﷺ do when she came in?",
+  "options": [
+   "Sent for food",
+   "Kept working",
+   "Stood up for her"
+  ],
+  "answer": 2,
+  "why": "He kissed her and gave her his seat.",
+  "source": "Tirmidhi 3872",
+  "about": "Fatimah bint Muhammad ﷺ"
+ },
+ {
+  "id": "fatimah4",
+  "chapter": "fatimah",
+  "stars": 2,
+  "text": "What did she take off his back by the Kaaba?",
+  "options": [
+   "A net",
+   "The insides of a camel",
+   "A heavy stone"
+  ],
+  "answer": 1,
+  "why": "Men of Quraysh had put it there while he prayed.",
+  "source": "Bukhari 240",
+  "about": "Fatimah bint Muhammad ﷺ"
+ },
+ {
+  "id": "fatimah5",
+  "chapter": "fatimah",
+  "stars": 2,
+  "text": "How did she stop his bleeding at Uhud?",
+  "options": [
+   "With ashes from a burned mat",
+   "With honey",
+   "With cold water"
+  ],
+  "answer": 0,
+  "why": "Water alone had not stopped it.",
+  "source": "Bukhari 4075",
+  "about": "Fatimah bint Muhammad ﷺ"
+ },
+ {
+  "id": "fatimah6",
+  "chapter": "fatimah",
+  "stars": 2,
+  "text": "What made her laugh after she wept?",
+  "options": [
+   "A joke",
+   "She would be the first to follow him",
+   "News of a victory"
+  ],
+  "answer": 1,
+  "why": "He also told her that she would lead the women of Paradise.",
+  "source": "Bukhari 3624",
+  "about": "Fatimah bint Muhammad ﷺ"
+ },
+ {
+  "id": "fatimah7",
+  "chapter": "fatimah",
+  "stars": 2,
+  "text": "What was she given instead of a servant?",
+  "options": [
+   "A new house",
+   "A camel",
+   "Words to remember Allah with"
+  ],
+  "answer": 2,
+  "why": "To say before going to sleep.",
+  "source": "Bukhari 3705",
+  "about": "Fatimah bint Muhammad ﷺ"
+ },
+ {
+  "id": "fatimah8",
+  "chapter": "fatimah",
+  "stars": 2,
+  "text": "Who are the leaders of the young people of Paradise?",
+  "options": [
+   "Usamah and Zayd",
+   "Anas and Jabir",
+   "al-Hasan and al-Husayn"
+  ],
+  "answer": 2,
+  "why": "They were her two sons.",
+  "source": "Tirmidhi 3768",
+  "about": "Fatimah bint Muhammad ﷺ"
+ },
+ {
+  "id": "fatimah9",
+  "chapter": "fatimah",
+  "stars": 3,
+  "text": "About how long did she live after the Prophet ﷺ?",
+  "options": [
+   "Ten years",
+   "Two days",
+   "Six months"
+  ],
+  "answer": 2,
+  "why": "She was the first of his family to follow him.",
+  "source": "Bukhari 4240",
+  "about": "Fatimah bint Muhammad ﷺ"
+ },
+ {
+  "id": "fatimah10",
+  "chapter": "fatimah",
+  "stars": 3,
+  "text": "In what did 'A'ishah say Fatimah was most like him?",
+  "options": [
+   "Her handwriting",
+   "How she sat, stood and behaved",
+   "Her height"
+  ],
+  "answer": 1,
+  "why": "She had seen nobody closer to him.",
+  "source": "Tirmidhi 3872",
+  "about": "Fatimah bint Muhammad ﷺ"
+ },
+ {
+  "id": "musab1",
+  "chapter": "musab",
+  "stars": 1,
+  "text": "What was Mus'ab sent to Madinah to do?",
+  "options": [
+   "Build a wall",
+   "Teach the Qur'an",
+   "Buy land"
+  ],
+  "answer": 1,
+  "why": "He arrived before the Prophet ﷺ.",
+  "source": "Bukhari 3925",
+  "about": "Mus'ab ibn 'Umayr"
+ },
+ {
+  "id": "musab2",
+  "chapter": "musab",
+  "stars": 1,
+  "text": "In which battle was he killed?",
+  "options": [
+   "Uhud",
+   "The Trench",
+   "Badr"
+  ],
+  "answer": 0,
+  "why": "He left only one cloak.",
+  "source": "Bukhari 4047",
+  "about": "Mus'ab ibn 'Umayr"
+ },
+ {
+  "id": "musab3",
+  "chapter": "musab",
+  "stars": 2,
+  "text": "What was put over his feet when he was buried?",
+  "options": [
+   "Sand",
+   "Sweet-smelling grass",
+   "A silk cloth"
+  ],
+  "answer": 1,
+  "why": "His cloak was too short to cover all of him.",
+  "source": "Bukhari 1276",
+  "about": "Mus'ab ibn 'Umayr"
+ },
+ {
+  "id": "musab4",
+  "chapter": "musab",
+  "stars": 2,
+  "text": "Who came with him to teach in Madinah?",
+  "options": [
+   "Khalid",
+   "Abu Lubabah",
+   "Ibn Umm Maktum"
+  ],
+  "answer": 2,
+  "why": "They were the first to arrive.",
+  "source": "Bukhari 3924",
+  "about": "Mus'ab ibn 'Umayr"
+ },
+ {
+  "id": "musab5",
+  "chapter": "musab",
+  "stars": 2,
+  "text": "What did Usayd do with his spear before he listened?",
+  "options": [
+   "Stuck it in the ground",
+   "Broke it",
+   "Threw it away"
+  ],
+  "answer": 0,
+  "why": "Mus'ab had asked him to sit and hear it first.",
+  "source": "al-Raheeq al-Makhtum",
+  "about": "Mus'ab ibn 'Umayr"
+ },
+ {
+  "id": "musab6",
+  "chapter": "musab",
+  "stars": 2,
+  "text": "What had he been known for as a young man in Makkah?",
+  "options": [
+   "His fine clothes",
+   "His horses",
+   "His poetry"
+  ],
+  "answer": 0,
+  "why": "He gave it all up.",
+  "source": "al-Dhahabi, Siyar A'lam al-Nubala",
+  "about": "Mus'ab ibn 'Umayr"
+ },
+ {
+  "id": "musab7",
+  "chapter": "musab",
+  "stars": 2,
+  "text": "What did he carry at Uhud?",
+  "options": [
+   "The treasury",
+   "The food",
+   "The banner"
+  ],
+  "answer": 2,
+  "why": "He held it up until he was killed.",
+  "source": "al-Raheeq al-Makhtum",
+  "about": "Mus'ab ibn 'Umayr"
+ },
+ {
+  "id": "musab8",
+  "chapter": "musab",
+  "stars": 2,
+  "text": "What had children in Madinah learned before the Hijrah?",
+  "options": [
+   "Archery",
+   "Surahs of the Qur'an",
+   "Persian"
+  ],
+  "answer": 1,
+  "why": "Al-Bara' was one of them.",
+  "source": "Bukhari 3925",
+  "about": "Mus'ab ibn 'Umayr"
+ },
+ {
+  "id": "musab9",
+  "chapter": "musab",
+  "stars": 3,
+  "text": "In whose home did he stay in Madinah?",
+  "options": [
+   "Anas ibn Malik",
+   "Abu Ayyub",
+   "As'ad ibn Zurarah"
+  ],
+  "answer": 2,
+  "why": "They went from garden to garden together.",
+  "source": "al-Raheeq al-Makhtum",
+  "about": "Mus'ab ibn 'Umayr"
+ },
+ {
+  "id": "musab10",
+  "chapter": "musab",
+  "stars": 3,
+  "text": "What did Khabbab say about Mus'ab's reward?",
+  "options": [
+   "He was paid in gold",
+   "All of it was waiting for him",
+   "His son received it"
+  ],
+  "answer": 1,
+  "why": "He died without tasting any of it in this world.",
+  "source": "Bukhari 1276",
+  "about": "Mus'ab ibn 'Umayr"
+ },
+ {
+  "id": "sadmuadh1",
+  "chapter": "sadmuadh",
+  "stars": 1,
+  "text": "Which people did Sa'd belong to?",
+  "options": [
+   "Quraysh",
+   "The Ansar",
+   "The Persians"
+  ],
+  "answer": 1,
+  "why": "He was a leader in Madinah.",
+  "source": "Bukhari 3804",
+  "about": "Sa'd ibn Mu'adh"
+ },
+ {
+  "id": "sadmuadh2",
+  "chapter": "sadmuadh",
+  "stars": 1,
+  "text": "What shook when Sa'd died?",
+  "options": [
+   "Mount Uhud",
+   "The Throne of the Most Merciful",
+   "The mosque"
+  ],
+  "answer": 1,
+  "why": "The Prophet ﷺ told his Companions.",
+  "source": "Bukhari 3803",
+  "about": "Sa'd ibn Mu'adh"
+ },
+ {
+  "id": "sadmuadh3",
+  "chapter": "sadmuadh",
+  "stars": 2,
+  "text": "What wounded him in the battle of the Trench?",
+  "options": [
+   "A sword",
+   "A fall",
+   "An arrow"
+  ],
+  "answer": 2,
+  "why": "It struck a vein in his arm.",
+  "source": "Bukhari 4122",
+  "about": "Sa'd ibn Mu'adh"
+ },
+ {
+  "id": "sadmuadh4",
+  "chapter": "sadmuadh",
+  "stars": 2,
+  "text": "Where was a tent put up for him?",
+  "options": [
+   "On Mount Uhud",
+   "By the trench",
+   "In the mosque"
+  ],
+  "answer": 2,
+  "why": "So that the Prophet ﷺ could visit him from close by.",
+  "source": "Bukhari 463",
+  "about": "Sa'd ibn Mu'adh"
+ },
+ {
+  "id": "sadmuadh5",
+  "chapter": "sadmuadh",
+  "stars": 2,
+  "text": "What in Paradise is softer than silk?",
+  "options": [
+   "Sa'd's handkerchiefs",
+   "The leaves",
+   "The sand"
+  ],
+  "answer": 0,
+  "why": "The Companions were admiring a piece of silk.",
+  "source": "Bukhari 3802",
+  "about": null
+ },
+ {
+  "id": "sadmuadh6",
+  "chapter": "sadmuadh",
+  "stars": 2,
+  "text": "What did the Prophet ﷺ tell people to do when Sa'd arrived?",
+  "options": [
+   "Bring him food",
+   "Be silent",
+   "Stand up for their leader"
+  ],
+  "answer": 2,
+  "why": "He came riding on a donkey, still wounded.",
+  "source": "Bukhari 3804",
+  "about": "Sa'd ibn Mu'adh"
+ },
+ {
+  "id": "sadmuadh7",
+  "chapter": "sadmuadh",
+  "stars": 2,
+  "text": "What did he ask his people to do when he became a Muslim?",
+  "options": [
+   "Pay him",
+   "Believe",
+   "Leave the city"
+  ],
+  "answer": 1,
+  "why": "By evening they had.",
+  "source": "al-Raheeq al-Makhtum",
+  "about": "Sa'd ibn Mu'adh"
+ },
+ {
+  "id": "sadmuadh8",
+  "chapter": "sadmuadh",
+  "stars": 2,
+  "text": "Who shouted at him by the Kaaba?",
+  "options": [
+   "Abu Sufyan",
+   "Abu Jahl",
+   "Suraqah"
+  ],
+  "answer": 1,
+  "why": "Sa'd raised his voice in return.",
+  "source": "Bukhari 3950",
+  "about": "Sa'd ibn Mu'adh"
+ },
+ {
+  "id": "sadmuadh9",
+  "chapter": "sadmuadh",
+  "stars": 3,
+  "text": "What did he ask for if the fighting was over?",
+  "options": [
+   "To go home",
+   "To die as a martyr from his wound",
+   "To be cured"
+  ],
+  "answer": 1,
+  "why": "His wound opened again, and he died.",
+  "source": "Bukhari 4122",
+  "about": "Sa'd ibn Mu'adh"
+ },
+ {
+  "id": "sadmuadh10",
+  "chapter": "sadmuadh",
+  "stars": 3,
+  "text": "What did he say about following the Prophet ﷺ into the sea?",
+  "options": [
+   "Not one man would stay behind",
+   "They would need ships",
+   "Only if it was calm"
+  ],
+  "answer": 0,
+  "why": "He said it before Badr.",
+  "source": "al-Raheeq al-Makhtum",
+  "about": "Sa'd ibn Mu'adh"
+ },
+ {
+  "id": "tawhid1",
+  "chapter": "tawhid",
+  "stars": 1,
+  "text": "What does Surah al-Ikhlas tell us about Allah?",
+  "options": [
+   "He sleeps",
+   "He has a son",
+   "He is One"
+  ],
+  "answer": 2,
+  "why": "He has no children and no parents.",
+  "source": "Qur'an 112:1-3",
+  "about": "Allah is One"
+ },
+ {
+  "id": "tawhid2",
+  "chapter": "tawhid",
+  "stars": 1,
+  "text": "Why did Allah create jinn and people?",
+  "options": [
+   "To build cities",
+   "To be kings",
+   "To worship Him"
+  ],
+  "answer": 2,
+  "why": "He tells us so in the Qur'an.",
+  "source": "Qur'an 51:56",
+  "about": "Allah is One"
+ },
+ {
+  "id": "tawhid3",
+  "chapter": "tawhid",
+  "stars": 1,
+  "text": "Whom should you ask first when you need help?",
+  "options": [
+   "A famous person",
+   "Allah",
+   "A lucky charm"
+  ],
+  "answer": 1,
+  "why": "The Prophet ﷺ taught Ibn 'Abbas this as a boy.",
+  "source": "Tirmidhi 2516",
+  "about": "Allah is One"
+ },
+ {
+  "id": "tawhid4",
+  "chapter": "tawhid",
+  "stars": 2,
+  "text": "What is the right of Allah over His servants?",
+  "options": [
+   "That they worship Him alone",
+   "That they travel",
+   "That they are rich"
+  ],
+  "answer": 0,
+  "why": "The Prophet ﷺ told Mu'adh.",
+  "source": "Bukhari 2856",
+  "about": "Allah is One"
+ },
+ {
+  "id": "tawhid5",
+  "chapter": "tawhid",
+  "stars": 2,
+  "text": "What was Mu'adh told to call people to first?",
+  "options": [
+   "Hajj",
+   "Worshipping Allah alone",
+   "Fasting"
+  ],
+  "answer": 1,
+  "why": "Prayer and charity came after that.",
+  "source": "Bukhari 7372",
+  "about": "Allah is One"
+ },
+ {
+  "id": "tawhid6",
+  "chapter": "tawhid",
+  "stars": 2,
+  "text": "Which ayah is the greatest in the Qur'an?",
+  "options": [
+   "The last ayah revealed",
+   "Ayat al-Kursi",
+   "The first ayah of al-Baqarah"
+  ],
+  "answer": 1,
+  "why": "Ubayy ibn Ka'b gave the right answer.",
+  "source": "Muslim 810",
+  "about": "Allah is One"
+ },
+ {
+  "id": "tawhid7",
+  "chapter": "tawhid",
+  "stars": 2,
+  "text": "What did every messenger call people to?",
+  "options": [
+   "Build a mosque",
+   "Worship Allah alone",
+   "Leave their homes"
+  ],
+  "answer": 1,
+  "why": "There is no god worthy of worship but Him.",
+  "source": "Qur'an 21:25",
+  "about": "Allah is One"
+ },
+ {
+  "id": "tawhid8",
+  "chapter": "tawhid",
+  "stars": 2,
+  "text": "How do we believe in the names of Allah?",
+  "options": [
+   "By changing their meaning",
+   "By guessing",
+   "As they came, comparing Him to nothing"
+  ],
+  "answer": 2,
+  "why": "There is nothing like Him.",
+  "source": "Qur'an 42:11",
+  "about": "Allah is One"
+ },
+ {
+  "id": "tawhid9",
+  "chapter": "tawhid",
+  "stars": 3,
+  "text": "How much of the Qur'an does Surah al-Ikhlas equal?",
+  "options": [
+   "A third",
+   "A tenth",
+   "A half"
+  ],
+  "answer": 0,
+  "why": "The Prophet ﷺ said so.",
+  "source": "Bukhari 5013",
+  "about": "Allah is One"
+ },
+ {
+  "id": "tawhid10",
+  "chapter": "tawhid",
+  "stars": 3,
+  "text": "What does shirk mean?",
+  "options": [
+   "Speaking loudly",
+   "Being late to pray",
+   "Giving to others what belongs only to Allah"
+  ],
+  "answer": 2,
+  "why": "It is the opposite of worshipping Him alone.",
+  "source": "Qur'an 4:48",
+  "about": "Allah is One"
+ },
+ {
+  "id": "jibrilhadith1",
+  "chapter": "jibrilhadith",
+  "stars": 1,
+  "text": "Who was the stranger in white?",
+  "options": [
+   "Jibril",
+   "A trader",
+   "A king"
+  ],
+  "answer": 0,
+  "why": "He came to teach us our religion.",
+  "source": "Muslim 8",
+  "about": "Islam, Iman and Ihsan"
+ },
+ {
+  "id": "jibrilhadith2",
+  "chapter": "jibrilhadith",
+  "stars": 1,
+  "text": "How many pillars does Islam have?",
+  "options": [
+   "Three",
+   "Ten",
+   "Five"
+  ],
+  "answer": 2,
+  "why": "The testimony, prayer, zakah, fasting and Hajj.",
+  "source": "Bukhari 8",
+  "about": "Islam, Iman and Ihsan"
+ },
+ {
+  "id": "jibrilhadith3",
+  "chapter": "jibrilhadith",
+  "stars": 2,
+  "text": "What is ihsan?",
+  "options": [
+   "Giving gifts",
+   "Being strong",
+   "Worshipping Allah as if you see Him"
+  ],
+  "answer": 2,
+  "why": "Even though you do not see Him, He sees you.",
+  "source": "Muslim 8",
+  "about": "Islam, Iman and Ihsan"
+ },
+ {
+  "id": "jibrilhadith4",
+  "chapter": "jibrilhadith",
+  "stars": 2,
+  "text": "How many things did the Prophet ﷺ name in iman?",
+  "options": [
+   "Six",
+   "Twelve",
+   "Two"
+  ],
+  "answer": 0,
+  "why": "Allah, angels, books, messengers, the Last Day and the decree.",
+  "source": "Muslim 8",
+  "about": "Islam, Iman and Ihsan"
+ },
+ {
+  "id": "jibrilhadith5",
+  "chapter": "jibrilhadith",
+  "stars": 2,
+  "text": "What surprised the Companions about the man?",
+  "options": [
+   "He asked, then said the answer was right",
+   "He knew their names",
+   "He was laughing"
+  ],
+  "answer": 0,
+  "why": "A person who asks does not usually know.",
+  "source": "Muslim 8",
+  "about": "Islam, Iman and Ihsan"
+ },
+ {
+  "id": "jibrilhadith6",
+  "chapter": "jibrilhadith",
+  "stars": 2,
+  "text": "What did the Prophet ﷺ say about when the Hour would come?",
+  "options": [
+   "In a hundred years",
+   "He knew no more than the one asking",
+   "On a Monday"
+  ],
+  "answer": 1,
+  "why": "He told him some of its signs.",
+  "source": "Muslim 8",
+  "about": "Islam, Iman and Ihsan"
+ },
+ {
+  "id": "jibrilhadith7",
+  "chapter": "jibrilhadith",
+  "stars": 2,
+  "text": "Which quality is a branch of faith?",
+  "options": [
+   "Height",
+   "Wealth",
+   "Modesty"
+  ],
+  "answer": 2,
+  "why": "Faith has more than sixty branches.",
+  "source": "Bukhari 9",
+  "about": "Islam, Iman and Ihsan"
+ },
+ {
+  "id": "jibrilhadith8",
+  "chapter": "jibrilhadith",
+  "stars": 2,
+  "text": "What are the five prayers compared to?",
+  "options": [
+   "A shield of iron",
+   "A tall tree",
+   "A river at your door"
+  ],
+  "answer": 2,
+  "why": "Nobody who washes five times a day stays dirty.",
+  "source": "Bukhari 528",
+  "about": "Islam, Iman and Ihsan"
+ },
+ {
+  "id": "jibrilhadith9",
+  "chapter": "jibrilhadith",
+  "stars": 3,
+  "text": "What are angels created from?",
+  "options": [
+   "Water",
+   "Light",
+   "Clay"
+  ],
+  "answer": 1,
+  "why": "And the jinn were created from fire.",
+  "source": "Muslim 2996",
+  "about": "Islam, Iman and Ihsan"
+ },
+ {
+  "id": "jibrilhadith10",
+  "chapter": "jibrilhadith",
+  "stars": 3,
+  "text": "What should we say when something hard happens?",
+  "options": [
+   "If only I had known",
+   "Allah decreed it, and what He willed, He did",
+   "It was bad luck"
+  ],
+  "answer": 1,
+  "why": "The words if only open the door to Shaytan.",
+  "source": "Muslim 2664",
+  "about": "Islam, Iman and Ihsan"
+ },
+ {
+  "id": "sunnah1",
+  "chapter": "sunnah",
+  "stars": 1,
+  "text": "What did the Prophet ﷺ draw on the ground?",
+  "options": [
+   "A straight line with others beside it",
+   "A circle",
+   "A star"
+  ],
+  "answer": 0,
+  "why": "The middle one was the path of Allah.",
+  "source": "Ibn Majah 11",
+  "about": "Following the Prophet ﷺ"
+ },
+ {
+  "id": "sunnah2",
+  "chapter": "sunnah",
+  "stars": 1,
+  "text": "What should we do if we love Allah?",
+  "options": [
+   "Follow His Messenger ﷺ",
+   "Stay silent",
+   "Travel far"
+  ],
+  "answer": 0,
+  "why": "Then Allah will love us and forgive our sins.",
+  "source": "Qur'an 3:31",
+  "about": "Following the Prophet ﷺ"
+ },
+ {
+  "id": "sunnah3",
+  "chapter": "sunnah",
+  "stars": 2,
+  "text": "Who refuses to enter Paradise?",
+  "options": [
+   "Whoever disobeys the Prophet ﷺ",
+   "Whoever is late",
+   "Whoever is poor"
+  ],
+  "answer": 0,
+  "why": "Whoever obeys him enters it.",
+  "source": "Bukhari 7280",
+  "about": "Following the Prophet ﷺ"
+ },
+ {
+  "id": "sunnah4",
+  "chapter": "sunnah",
+  "stars": 2,
+  "text": "Which generation is the best?",
+  "options": [
+   "The one before him",
+   "The generation of the Prophet ﷺ",
+   "The last one"
+  ],
+  "answer": 1,
+  "why": "Then those after them, then those after them.",
+  "source": "Bukhari 2652",
+  "about": "Following the Prophet ﷺ"
+ },
+ {
+  "id": "sunnah5",
+  "chapter": "sunnah",
+  "stars": 2,
+  "text": "What happens to something added to the religion?",
+  "options": [
+   "It is doubled",
+   "It is rejected",
+   "It is tested for a year"
+  ],
+  "answer": 1,
+  "why": "If it is not part of what he brought.",
+  "source": "Bukhari 2697",
+  "about": "Following the Prophet ﷺ"
+ },
+ {
+  "id": "sunnah6",
+  "chapter": "sunnah",
+  "stars": 2,
+  "text": "Where do we take our disagreements?",
+  "options": [
+   "To a vote",
+   "To the Qur'an and the Sunnah",
+   "To the loudest person"
+  ],
+  "answer": 1,
+  "why": "Back to Allah and to the Messenger.",
+  "source": "Qur'an 4:59",
+  "about": "Following the Prophet ﷺ"
+ },
+ {
+  "id": "sunnah7",
+  "chapter": "sunnah",
+  "stars": 2,
+  "text": "What did the three men plan to do?",
+  "options": [
+   "Write a book",
+   "More worship than the Prophet ﷺ",
+   "Leave Madinah"
+  ],
+  "answer": 1,
+  "why": "He told them that he fasted and also ate, prayed and also slept.",
+  "source": "Bukhari 5063",
+  "about": "Following the Prophet ﷺ"
+ },
+ {
+  "id": "sunnah8",
+  "chapter": "sunnah",
+  "stars": 2,
+  "text": "What are actions judged by?",
+  "options": [
+   "Intentions",
+   "Speed",
+   "Size"
+  ],
+  "answer": 0,
+  "why": "Every person has what they intended.",
+  "source": "Bukhari 1",
+  "about": "Following the Prophet ﷺ"
+ },
+ {
+  "id": "sunnah9",
+  "chapter": "sunnah",
+  "stars": 3,
+  "text": "What would not reach a handful of what the Companions gave?",
+  "options": [
+   "Ten palaces",
+   "A thousand camels",
+   "Gold as much as Mount Uhud"
+  ],
+  "answer": 2,
+  "why": "So we speak only well of them.",
+  "source": "Bukhari 3673",
+  "about": "Following the Prophet ﷺ"
+ },
+ {
+  "id": "sunnah10",
+  "chapter": "sunnah",
+  "stars": 3,
+  "text": "With what did he tell us to hold on to the Sunnah?",
+  "options": [
+   "Our back teeth",
+   "A rope",
+   "Both hands"
+  ],
+  "answer": 0,
+  "why": "He said it in a talk that felt like a farewell.",
+  "source": "Abu Dawud 4607",
+  "about": "Following the Prophet ﷺ"
+ }
+]
