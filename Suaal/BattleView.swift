@@ -41,7 +41,7 @@ struct BattleView: View {
 
     private var searching: some View {
         VStack(spacing: Space.lg) {
-            SamiView(size: 190)
+            LampWindow()
             Txt("Finding an opponent", .title, align: .center)
             ProgressView().tint(Palette.gold).controlSize(.large)
         }
@@ -51,8 +51,8 @@ struct BattleView: View {
 
     @ViewBuilder private var playing: some View {
         HStack(spacing: Space.sm) {
-            WordTile(label: "YOU", word: "\(mine)")
-            WordTile(label: "DEMO", word: "\(theirs)")
+            WordTile(label: "You", word: "\(mine)")
+            WordTile(label: "Demo", word: "\(theirs)")
         }
         if index < questions.count {
             HStack {
@@ -69,15 +69,15 @@ struct BattleView: View {
 
     @ViewBuilder private var result: some View {
         VStack(spacing: Space.md) {
-            SamiView(size: 180, happy: mine >= theirs)
+            LampWindow()
             Txt(resultLine, .hero, align: .center)
         }
         .frame(maxWidth: .infinity)
         HStack(spacing: Space.sm) {
-            WordTile(label: "YOU", word: "\(mine)")
-            WordTile(label: "DEMO", word: "\(theirs)")
+            WordTile(label: "You", word: "\(mine)")
+            WordTile(label: "Demo", word: "\(theirs)")
         }
-        Txt("Any you missed are waiting in Revisit questions on the home page.", .small, color: Palette.muted)
+        Txt("Any you missed are waiting on the home page.", .small, color: Palette.muted)
     }
 
     private var resultLine: String {

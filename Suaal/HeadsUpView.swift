@@ -16,7 +16,7 @@ struct HeadsUpView: View {
 
     @State private var stage: Stage = .setup
     @State private var picked: Set<GameCategory> = [.prophets, .places]
-    @State private var myTokens = false
+    @State private var myStories = false
     @State private var seconds = 60
     @State private var deck: [String] = []
     @State private var index = 0
@@ -49,13 +49,13 @@ struct HeadsUpView: View {
     @ViewBuilder private var setup: some View {
         Txt("Deck", .heading)
         Flow {
-            Chip(label: "Categories", selected: !myTokens) { myTokens = false }
-            Chip(label: "My tokens (\(ownDeck.count))", selected: myTokens) { if ownDeck.count >= 3 { myTokens = true } }
+            Chip(label: "Categories", selected: !myStories) { myStories = false }
+            Chip(label: "My stories (\(ownDeck.count))", selected: myStories) { if ownDeck.count >= 3 { myStories = true } }
         }
         if ownDeck.count < 3 {
-            Txt("Win 3 tokens in Learn to play with your own deck.", .small, color: Palette.muted)
+            Txt("Finish 3 stories to play with your own deck.", .small, color: Palette.muted)
         }
-        if !myTokens { CategoryPicker(picked: $picked) }
+        if !myStories { CategoryPicker(picked: $picked) }
         Txt("Round length", .heading)
         Flow {
             ForEach([30, 60, 90], id: \.self) { value in
@@ -66,7 +66,7 @@ struct HeadsUpView: View {
 
     @ViewBuilder private var results: some View {
         VStack(spacing: Space.xs) {
-            SamiView(size: 150)
+            LampWindow()
             Txt("\(score) correct", .hero, align: .center)
         }
         .frame(maxWidth: .infinity)
@@ -94,6 +94,16 @@ struct HeadsUpView: View {
             .position(x: geo.size.width / 2, y: geo.size.height / 2)
         }
         .background(boardColor.ignoresSafeArea())
+        .overlay(alignment: .topTrailing) {
+            Button {
+                tilt.stop()
+                stage = .setup
+            } label: {
+                Image(systemName: "xmark").font(.system(size: 19, weight: .semibold)).foregroundStyle(Palette.white).frame(width: 52, height: 52).contentShape(Rectangle())
+            }
+            .accessibilityLabel("Stop this round")
+            .padding(.trailing, 8)
+        }
         .animation(.easeOut(duration: 0.15), value: flash)
         .statusBarHidden()
         .keepsAwake()
@@ -123,7 +133,7 @@ struct HeadsUpView: View {
                     .padding(6)
                     .background(Palette.cream, in: Circle())
                 Text(verbatim: flash == nil ? word : (flash == true ? "Correct!" : "Pass"))
-                    .font(.custom(FontName.serifBold, size: 64, relativeTo: .largeTitle))
+                    .font(.custom(FontName.display, size: 64, relativeTo: .largeTitle))
                     .minimumScaleFactor(0.4)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
@@ -154,7 +164,7 @@ struct HeadsUpView: View {
 
     private func begin() {
         var words = ownDeck
-        if !myTokens || words.count < 3 {
+        if !myStories || words.count < 3 {
             words = picked.flatMap { GameContent.headsUp[$0] ?? [] }
         }
         deck = words.shuffled()

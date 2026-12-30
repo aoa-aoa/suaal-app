@@ -83,6 +83,11 @@ enum Library {
     private static let stories: [Chapter] = load("stories")
     static let questions: [Question] = load("questions")
 
+    /// The paragraph that tells you the answer to each question, by its
+    /// recording. Every pair was read and matched by hand. A question that
+    /// isn't here is one the story never answers, so the story doesn't ask it.
+    static let passages: [String: String] = load("passages")
+
     /// Both files are inside the app, so a failure here means one was left out
     /// of the project or has a typing mistake in it.
     private static func load<T: Decodable>(_ name: String) -> T {
@@ -125,6 +130,13 @@ enum Library {
     static func chapter(_ id: String) -> Chapter? { stories.first { $0.id == id } }
     static func unit(of chapter: Chapter) -> LearnUnit? { units.first { unit in unit.chapters.contains { $0.id == chapter.id } } }
     static func questions(for chapter: Chapter) -> [Question] { questions.filter { $0.chapter == chapter.id } }
+
+    /// The questions these paragraphs answer.
+    static func questions(for chapter: Chapter, from paras: [Para]) -> [Question] {
+        let told = Set(paras.map(\.audio))
+        return questions(for: chapter).filter { passages[$0.id].map(told.contains) ?? false }
+    }
+
     static func question(_ id: String) -> Question? { questions.first { $0.id == id } }
 
     // MARK: What do you need today?

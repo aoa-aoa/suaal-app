@@ -17,12 +17,18 @@ struct Txt: View {
     }
 
     var body: some View {
-        Text(verbatim: text)
-            .font(style.font)
-            .tracking(style.tracking)
+        words
             .foregroundStyle(color)
             .multilineTextAlignment(align)
             .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var words: Text {
+        switch style {
+        case .hero: return displayText(text, size: 36)
+        case .title: return displayText(text, size: 28, relativeTo: .title)
+        default: return Text(verbatim: text.glued).font(style.font)
+        }
     }
 }
 
@@ -36,7 +42,7 @@ struct PressStyle: ButtonStyle {
 
 enum ButtonTone { case gold, green, light, ghost }
 
-/// The chunky main button.
+/// The main button.
 struct AppButton: View {
     let title: String
     var icon: String?
@@ -61,15 +67,6 @@ struct AppButton: View {
         }
     }
 
-    private var edge: Color {
-        switch tone {
-        case .gold: return Color(hex: 0x9C7A2E)
-        case .green: return Palette.night
-        case .light: return Palette.line
-        case .ghost: return Color.clear
-        }
-    }
-
     private var textColor: Color {
         switch tone {
         case .gold: return Palette.night
@@ -85,13 +82,15 @@ struct AppButton: View {
             action()
         } label: {
             HStack(spacing: Space.xs) {
-                if let icon { Image(systemName: icon).font(.system(size: 17, weight: .bold)) }
-                Text(verbatim: title).font(TextStyle.bodyStrong.font)
+                if let icon { Image(systemName: icon).iconSize(.body, .bold) }
+                Text(verbatim: title).font(TextStyle.bodyStrong.font).multilineTextAlignment(.center)
             }
             .foregroundStyle(textColor)
-            .frame(maxWidth: .infinity, minHeight: 54)
+            .padding(.horizontal, Space.md)
+            .padding(.vertical, Space.xs)
+            .frame(maxWidth: .infinity, minHeight: 56)
             .background(fill, in: shape)
-            .background(shape.fill(edge).offset(y: 4))
+            .overlay(shape.strokeBorder(tone == .light ? Palette.line : Color.clear, lineWidth: 1.5))
         }
         .buttonStyle(PressStyle())
         .disabled(disabled)
@@ -161,7 +160,7 @@ struct OptionRow: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 22, weight: .semibold))
+                    .iconSize(.title3)
                     .foregroundStyle(selected ? Palette.green : Palette.line)
             }
             .padding(Space.sm)
@@ -198,7 +197,7 @@ struct Chip: View {
 
 struct ProgressBar: View {
     let value: Double
-    var color: Color = Palette.gold
+    var color: Color = Lamp.amber
     var track: Color = Palette.line
 
     var body: some View {
@@ -209,7 +208,7 @@ struct ProgressBar: View {
                 Capsule().fill(color).frame(width: geo.size.width * part)
             }
         }
-        .frame(height: 9)
+        .frame(height: 7)
         .animation(.spring(duration: 0.5), value: part)
         .accessibilityElement()
         .accessibilityLabel("Progress")
@@ -226,7 +225,7 @@ struct RoundButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 17, weight: .bold))
+                .iconSize(.body, .bold)
                 .foregroundStyle(Palette.green)
                 .frame(width: 44, height: 44)
                 .background(Palette.card, in: Circle())
@@ -238,7 +237,7 @@ struct RoundButton: View {
 }
 
 /// Close button, title, and a scrolling page with an optional pinned footer.
-/// The games use `camp`, which puts the page on a panel over the night camp.
+/// The games use `camp`, which puts the page on a panel in the house.
 struct Page<Content: View, Footer: View>: View {
     let title: String
     var camp: Bool = false
@@ -249,7 +248,16 @@ struct Page<Content: View, Footer: View>: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: Space.sm) {
-                RoundButton(icon: "xmark", label: "Close") { dismiss() }
+                if camp {
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark").iconSize(.title3).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                    }
+                    .foregroundStyle(Lamp.cream)
+                    .accessibilityLabel("Close")
+                    .padding(.leading, -10)
+                } else {
+                    RoundButton(icon: "xmark", label: "Close") { dismiss() }
+                }
                 Txt(title, .heading, color: camp ? Palette.white : Palette.ink)
                 Spacer()
             }
@@ -264,12 +272,12 @@ struct Page<Content: View, Footer: View>: View {
                         .frame(maxWidth: maxContentWidth)
                         .frame(maxWidth: .infinity)
                         .padding(.horizontal, Space.md)
-                        .padding(.top, 96)
+                        .padding(.top, Space.xs)
                         .padding(.bottom, Space.xl)
                 }
                 .scrollIndicators(.hidden)
             } else {
-                FollowingScroll {
+                ScrollView {
                     VStack(alignment: .leading, spacing: Space.md) { content() }
                         .frame(maxWidth: maxContentWidth, alignment: .leading)
                         .frame(maxWidth: .infinity)
@@ -285,28 +293,35 @@ struct Page<Content: View, Footer: View>: View {
         }
         .background {
             if camp {
-                CampView().ignoresSafeArea()
+                World.house.wall.ignoresSafeArea()
             } else {
                 Palette.cream.ignoresSafeArea()
             }
         }
         // The page itself is always light. Only the clock and battery at the
-        // top change, so that they show up on the night camp.
+        // top change, so that they show up on the red wall.
         .environment(\.colorScheme, .light)
         .preferredColorScheme(camp ? .dark : .light)
     }
 }
 
 extension View {
-    /// Fades a scrolling page out at its edges, so nothing slides under the
-    /// clock or the tab bar.
-    func fadedEdges() -> some View {
-        mask {
+    /// Keeps a scrolling page from showing behind the clock.
+    func solidTop(_ color: Color) -> some View {
+        overlay(alignment: .top) { color.frame(height: 0.5).background(color.ignoresSafeArea(edges: .top)) }
+    }
+
+    /// Fades a scrolling page out at the top and bottom, so words are never cut
+    /// off in a hard line.
+    func softEdges(_ color: Color, height: CGFloat = 18) -> some View {
+        overlay {
             VStack(spacing: 0) {
-                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: 14)
-                Color.black
-                LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: 14)
+                LinearGradient(colors: [color, color.opacity(0)], startPoint: .top, endPoint: .bottom).frame(height: height)
+                Spacer(minLength: 0)
+                LinearGradient(colors: [color.opacity(0), color], startPoint: .top, endPoint: .bottom).frame(height: height)
             }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
         }
     }
 
@@ -340,6 +355,7 @@ private struct KeepsAwake: ViewModifier {
 /// Lays chips out left to right, wrapping onto new lines.
 struct Flow: Layout {
     var spacing: CGFloat = Space.xs
+    var lineSpacing: CGFloat? = nil
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? .infinity
@@ -351,7 +367,7 @@ struct Flow: Layout {
             let size = view.sizeThatFits(ProposedViewSize(width: width, height: nil))
             if x > 0 && x + size.width > width {
                 x = 0
-                y += rowHeight + spacing
+                y += rowHeight + (lineSpacing ?? spacing)
                 rowHeight = 0
             }
             x += size.width + spacing
@@ -369,145 +385,13 @@ struct Flow: Layout {
             let size = view.sizeThatFits(ProposedViewSize(width: bounds.width, height: nil))
             if x > bounds.minX && x + size.width > bounds.maxX {
                 x = bounds.minX
-                y += rowHeight + spacing
+                y += rowHeight + (lineSpacing ?? spacing)
                 rowHeight = 0
             }
             view.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(width: min(size.width, bounds.width), height: size.height))
             x += size.width + spacing
             rowHeight = max(rowHeight, size.height)
         }
-    }
-}
-
-// MARK: - The question card
-
-/// A Suaal question card: cream front, category and stars on top, answers
-/// below, then the explanation with its source.
-struct QuestionCard: View {
-    let question: Question
-    let picked: Int?
-    let onPick: (Int) -> Void
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: Radius.lg, style: .continuous)
-        VStack(spacing: Space.md) {
-            HStack {
-                Txt(question.category, .label, color: Palette.goldDeep)
-                Spacer()
-                HStack(spacing: 3) {
-                    ForEach(0..<3, id: \.self) { i in
-                        Image(systemName: i < question.stars ? "star.fill" : "star")
-                            .font(.system(size: 12, weight: .bold))
-                            .foregroundStyle(Palette.gold)
-                    }
-                }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Difficulty \(question.stars) of 3")
-            }
-            Txt(question.text, .question, align: .center)
-                .frame(maxWidth: .infinity)
-            VStack(spacing: Space.xs) {
-                ForEach(Array(question.options.enumerated()), id: \.offset) { index, option in
-                    AnswerRow(text: option, state: state(index)) {
-                        guard picked == nil else { return }
-                        if index == question.answer { Haptic.good() } else { Haptic.bad() }
-                        onPick(index)
-                    }
-                }
-            }
-            if let picked {
-                VStack(alignment: .leading, spacing: 6) {
-                    Txt(picked == question.answer ? "Correct" : "Not quite. It's \(question.options[question.answer]).", .bodyStrong, color: picked == question.answer ? Palette.right : Palette.wrong)
-                    Txt(question.why, .body)
-                    SourceLine(text: question.source)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .transition(.opacity.combined(with: .move(edge: .bottom)))
-            }
-        }
-        .padding(Space.lg)
-        .background(Palette.cream, in: shape)
-        .overlay(shape.inset(by: 6).strokeBorder(Palette.gold.opacity(0.55), lineWidth: 1))
-        .overlay(shape.strokeBorder(Palette.gold, lineWidth: 2))
-        .animation(.spring(duration: 0.4), value: picked)
-    }
-
-    private func state(_ index: Int) -> AnswerRow.Mark {
-        guard let picked else { return .open }
-        if index == question.answer { return .right }
-        return index == picked ? .wrong : .faded
-    }
-}
-
-struct AnswerRow: View {
-    enum Mark { case open, right, wrong, faded }
-
-    let text: String
-    let state: Mark
-    let action: () -> Void
-
-    private var fill: Color {
-        switch state {
-        case .open, .faded: return Palette.card
-        case .right: return Palette.rightSoft
-        case .wrong: return Palette.wrongSoft
-        }
-    }
-
-    private var edge: Color {
-        switch state {
-        case .open, .faded: return Palette.line
-        case .right: return Palette.right
-        case .wrong: return Palette.wrong
-        }
-    }
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: Radius.sm, style: .continuous)
-        Button(action: action) {
-            HStack {
-                Txt(text, .bodyStrong)
-                Spacer(minLength: Space.xs)
-                if state == .right { Image(systemName: "checkmark.circle.fill").foregroundStyle(Palette.right) }
-                if state == .wrong { Image(systemName: "xmark.circle.fill").foregroundStyle(Palette.wrong) }
-            }
-            .padding(.horizontal, Space.md)
-            .frame(minHeight: 50)
-            .background(fill, in: shape)
-            .overlay(shape.strokeBorder(edge, lineWidth: state == .open || state == .faded ? 1 : 2))
-            .opacity(state == .faded ? 0.5 : 1)
-        }
-        .buttonStyle(PressStyle())
-        .accessibilityValue(state == .right ? "Correct answer" : (state == .wrong ? "Your answer, incorrect" : ""))
-    }
-}
-
-/// A reference. Qur'an verses and numbered hadith open on quran.com and
-/// sunnah.com, so anyone can check them.
-struct SourceLine: View {
-    let text: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            ForEach(SourceRef.parse(text)) { ref in
-                if let url = ref.url {
-                    Link(destination: url) { row(ref.label, link: true) }
-                        .accessibilityHint("Opens the source")
-                } else {
-                    row(ref.label, link: false)
-                }
-            }
-        }
-    }
-
-    private func row(_ label: String, link: Bool) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Image(systemName: "book.closed.fill").font(.system(size: 12, weight: .bold))
-            Text(verbatim: label).font(TextStyle.small.font).underline(link).fixedSize(horizontal: false, vertical: true)
-            if link { Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .bold)) }
-        }
-        .foregroundStyle(Palette.goldDeep)
-        .padding(.vertical, 6)
     }
 }
 
@@ -541,41 +425,5 @@ struct SourceRef: Identifiable {
             }
         }
         return out
-    }
-}
-
-// MARK: - Celebration
-
-/// Gold and green diamonds falling. Skipped when Reduce Motion is on.
-struct Confetti: View {
-    @State private var start = Date()
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    var body: some View {
-        if !reduceMotion {
-            TimelineView(.animation) { timeline in
-                let t = timeline.date.timeIntervalSince(start)
-                Canvas { ctx, size in
-                    let pen = Pen(ctx: ctx)
-                    let colors = [rgb(0xC9A24B), rgb(0x2C8C93), rgb(0xF6EBCF)]
-                    for i in 0..<46 {
-                        let n = Double(i)
-                        let delay = wrap(n * 0.137, 0.9)
-                        let age = t - delay
-                        if age > 0 && age < 3.2 {
-                            let speed = 170.0 + wrap(n * 41.0, 130.0)
-                            let drift = sin(age * 3.0 + n) * 14.0
-                            let x = wrap(n * 53.0, Double(size.width)) + drift
-                            let y = age * speed - 20.0
-                            let turn = cos(age * 6.0 + n)
-                            pen.shape([0, -7, 6, 0, 0, 7, -6, 0], x, y, turn, 1.0, colors[i % 3], max(0, 1.0 - age / 3.2))
-                        }
-                    }
-                }
-            }
-            .ignoresSafeArea()
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
-        }
     }
 }

@@ -9,7 +9,7 @@ struct SuaalApp: App {
             RootView()
                 .environment(store)
                 .tint(Palette.green)
-                .dynamicTypeSize(.xSmall ... .accessibility1)
+                .dynamicTypeSize(.xSmall ... .accessibility3)
         }
     }
 }
@@ -39,19 +39,31 @@ struct MainTabs: View {
         @Bindable var store = store
         TabView(selection: $store.tab) {
             HomeView()
-                .tabItem { Label("Home", systemImage: "house.fill") }
+                .tabItem {
+                    Label { Text("Home") } icon: { Image(uiImage: store.tab == .home ? Self.window(filled: true) : Self.window(filled: false)) }
+                }
                 .tag(AppTab.home)
-            LearnView()
-                .tabItem { Label("Learn", systemImage: "book.fill") }
-                .tag(AppTab.learn)
-            GamesView()
-                .tabItem { Label("Games", systemImage: "gamecontroller.fill") }
-                .tag(AppTab.games)
-            TokensView()
-                .tabItem { Label("Tokens", systemImage: "circle.hexagongrid.fill") }
-                .tag(AppTab.tokens)
+            StoriesView()
+                .tabItem { Label("Stories", systemImage: "books.vertical") }
+                .tag(AppTab.stories)
+            TogetherView()
+                .tabItem { Label("Together", systemImage: "person.2") }
+                .tag(AppTab.together)
         }
-        .tint(Palette.gold)
-        .preferredColorScheme(.dark)     // every tab is a night scene
+        .tint(store.tab == .stories ? Palette.ink : Lamp.glow)
+        .preferredColorScheme(store.tab == .stories ? .light : .dark)
+    }
+
+    /// The little window, drawn as a tab icon.
+    private static func window(filled: Bool) -> UIImage {
+        let size = CGSize(width: 24, height: 26)
+        return UIGraphicsImageRenderer(size: size).image { context in
+            let path = UIBezierPath(cgPath: MiniWindow().path(in: CGRect(x: 3, y: 2, width: 18, height: 22)).cgPath)
+            path.lineWidth = 2
+            path.lineJoinStyle = .round
+            path.stroke()
+            if filled { path.fill() }
+        }
+        .withRenderingMode(.alwaysTemplate)
     }
 }

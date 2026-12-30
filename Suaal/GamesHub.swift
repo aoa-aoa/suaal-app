@@ -15,13 +15,13 @@ enum Game: String, CaseIterable, Identifiable {
         }
     }
 
-    var detail: String {
+    var line: String {
         switch self {
-        case .imposter: return "One player has a different name, and doesn't know it"
-        case .headsUp: return "Phone on your forehead, friends give clues"
-        case .charades: return "Act it or draw it against the clock"
-        case .guessWho: return "Ask clever questions, find the Companion"
-        case .battle: return "Five questions, fastest correct answer wins"
+        case .imposter: return "Find who has a different name"
+        case .headsUp: return "Friends give you clues"
+        case .charades: return "Act it or draw it"
+        case .guessWho: return "Find the Companion"
+        case .battle: return "Fastest right answer wins"
         }
     }
 
@@ -45,87 +45,60 @@ enum Game: String, CaseIterable, Identifiable {
         case .battle: return ["You both get one question.", "Faster means more points.", "Highest score wins."]
         }
     }
-
-    var icon: String {
-        switch self {
-        case .imposter: return "person.fill.xmark"
-        case .headsUp: return "iphone"
-        case .charades: return "theatermasks.fill"
-        case .guessWho: return "person.fill.questionmark"
-        case .battle: return "bolt.fill"
-        }
-    }
 }
 
-struct GamesView: View {
+/// Everything to do with other people, in one warm house. Family Night first,
+/// then the five games.
+struct TogetherView: View {
     @Environment(Store.self) private var store
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var open: Game?
     @State private var family = false
+    @State private var board = false
     @State private var offer: Offer?
 
     var body: some View {
-        ZStack {
-            CampView().ignoresSafeArea()
-            ScrollView {
-                VStack(alignment: .leading, spacing: Space.sm) {
-                    Txt("Games", .hero, color: Palette.white)
-                        .shadow(color: Palette.night, radius: 8)
-                        .padding(.bottom, 190)
-                    familyBox
-                    ForEach(Game.allCases) { game in
-                        Button { open = game } label: { GameRow(game: game, locked: store.isFree) }
-                            .buttonStyle(PressStyle())
-                    }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                displayText("Together", size: 38).accessibilityAddTraits(.isHeader)
+                StoryWindow(art: "family", frame: World.house.frame, thickness: 8, sill: Lamp.glow, sillHeight: 8, overhang: 9)
+                    .frame(height: typeSize.isAccessibilitySize ? 130 : 160)
+                    .padding(.top, 6)
+                displayText("Family Night", size: 32).padding(.top, 14).accessibilityAddTraits(.isHeader)
+                Text(verbatim: "A story, questions, charades and a chat. About 15 minutes, on one phone.")
+                    .font(.system(.body))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 2)
+                WallButton("Set up tonight", icon: store.isFree ? "lock.fill" : nil, main: true) {
+                    if store.isFree { offer = Offer(id: "Open Family Night and all five games") } else { family = true }
                 }
-                .frame(maxWidth: maxContentWidth)
-                .frame(maxWidth: .infinity)
-                .padding(Space.lg)
+                .padding(.top, 12)
+                HStack(alignment: .firstTextBaseline) {
+                    Text(verbatim: "Games").font(.system(.title3, weight: .bold)).accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    if store.isFree { Label("Full version", systemImage: "lock.fill").font(.system(.subheadline)) }
+                }
+                .padding(.top, 18)
+                .padding(.bottom, 8)
+                ForEach(Game.allCases) { game in
+                    WallRow(title: game.title, note: game.line, detail: game.players) { open = game }
+                }
+                WallRow(title: "Leaderboard", note: "Worldwide and with friends", detail: store.isFree ? "" : "\(store.data.points) points", locked: store.isFree) {
+                    if store.isFree { offer = Offer(id: "Join the leaderboard, and start leagues with friends") } else { board = true }
+                }
             }
-            .scrollIndicators(.hidden)
-            .fadedEdges()
+            .padding(.horizontal, 24)
+            .padding(.bottom, Space.xl)
+            .frame(maxWidth: 640)
+            .frame(maxWidth: .infinity)
         }
+        .solidTop(World.house.wall)
+        .foregroundStyle(Lamp.cream)
+        .background(World.house.wall.ignoresSafeArea())
         .fullScreenCover(item: $open) { GameDoor(game: $0) }
         .fullScreenCover(isPresented: $family) { FamilyNightView() }
+        .sheet(isPresented: $board) { LeaderboardView() }
         .offer($offer)
-    }
-
-    private var familyBox: some View {
-        Button {
-            if store.isFree { offer = Offer(id: "Family Night: a story, some questions and a game, all run for you.") } else { family = true }
-        } label: {
-            HStack(spacing: Space.md) {
-                IconBadge(icon: "flame.fill", size: 54, fill: Palette.night, tint: Palette.gold)
-                VStack(alignment: .leading, spacing: 2) {
-                    Txt("Family Night", .title, color: Palette.night)
-                    Txt("15 minutes, run for you: a story, questions and a round of charades", .small, color: Palette.night)
-                }
-                Spacer(minLength: 0)
-                if store.isFree { Image(systemName: "lock.fill").foregroundStyle(Palette.night) }
-            }
-            .padding(Space.lg)
-            .background(Palette.gold, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
-        }
-        .buttonStyle(PressStyle())
-    }
-}
-
-struct GameRow: View {
-    let game: Game
-    let locked: Bool
-
-    var body: some View {
-        HStack(alignment: .top, spacing: Space.md) {
-            IconBadge(icon: game.icon, size: 54)
-            VStack(alignment: .leading, spacing: 4) {
-                Txt(game.title, .title)
-                Txt(game.detail, .body, color: Palette.muted)
-                Txt(game.players, .small, color: Palette.goldDeep)
-            }
-            Spacer(minLength: 0)
-            if locked { Image(systemName: "lock.fill").font(.system(size: 15, weight: .bold)).foregroundStyle(Palette.gold) }
-        }
-        .padding(Space.lg)
-        .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
     }
 }
 
@@ -152,7 +125,7 @@ struct GameDoor: View {
                 Txt(game.players, .small, color: Palette.goldDeep, align: .center).frame(maxWidth: .infinity)
             } footer: {
                 AppButton("Play", icon: store.isFree ? "lock.fill" : "play.fill") {
-                    if store.isFree { offer = Offer(id: "Play \(game.title), and every other game.") } else { playing = true }
+                    if store.isFree { offer = Offer(id: "Open \(game.title) and four more games") } else { playing = true }
                 }
             }
             .offer($offer)
@@ -166,32 +139,47 @@ struct TutorialFilm: View {
     @State private var start = Date()
     private static let sceneLength = 3.4
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 40.0)) { timeline in
-            let age = timeline.date.timeIntervalSince(start)
-            let step = Int(age / Self.sceneLength) % game.steps.count
-            let into = age.truncatingRemainder(dividingBy: Self.sceneLength) / Self.sceneLength
-            VStack(spacing: Space.md) {
-                Canvas { ctx, size in
-                    let k = Double(size.width) / 340
-                    drawTutorial(game.rawValue, step, Pen(ctx: ctx).at(0, 0, k), into, age)
+        Group {
+            if reduceMotion {
+                TimelineView(.periodic(from: start, by: Self.sceneLength)) { timeline in
+                    frame(at: timeline.date)
                 }
-                .aspectRatio(340.0 / 290.0, contentMode: .fit)
-                .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-                Txt(game.steps[step], .title, align: .center)
-                    .frame(maxWidth: .infinity, minHeight: 82, alignment: .top)
-                HStack(spacing: Space.xs) {
-                    ForEach(game.steps.indices, id: \.self) { i in
-                        Capsule()
-                            .fill(i == step ? Palette.gold : Palette.line)
-                            .frame(width: i == step ? 26 : 9, height: 9)
-                    }
+            } else {
+                TimelineView(.animation(minimumInterval: 1.0 / 60)) { timeline in
+                    frame(at: timeline.date)
                 }
-                .accessibilityHidden(true)
             }
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("How to play. " + game.steps.joined(separator: " "))
+        .onAppear { start = Date() }
+        .accessibilityRepresentation {
+            Text(verbatim: "How to play. " + game.steps.joined(separator: " "))
+        }
+    }
+
+    private func frame(at date: Date) -> some View {
+        let elapsed = max(0, date.timeIntervalSince(start)) / Self.sceneLength
+        // Periodic dates can fall a fraction of a millisecond before the boundary.
+        let step = Int(reduceMotion ? elapsed.rounded() : elapsed) % game.steps.count
+        // Each scene holds its final pose here, before props reset for the loop.
+        let phase = reduceMotion ? 0.82 : elapsed - floor(elapsed)
+        return VStack(spacing: Space.md) {
+            TutorialArt(game: game, step: step, phase: phase)
+                .aspectRatio(340.0 / 290.0, contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+            Txt(game.steps[step], .title, align: .center)
+                .frame(maxWidth: .infinity, minHeight: 82, alignment: .top)
+            HStack(spacing: Space.xs) {
+                ForEach(game.steps.indices, id: \.self) { i in
+                    Capsule()
+                        .fill(i == step ? Lamp.amber : Palette.line)
+                        .frame(width: i == step ? 26 : 9, height: 9)
+                }
+            }
+        }
+        .accessibilityHidden(true)
     }
 }
 
@@ -207,14 +195,10 @@ struct HouseRule: ViewModifier {
             .overlay {
                 if showing {
                     ZStack {
-                        Palette.night.opacity(0.6).ignoresSafeArea()
-                        CardBox {
-                            Txt("Before you play", .title)
-                            Txt("Never act as, imitate or draw a prophet or a Companion. When their names come up, stick to true facts and speak with respect.", .body)
-                            AppButton("Got it") {
-                                if !store.data.rulesSeen.contains(game.id) { store.data.rulesSeen.append(game.id) }
-                                withAnimation(.easeOut(duration: 0.2)) { showing = false }
-                            }
+                        Color.black.opacity(0.6).ignoresSafeArea()
+                        ViewThatFits(in: .vertical) {
+                            card
+                            ScrollView { card }         // very large text on a small phone
                         }
                         .padding(Space.lg)
                         .frame(maxWidth: maxContentWidth)
@@ -224,6 +208,17 @@ struct HouseRule: ViewModifier {
                 }
             }
             .onAppear { showing = game == .charades || !store.data.rulesSeen.contains(game.id) }
+    }
+
+    private var card: some View {
+        CardBox(fill: Palette.cream) {
+            Txt("Before you play", .title)
+            Txt("Never act as, imitate or draw a prophet or a Companion. When their names come up, stick to true facts and speak with respect.", .body)
+            AppButton("Got it") {
+                if !store.data.rulesSeen.contains(game.id) { store.data.rulesSeen.append(game.id) }
+                withAnimation(.easeOut(duration: 0.2)) { showing = false }
+            }
+        }
     }
 }
 
@@ -263,11 +258,11 @@ struct CountdownRing: View {
             Circle().stroke(Palette.line, lineWidth: 8)
             Circle()
                 .trim(from: 0, to: CGFloat(left) / CGFloat(max(1, seconds)))
-                .stroke(left <= 5 ? Palette.wrong : Palette.gold, style: StrokeStyle(lineWidth: 8, lineCap: .round))
+                .stroke(left <= 5 ? Palette.wrong : Lamp.amber, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .animation(.linear(duration: 1), value: left)
             Text(verbatim: "\(left)")
-                .font(.system(size: 24, weight: .bold, design: .rounded))
+                .font(.system(size: 24, weight: .bold))
                 .monospacedDigit()
                 .foregroundStyle(Palette.ink)
         }

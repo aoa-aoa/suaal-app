@@ -1,23 +1,48 @@
 import AVFoundation
 import SwiftUI
 
-/// Plays a chapter's recordings one paragraph at a time and says which one it
-/// is on. If a recording is missing, the phone's best English voice reads that
-/// paragraph. Neither ever recites the Qur'an or a dua in Arabic.
+/// Plays a chapter's recordings one after another as if they were a single
+/// track, and says which paragraph it is on. If a recording is missing, the
+/// phone's best English voice reads that paragraph. Neither ever recites the
+/// Qur'an or a dua in Arabic.
 @Observable
 final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelegate {
     struct Line {
         let file: String
         let text: String
+
+        init(_ para: Para) {
+            file = para.audio
+            text = para.text
+        }
     }
 
-    var current: Int?
-    var paused = false
+    private(set) var current = 0            // the paragraph it's on
+    private(set) var playing = false
+    private(set) var time: Double = 0       // seconds into the whole chapter
+    private(set) var total: Double = 0
+    private(set) var ended = false
+
+    var rate: Double = 1 { didSet { player?.rate = Float(rate) } }
+
+    /// Anything has been played, so there's a place to go back to.
+    var started: Bool { playing || time > 0.5 }
+
+    /// The time to show. At the end it matches the total, which is rounded.
+    var shownTime: Double { ended ? total.rounded() : time }
+
+    /// How far through the current paragraph it is, from 0 to 1.
+    var part: Double {
+        guard current < lengths.count, lengths[current] > 0 else { return 0 }
+        return min(1, max(0, (time - starts[current]) / lengths[current]))
+    }
 
     @ObservationIgnored private var lines: [Line] = []
+    @ObservationIgnored private var lengths: [Double] = []
+    @ObservationIgnored private var starts: [Double] = []
     @ObservationIgnored private var player: AVAudioPlayer?
     @ObservationIgnored private let synth = AVSpeechSynthesizer()
-
+    @ObservationIgnored private var ticker: Timer?
     @ObservationIgnored private var watches: [NSObjectProtocol] = []
     @ObservationIgnored private var resumeAfter = false     // it was playing when a call or Siri cut in
 
@@ -29,57 +54,147 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
         synth.delegate = self
     }
 
-    deinit { watches.forEach(NotificationCenter.default.removeObserver) }
+    deinit {
+        ticker?.invalidate()
+        watches.forEach(NotificationCenter.default.removeObserver)
+    }
 
-    var playing: Bool { current != nil && !paused }
+    // MARK: Lengths
 
-    func toggle(_ newLines: [Line]) {
-        if current == nil {
-            lines = newLines
-            takeOver()
-            play(0)
-        } else if paused {
-            resume()
+    @ObservationIgnored private static var known: [String: Double] = [:]
+
+    private static func url(_ file: String) -> URL? {
+        Bundle.main.url(forResource: file, withExtension: "m4a", subdirectory: "Audio")
+    }
+
+    static func length(of para: Para) -> Double { length(Line(para)) }
+    static func length(of paras: [Para]) -> Double { paras.reduce(0) { $0 + length(of: $1) } }
+
+    private static func length(_ line: Line) -> Double {
+        if let found = known[line.file] { return found }
+        let seconds = url(line.file).flatMap { try? AVAudioPlayer(contentsOf: $0).duration } ?? Double(line.text.count) / 14
+        known[line.file] = seconds
+        return seconds
+    }
+
+    // MARK: Controls
+
+    /// Gets a chapter ready without playing it.
+    func load(_ paras: [Para], at seconds: Double = 0) {
+        lines = paras.map(Line.init)
+        lengths = lines.map(Self.length)
+        starts = lengths.indices.map { lengths[..<$0].reduce(0, +) }
+        total = lengths.reduce(0, +)
+        seek(to: seconds < total - 1 ? seconds : 0)
+    }
+
+    func toggle() { if playing { pause() } else { play() } }
+
+    func play() {
+        guard !lines.isEmpty, !playing else { return }
+        if ended { seek(to: 0) }
+        takeOver()
+        resumeAfter = false
+        if let player {
+            playing = player.play()
         } else {
-            pause()
+            if synth.isPaused { synth.continueSpeaking() } else { speak(lines[current].text) }
+            playing = true
         }
+        if playing { tick() }
+    }
+
+    func pause() {
+        resumeAfter = false
+        guard playing else { return }
+        if let player { player.pause() } else { synth.pauseSpeaking(at: .immediate) }
+        playing = false
+        ticker?.invalidate()
+        updateTime()
+    }
+
+    /// When a paragraph begins, in seconds into the chapter.
+    func beginning(of line: Int) -> Double { starts.indices.contains(line) ? starts[line] : 0 }
+
+    func skip(_ seconds: Double) { seek(to: time + seconds) }
+    func go(to line: Int) { if line < starts.count { seek(to: starts[line]) } }
+
+    func seek(to seconds: Double) {
+        guard !lines.isEmpty else { return }
+        let was = playing
+        halt()
+        // Moving to the very end finishes it, so play starts it again.
+        if seconds > 0, seconds >= total - 0.3 { return finish() }
+        let target = max(0, seconds)
+        current = starts.lastIndex { $0 <= target } ?? 0
+        ended = false
+        open(current, at: target - starts[current])
+        if was { play() }
     }
 
     func stop() {
+        halt()
+        watches.forEach(NotificationCenter.default.removeObserver)
+        watches = []
+        release()
+    }
+
+    private func halt() {
+        ticker?.invalidate()
+        player?.delegate = nil
         player?.stop()
         player = nil
         synth.stopSpeaking(at: .immediate)
-        lines = []
-        current = nil
-        paused = false
+        playing = false
         resumeAfter = false
-        watches.forEach(NotificationCenter.default.removeObserver)
-        watches = []
-        if Self.speaking === self {
-            Self.speaking = nil
-            // Lets music or a podcast they had on carry on.
-            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-        }
     }
 
-    private func pause() {
+    private func open(_ index: Int, at seconds: Double) {
+        current = index
+        time = starts[index] + seconds
+        guard let url = Self.url(lines[index].file), let sound = try? AVAudioPlayer(contentsOf: url) else { return }
+        sound.delegate = self
+        sound.enableRate = true
+        sound.rate = Float(rate)
+        sound.currentTime = seconds
+        player = sound
+    }
+
+    private func next() {
         guard playing else { return }
-        if let player { player.pause() } else { synth.pauseSpeaking(at: .immediate) }
-        paused = true
-        resumeAfter = false
+        halt()
+        if current + 1 < lines.count {
+            open(current + 1, at: 0)
+            play()
+        } else {
+            finish()
+        }
     }
 
-    private func resume() {
-        guard current != nil, paused else { return }
-        takeOver()
-        if let player {
-            paused = !player.play()
-        } else {
-            synth.continueSpeaking()
-            paused = false
-        }
-        resumeAfter = false
+    private func finish() {
+        current = lines.count - 1
+        time = total
+        ended = true
+        release()
     }
+
+    private func tick() {
+        ticker?.invalidate()
+        let timer = Timer(timeInterval: 0.2, repeats: true) { [weak self] _ in self?.updateTime(0.2) }
+        RunLoop.main.add(timer, forMode: .common)       // keeps going while they scroll
+        ticker = timer
+    }
+
+    private func updateTime(_ passed: Double = 0) {
+        guard current < starts.count else { return }
+        if let player {
+            time = starts[current] + player.currentTime
+        } else {
+            time = min(time + passed, starts[current] + lengths[current])
+        }
+    }
+
+    // MARK: Sharing the speaker
 
     private func takeOver() {
         if Self.speaking !== self { Self.speaking?.pause() }
@@ -89,7 +204,12 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
         if watches.isEmpty { watch() }
     }
 
-    // MARK: Interruptions
+    /// Lets music or a podcast they had on carry on.
+    private func release() {
+        guard Self.speaking === self else { return }
+        Self.speaking = nil
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
 
     /// Pauses for calls, Siri, headphones coming out and leaving the app, so
     /// the button always says what is really happening.
@@ -119,30 +239,9 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
             resumeAfter = was
         } else {
             let options = AVAudioSession.InterruptionOptions(rawValue: note.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0)
-            if resumeAfter && options.contains(.shouldResume) { resume() }
+            if resumeAfter && options.contains(.shouldResume) { play() }
             resumeAfter = false
         }
-    }
-
-    private func play(_ index: Int) {
-        guard index < lines.count else { return stop() }
-        current = index
-        paused = false
-        player = nil
-        let line = lines[index]
-        if let url = Bundle.main.url(forResource: line.file, withExtension: "m4a", subdirectory: "Audio"),
-           let sound = try? AVAudioPlayer(contentsOf: url) {
-            sound.delegate = self
-            player = sound
-            paused = !sound.play()
-        } else {
-            speak(line.text)
-        }
-    }
-
-    private func next() {
-        guard let current else { return }
-        play(current + 1)
     }
 
     // MARK: Fallback voice
@@ -157,12 +256,15 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
         let utterance = AVSpeechUtterance(string: spoken)
         let english = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "en-GB" }
         utterance.voice = english.max { $0.quality.rawValue < $1.quality.rawValue } ?? AVSpeechSynthesisVoice(language: "en-GB")
-        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.92
+        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.92 * Float(min(rate, 1.25))
         synth.speak(utterance)
     }
 
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        DispatchQueue.main.async { [weak self] in self?.next() }
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.player === player else { return }
+            self.next()
+        }
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {

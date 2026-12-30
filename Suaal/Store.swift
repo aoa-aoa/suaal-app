@@ -64,9 +64,21 @@ struct SaveData: Codable {
     // has to keep opening.
     var dailyID: String? = nil          // the question `dailyPick` answers
     var wordsUsed: [String]? = nil      // charades words already played
+    var lastStory: String? = nil        // the story they were last in
+    var places: [String: Place]? = nil  // where they stopped in each story
+    var darkPage: Bool? = nil           // reading in the dark
+    var textStep: Int? = nil            // reading size, 0 is normal
+    var speed: Double? = nil            // how fast the voice reads
 }
 
-enum AppTab: Hashable { case home, learn, games, tokens }
+/// Where they stopped in a story.
+struct Place: Codable, Hashable {
+    let part: Int
+    let seconds: Double
+    let short: Bool
+}
+
+enum AppTab: Hashable { case home, stories, together }
 
 @Observable
 final class Store {
@@ -80,9 +92,13 @@ final class Store {
     private static let saveKey = "suaal.mockup3.v1"
 
     init() {
-        if let raw = UserDefaults.standard.data(forKey: Self.saveKey),
-           let saved = try? JSONDecoder().decode(SaveData.self, from: raw) {
-            data = saved
+        if let raw = UserDefaults.standard.data(forKey: Self.saveKey) {
+            if let saved = try? JSONDecoder().decode(SaveData.self, from: raw) {
+                data = saved
+            } else {
+                // Kept, so progress we can't read isn't written over.
+                UserDefaults.standard.set(raw, forKey: Self.saveKey + ".unread")
+            }
         }
         dayWatch = NotificationCenter.default.addObserver(forName: UIApplication.significantTimeChangeNotification, object: nil, queue: .main) { [weak self] _ in
             self?.dayTick += 1
@@ -169,6 +185,67 @@ final class Store {
         data.partsRead[chapter.id]?.contains(index) ?? false
     }
 
+    // MARK: Reading
+
+    /// They picked the short version of each story.
+    var isShort: Bool { data.depth == 0 }
+
+    /// The chapters they'll read. The short version is a single one.
+    func parts(of chapter: Chapter) -> [StoryPart] {
+        isShort ? [StoryPart(title: chapter.subtitle, paras: chapter.short)] : chapter.parts
+    }
+
+    func isRead(_ index: Int, of chapter: Chapter) -> Bool {
+        isShort ? isDone(chapter) : hasRead(index, of: chapter)
+    }
+
+    /// Finished in the version they're reading. Someone who lit a window with
+    /// the short version can still be part way through the full story.
+    func isComplete(_ chapter: Chapter) -> Bool {
+        isDone(chapter) && (isShort || chapter.parts.indices.allSatisfy { hasRead($0, of: chapter) })
+    }
+
+    /// The story on Home: the one they're in the middle of, or the next one.
+    var homeStory: Chapter {
+        if let last = data.lastStory.flatMap(Library.chapter), canOpen(last), !isDone(last) || (!isComplete(last) && place(in: last) != nil) { return last }
+        return nextChapter ?? Library.chapters[0]
+    }
+
+    /// Every chapter is read, but they left before lighting the window.
+    func isReadyToLight(_ chapter: Chapter) -> Bool {
+        !isShort && !isDone(chapter) && chapter.parts.indices.allSatisfy { hasRead($0, of: chapter) }
+    }
+
+    /// The chapter to open next, or the first again once they've all been read.
+    func nextPart(of chapter: Chapter) -> Int {
+        let parts = parts(of: chapter)
+        if let place = place(in: chapter), !isRead(place.part, of: chapter) { return place.part }
+        return parts.indices.first { !isRead($0, of: chapter) } ?? 0
+    }
+
+    /// Each version has its own place, so changing version loses neither.
+    private func placeKey(_ chapter: Chapter) -> String { isShort ? chapter.id + "#short" : chapter.id }
+
+    func place(in chapter: Chapter) -> Place? {
+        guard let place = data.places?[placeKey(chapter)] ?? data.places?[chapter.id], place.short == isShort, parts(of: chapter).indices.contains(place.part) else { return nil }
+        return place
+    }
+
+    func stopped(in chapter: Chapter, part: Int, at seconds: Double) {
+        var d = data
+        d.lastStory = chapter.id
+        d.places = (d.places ?? [:]).merging([placeKey(chapter): Place(part: part, seconds: seconds, short: isShort)]) { $1 }
+        data = d
+    }
+
+    /// Marks a chapter read. True when that was the last one left.
+    func finished(_ index: Int, of chapter: Chapter) -> Bool {
+        if !isShort { readPart(index, of: chapter) }
+        data.places?[placeKey(chapter)] = nil
+        if data.places?[chapter.id]?.short == isShort { data.places?[chapter.id] = nil }
+        return isShort || chapter.parts.indices.allSatisfy { hasRead($0, of: chapter) }
+    }
+
     func told(_ chapter: Chapter) {
         if !data.told.contains(chapter.id) { data.told.append(chapter.id) }
         earn(10)
@@ -203,9 +280,8 @@ final class Store {
         data.dailyDay == today && data.dailyID == dailyQuestion.id ? data.dailyPick : nil
     }
 
-    func answerDaily(_ pick: Int) {
+    func answerDaily(_ pick: Int, to q: Question) {
         guard dailyPick == nil else { return }
-        let q = dailyQuestion
         data.dailyDay = today
         data.dailyID = q.id
         data.dailyPick = pick

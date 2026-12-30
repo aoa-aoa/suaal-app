@@ -1,12 +1,15 @@
 import SwiftUI
 
-/// A whole evening, run for you: a story to watch, five questions to shout
+/// A whole evening, run for you: a story to hear, five questions to shout
 /// out, one round of charades and something to talk about.
 struct FamilyNightView: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
 
     private enum Stage { case welcome, story, questions, charades, talk, end }
+
+    private enum Turn { case choose, look, clock }
 
     private struct Step: Identifiable {
         let id: String
@@ -15,7 +18,7 @@ struct FamilyNightView: View {
     }
 
     private static let steps = [
-        Step(id: "Watch a story together", icon: "play.rectangle.fill", minutes: "5 min"),
+        Step(id: "Hear a story together", icon: "play.fill", minutes: "5 min"),
         Step(id: "Five questions, everyone shouts", icon: "questionmark.bubble.fill", minutes: "4 min"),
         Step(id: "One round of charades", icon: "theatermasks.fill", minutes: "3 min"),
         Step(id: "One thing to talk about", icon: "bubble.left.and.bubble.right.fill", minutes: "3 min"),
@@ -29,12 +32,17 @@ struct FamilyNightView: View {
     @State private var right = 0
     @State private var words: [String] = []
     @State private var guessed = 0
-    @State private var acting = false
+    @State private var turn: Turn = .choose
+    @State private var showing = false      // the word is on screen
 
     var body: some View {
         ZStack {
             if stage == .story {
-                CinemaView(chapter: chapter, ending: "On to the questions") { stage = .questions }
+                ReaderView(
+                    chapter: chapter, part: StoryPart(title: chapter.subtitle, paras: chapter.short),
+                    line: "\(chapter.title), for Family Night", shortLine: chapter.title, startAt: 0, listen: true,
+                    action: "On to the questions", onClose: { stage = .welcome }
+                ) { _ in stage = .questions }
             } else {
                 Page(title: "Family Night", camp: true) {
                     switch stage {
@@ -50,13 +58,19 @@ struct FamilyNightView: View {
             }
         }
         .animation(.easeInOut(duration: 0.35), value: stage)
+        .onChange(of: phase) { _, now in
+            // Nobody should see the word in the app switcher.
+            guard now != .active else { return }
+            showing = false
+            if turn == .look { turn = .choose }
+        }
         .onAppear { chapter = store.nextChapter ?? Library.chapters[0] }
     }
 
     // MARK: Pages
 
     @ViewBuilder private var welcome: some View {
-        SamiSays("Phones away, except this one. I'll run the evening.")
+        Txt("Phones away, except this one. It runs the evening for you.", .heading)
         ForEach(Self.steps) { step in
             HStack(spacing: Space.sm) {
                 IconBadge(icon: step.icon, size: 42)
@@ -66,9 +80,9 @@ struct FamilyNightView: View {
             }
         }
         Txt("Tonight's story", .heading)
-        TokenScene(chapter: chapter)
-            .frame(height: 180)
-            .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+        StoryWindow(art: Painting.name(for: chapter, lit: false), frame: World.of(chapter).frame, thickness: 7, sillHeight: 8, overhang: 4)
+            .frame(height: 170)
+            .padding(.horizontal, 6)
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Txt(chapter.title, .title)
@@ -104,24 +118,35 @@ struct FamilyNightView: View {
     }
 
     @ViewBuilder private var charades: some View {
-        if acting {
+        switch turn {
+        case .look:
+            secret(rule: "Act it. No talking.")
+        case .clock:
             HStack(spacing: Space.md) {
                 CountdownRing(seconds: 60) { stage = .talk }
                 Txt("\(guessed) guessed", .title)
             }
-            Txt("Only the actor looks at this", .small, color: Palette.muted)
-            VStack(spacing: Space.sm) {
-                Txt("ACT", .label, color: Palette.gold)
-                Txt(words.first ?? "", .hero, color: Palette.cream, align: .center)
+            if showing {
+                secret(rule: "It hides itself in a moment.")
+                    .task(id: words.first) {
+                        try? await Task.sleep(for: .seconds(4))
+                        if !Task.isCancelled { showing = false }
+                    }
+            } else {
+                AppButton("Actor, show me the word", icon: "eye.fill", tone: .light) { showing = true }
+                Txt("Everyone else, keep guessing.", .body, align: .center).frame(maxWidth: .infinity)
             }
-            .padding(Space.lg)
-            .frame(maxWidth: .infinity, minHeight: 210)
-            .background(Palette.green, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
-        } else {
-            SamiView(size: 150).frame(maxWidth: .infinity)
+        case .choose:
+            LampWindow().frame(maxWidth: .infinity)
             Txt("Pick someone to act", .title, align: .center).frame(maxWidth: .infinity)
             Txt("How many can everyone guess in 60 seconds? No talking. Never act as a prophet or a Companion.", .body, align: .center).frame(maxWidth: .infinity)
         }
+    }
+
+    private func secret(rule: String) -> some View {
+        SecretWindow(top: "Only the actor looks", word: words.first ?? "", rule: rule, paper: Color(hex: 0xFFF6E0), ink: Color(hex: 0x4A1A12))
+            .frame(height: 380)
+            .padding(.horizontal, -Space.xs)
     }
 
     @ViewBuilder private var talk: some View {
@@ -129,21 +154,21 @@ struct FamilyNightView: View {
         ForEach(chapter.lessons, id: \.text) { lesson in
             CardBox(fill: Palette.card, border: Palette.gold) {
                 Txt(lesson.text, .story)
-                if let source = lesson.source { SourceLine(text: source) }
+                if let source = lesson.source { SourceLine(text: source) } else { Txt("A reflection from the Suaal team", .small, color: Palette.muted) }
             }
         }
-        SamiSays("Which of these could we all do this week?")
+        Txt("Which of these could we all do this week?", .heading)
     }
 
     @ViewBuilder private var ending: some View {
         VStack(spacing: Space.md) {
-            SamiView(size: 170)
+            LampWindow()
             Txt("What a night!", .hero, align: .center)
         }
         .frame(maxWidth: .infinity)
         HStack(spacing: Space.sm) {
-            WordTile(label: "QUESTIONS", word: "\(right) of \(questions.count)")
-            WordTile(label: "CHARADES", word: "\(guessed)")
+            WordTile(label: "Questions", word: "\(right) of \(questions.count)")
+            WordTile(label: "Charades", word: "\(guessed)")
         }
         if let dua = chapter.dua { DuaCard(dua: dua) }
     }
@@ -164,17 +189,24 @@ struct FamilyNightView: View {
                 }
             }
         case .charades:
-            if acting {
-                AppButton("Got it! Next word", icon: "checkmark") {
+            switch turn {
+            case .clock:
+                AppButton("They got it! Next word", icon: "checkmark") {
                     guessed += 1
                     Haptic.good()
                     skip()
                 }
                 AppButton("Skip", tone: .light) { skip() }
-            } else {
-                AppButton("Start the clock") {
+            case .look:
+                AppButton("Hide it and start the clock") {
+                    showing = false
+                    turn = .clock
+                }
+                AppButton("Different word", tone: .light) { skip() }
+            case .choose:
+                AppButton("I’m the actor, show me") {
                     store.played(words.first ?? "", from: GameContent.act)
-                    acting = true
+                    turn = .look
                 }
             }
         case .talk:
@@ -189,18 +221,20 @@ struct FamilyNightView: View {
     }
 
     private func begin() {
-        questions = Array(Library.questions(for: chapter).shuffled().prefix(5))
+        questions = Array(Library.questions(for: chapter, from: chapter.short).shuffled().prefix(5))
         words = store.wordDeck(GameContent.act)
         index = 0
         picked = nil
         right = 0
         guessed = 0
-        acting = false
+        turn = .choose
+        showing = false
         stage = .story
     }
 
     private func skip() {
         if words.count > 1 { words.removeFirst() } else { words = store.wordDeck(GameContent.act) }
         store.played(words.first ?? "", from: GameContent.act)
+        showing = turn == .clock
     }
 }

@@ -15,8 +15,6 @@ struct OnboardingView: View {
         let icon: String
     }
 
-    private static let skies: [Double] = [0, 0.2, 0.45, 0.7, 0.95, 1.2, 1.5, 1.8, 2.2, 2.6, 3]
-
     private static let reasons = [
         Choice(id: "learn", title: "I want to know my deen better", icon: "book.fill"),
         Choice(id: "scroll", title: "Something better than scrolling", icon: "iphone"),
@@ -53,16 +51,16 @@ struct OnboardingView: View {
     @State private var depth = 1
     @State private var reminder = Reminder(often: .daily)
     @State private var pick = 0
-    @State private var drag: CGFloat = 0
     @FocusState private var typing: Bool
+
+    /// The colours of Nuh's window, then of the story picked for them.
+    private var wall: World { step == .ready ? World.of(matchChapter) : World.of(Library.chapters[0]) }
 
     private var firstName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
         ZStack {
-            SceneView(day: Self.skies[step.rawValue], shift: Double(step.rawValue) - Double(drag) / 390)
-                .ignoresSafeArea()
-                .animation(.easeInOut(duration: 1.1), value: step)
+            wall.wall.ignoresSafeArea().animation(.easeInOut(duration: 0.6), value: wall)
             VStack(spacing: Space.md) {
                 topBar
                 GeometryReader { geo in
@@ -98,13 +96,9 @@ struct OnboardingView: View {
 
     private var swipe: some Gesture {
         DragGesture(minimumDistance: 24)
-            .onChanged { value in
-                if abs(value.translation.width) > abs(value.translation.height) { drag = value.translation.width }
-            }
             .onEnded { value in
                 let dx = value.translation.width
                 let sideways = abs(dx) > abs(value.translation.height) * 1.5
-                withAnimation(.spring(duration: 0.5)) { drag = 0 }
                 if sideways && dx < -70 && canContinue && step != .ready { next() }
                 if sideways && dx > 70 { back() }
             }
@@ -144,38 +138,37 @@ struct OnboardingView: View {
 
     private var welcome: some View {
         VStack(spacing: Space.md) {
-            LogoMark(height: 132)
-                .padding(.top, 72)
-            Text(verbatim: "SUAAL")
-                .font(.custom(FontName.label, size: 42, relativeTo: .largeTitle))
-                .tracking(12)
-                .foregroundStyle(Palette.white)
-                .padding(.leading, 12)
-            Txt("Every question is a journey", .question, color: Palette.goldSoft, align: .center)
+            StoryWindow(art: "nuh", frame: wall.frame, sill: Color.white.opacity(0.18))
+                .frame(width: 252, height: 318)
+            displayText("Suaal", size: 58).foregroundStyle(Palette.white).padding(.top, Space.sm).accessibilityAddTraits(.isHeader)
+            Txt("The stories of the prophets and Companions. Listen, answer, and light every window.", .body, color: Palette.white, align: .center)
         }
         .frame(maxWidth: .infinity)
+        .padding(.top, Space.xs)
     }
 
     private var namePage: some View {
         VStack(spacing: Space.md) {
-            SamiSays("Salam, I'm Sami. What should I call you?")
-            TextField("Your first name", text: $name)
-                .font(TextStyle.heading.font)
-                .foregroundStyle(Palette.ink)
-                .textInputAutocapitalization(.words)
-                .autocorrectionDisabled()
+            prompt("Salam. What should we call you?")
+            NameField(name: $name)
                 .submitLabel(.continue)
                 .focused($typing)
                 .onSubmit { next() }
-                .padding(.horizontal, Space.lg)
-                .frame(minHeight: 60)
-                .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
         }
+    }
+
+    private func prompt(_ line: String) -> some View {
+        displayText(line, size: 32)
+            .foregroundStyle(Palette.white)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, Space.xs)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private func choices(_ line: String, _ options: [Choice], _ picked: Binding<String>) -> some View {
         VStack(spacing: Space.sm) {
-            SamiSays(line)
+            prompt(line)
             ForEach(options) { option in
                 OptionRow(title: option.title, icon: option.icon, selected: picked.wrappedValue == option.id) {
                     picked.wrappedValue = option.id
@@ -187,7 +180,7 @@ struct OnboardingView: View {
 
     private var depthPage: some View {
         VStack(spacing: Space.sm) {
-            SamiSays("How do you like your stories?")
+            prompt("How do you like your stories?")
             DepthOptions(depth: $depth)
             Txt("You can change this at any time.", .small, color: Palette.white)
         }
@@ -195,14 +188,14 @@ struct OnboardingView: View {
 
     private var reminderPage: some View {
         VStack(spacing: Space.sm) {
-            SamiSays("How often should I remind you?")
+            prompt("How often should we remind you?")
             HowOftenOptions(reminder: $reminder)
         }
     }
 
     private var whenPage: some View {
         VStack(spacing: Space.sm) {
-            SamiSays(reminder.often == .weekly ? "Which days suit you, and when?" : "What time suits you?")
+            prompt(reminder.often == .weekly ? "Which days suit you, and when?" : "What time suits you?")
             WhenOptions(reminder: $reminder)
             Txt("You can change this at any time.", .small, color: Palette.white)
         }
@@ -248,10 +241,11 @@ struct OnboardingView: View {
 
     private var readyPage: some View {
         VStack(spacing: Space.sm) {
-            SamiSays(firstName.isEmpty ? "I've picked a story for you." : "\(firstName), I've picked a story for you.")
+            prompt(firstName.isEmpty ? "Here’s your first story." : "\(firstName), here’s your first story.")
             CardBox {
                 HStack(spacing: Space.md) {
-                    IconBadge(icon: matchChapter.icon, size: 58)
+                    StoryWindow(art: Painting.name(for: matchChapter, lit: false), frame: World.of(matchChapter).frame, thickness: 6, sillHeight: 6, overhang: 4)
+                        .frame(width: 96, height: 120)
                     VStack(alignment: .leading, spacing: 2) {
                         Txt(matchChapter.title, .title)
                         Txt(matchChapter.subtitle, .small, color: Palette.muted)
@@ -338,36 +332,13 @@ struct OnboardingView: View {
     }
 }
 
-/// Sami with a speech bubble.
-struct SamiSays: View {
-    let line: String
-    let happy: Bool
-
-    init(_ line: String, happy: Bool = true) {
-        self.line = line
-        self.happy = happy
-    }
-
-    var body: some View {
-        HStack(spacing: Space.xs) {
-            SamiView(size: 104, happy: happy)
-            Txt(line, .heading)
-                .padding(.horizontal, Space.md)
-                .padding(.vertical, Space.sm)
-                .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-            Spacer(minLength: 0)
-        }
-    }
-}
-
 struct DepthOptions: View {
     @Binding var depth: Int
 
     var body: some View {
         VStack(spacing: Space.sm) {
             OptionRow(title: "The short version", icon: "text.alignleft", selected: depth == 0) { depth = 0 }
-            OptionRow(title: "The full story", icon: "book.fill", selected: depth == 1) { depth = 1 }
-            OptionRow(title: "The full story, with every source", icon: "books.vertical.fill", selected: depth == 2) { depth = 2 }
+            OptionRow(title: "The full story", icon: "book.fill", selected: depth > 0) { depth = 1 }
         }
     }
 }

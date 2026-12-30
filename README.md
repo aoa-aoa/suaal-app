@@ -26,15 +26,25 @@ Free has Unit 1, the question of the day and a reminder. Everything else can be 
 - References to books without numbers (al-Raheeq al-Makhtum, al-Bidaya wan-Nihaya, Siyar A'lam al-Nubala, the tafsirs) and Musnad Ahmad still need checking against the books.
 - No scholar has reviewed the stories, lessons or questions yet.
 
+- The passage matched to each question in `passages.json` was checked by reading, not by a scholar.
+
+## The design
+
+Every story is a window. Reading a chapter lights a small one, and finishing the story lights the large one. Nothing in the app draws a person. Ten stories have paintings (`Assets.xcassets/art-*`); the other 22 have patterned glass in their own colours. To add a painting, add `art-<story id>` and its id to `Painting.exists` in `Window.swift`.
+
+Titles are Rakkas (its line spacing was tightened), Arabic is Amiri, reading is New York and everything else is San Francisco. Rakkas and Amiri are under the SIL Open Font Licence.
+
 ## Editing
 
 - `stories.json`: the 32 stories, short and full
 - `questions.json`: the 320 questions, ten for each story
 - `Content.swift`: the units, the moods and the words to know
-- `TokenArt.swift`: the scene for each token
-- `TutorialArt.swift`: the films that show how each game is played
-- `Theme.swift`: colours, including each unit's pair
+- `passages.json`: which paragraph answers each question, by its recording. Used to replay the exact passage. Four questions have no entry because their story never gives the answer, so they are only asked in the daily question and Online Battle.
+- `Window.swift`: the windows, the paintings, the patterned glass, and each story's two colours
+- `ReaderView.swift`, `ChapterView.swift`, `QuestionViews.swift`: a story from first page to lit window
+- `TutorialArt.swift` and `Film*.swift`: the films that show how each game is played. The paintings are `Assets.xcassets/film-*`, and all words are live text
+- `Theme.swift`: shared colours, fonts and spacing
 - `Audio/`: one recording per paragraph, such as `nuh_0.m4a`. If you change a paragraph, delete its recording and the phone's voice reads the new words.
-- `generate_project.py`: run after adding or removing a Swift file
+- `generate_project.py`: run after adding or removing a Swift, font or JSON file
 
 Narration was made with the open-source Kokoro voice model (Apache 2.0 licence).

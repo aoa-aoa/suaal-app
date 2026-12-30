@@ -112,7 +112,7 @@ struct ImposterView: View {
 
     @ViewBuilder private var clues: some View {
         VStack(spacing: Space.md) {
-            SamiSays("\(name(starter)) goes first!")
+            Txt("\(name(starter)) goes first", .title, align: .center)
             CountdownRing(seconds: names.count * 20) { Haptic.good() }
             Txt("Take turns giving one true fact. Not too obvious, or the imposter will catch on.", .body, align: .center)
         }
@@ -139,14 +139,14 @@ struct ImposterView: View {
     @ViewBuilder private var result: some View {
         let caught = accused == imposter
         VStack(spacing: Space.md) {
-            SamiView(size: 150, happy: caught)
+            LampWindow()
             Txt(caught ? "You caught the imposter!" : "The imposter got away!", .hero, align: .center)
             Txt("It was \(name(imposter)).", .heading, align: .center)
         }
         .frame(maxWidth: .infinity)
         HStack(spacing: Space.sm) {
-            WordTile(label: "EVERYONE", word: groupWord)
-            WordTile(label: "IMPOSTER", word: imposterWord)
+            WordTile(label: "Everyone", word: groupWord)
+            WordTile(label: "Imposter", word: imposterWord)
         }
         CardBox(fill: Palette.goldSoft, border: Palette.gold) {
             Txt("What links them", .bodyStrong)
@@ -205,23 +205,23 @@ struct SecretCard: View {
         let shape = RoundedRectangle(cornerRadius: 28, style: .continuous)
         ZStack {
             VStack {
-                LogoMark(height: 110)
+                LampWindow(height: 110)
             }
             .frame(width: 260, height: 320)
             .background(Palette.green, in: shape)
-            .overlay(shape.inset(by: 10).strokeBorder(Palette.gold.opacity(0.7), lineWidth: 1))
-            .overlay(shape.strokeBorder(Palette.gold, lineWidth: 2))
+            .overlay(shape.inset(by: 10).strokeBorder(Lamp.amber.opacity(0.7), lineWidth: 1))
+            .overlay(shape.strokeBorder(Lamp.amber, lineWidth: 2))
             .opacity(showing ? 0 : 1)
             VStack(spacing: Space.md) {
-                Txt("YOUR SECRET", .label, color: Palette.goldDeep)
+                Txt("Your secret", .label, color: Palette.goldDeep)
                 Txt(word, .hero, align: .center)
                 Txt(note, .small, color: Palette.muted, align: .center)
             }
             .padding(Space.lg)
             .frame(width: 260, height: 320)
             .background(Palette.card, in: shape)
-            .overlay(shape.inset(by: 10).strokeBorder(Palette.gold.opacity(0.5), lineWidth: 1))
-            .overlay(shape.strokeBorder(Palette.gold, lineWidth: 2))
+            .overlay(shape.inset(by: 10).strokeBorder(Lamp.amber.opacity(0.5), lineWidth: 1))
+            .overlay(shape.strokeBorder(Lamp.amber, lineWidth: 2))
             .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
             .opacity(showing ? 1 : 0)
             .accessibilityHidden(!showing)

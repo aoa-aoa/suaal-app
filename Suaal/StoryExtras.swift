@@ -1,101 +1,7 @@
 import SwiftUI
 
-// The things around a story: watching it, telling it, finding one for how you
-// feel, and the words that come up in them.
-
-// MARK: - Watch it
-
-/// The story told aloud over its own moving scene, one paragraph at a time.
-struct CinemaView: View {
-    let chapter: Chapter
-    var ending: String = "Done"
-    var onEnd: (() -> Void)? = nil
-    @Environment(\.dismiss) private var dismiss
-    @State private var narrator = Narrator()
-    @State private var start = Date()
-    @State private var index = 0
-    @State private var over = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    private var lines: [Narrator.Line] { chapter.short.map { Narrator.Line(file: $0.audio, text: $0.text) } }
-
-    var body: some View {
-        ZStack {
-            film
-            LinearGradient(colors: [Color.black.opacity(0.35), Color.clear, Color.black.opacity(0.75)], startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
-            VStack(spacing: Space.md) {
-                HStack {
-                    RoundButton(icon: "xmark", label: "Close") { dismiss() }
-                    Spacer()
-                }
-                ProgressBar(value: Double(index + 1) / Double(max(1, chapter.short.count)), track: Palette.white.opacity(0.25))
-                Spacer(minLength: 200)
-                words
-                controls
-            }
-            .padding(.horizontal, Space.lg)
-            .padding(.bottom, Space.sm)
-            .frame(maxWidth: maxContentWidth)
-        }
-        .keepsAwake(narrator.playing)
-        .preferredColorScheme(.dark)
-        .onAppear { narrator.toggle(lines) }
-        .onDisappear { narrator.stop() }
-        .onChange(of: narrator.current) { _, now in
-            if let now {
-                withAnimation(.easeInOut(duration: 0.6)) { index = now }
-            } else {
-                over = true
-            }
-        }
-    }
-
-    private var film: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { timeline in
-            let age = timeline.date.timeIntervalSince(start)
-            Canvas { ctx, size in
-                let p = reduceMotion ? 1 : min(1, age / 6)
-                let zoom = 1.06 + 0.04 * sin(age * 0.10)
-                let u = Double(size.width) / 390 * zoom
-                let left = Double(size.width) * (1 - zoom) / 2
-                drawToken(chapter.id, Pen(ctx: ctx).at(left, left, u), 390, Double(size.height) / Double(size.width) * 390, age, p)
-            }
-        }
-        .ignoresSafeArea()
-        .accessibilityHidden(true)
-    }
-
-    private var words: some View {
-        ScrollView {
-            Txt(chapter.short[min(index, chapter.short.count - 1)].text, .story, color: Palette.white, align: .center)
-                .shadow(color: .black, radius: 6)
-                .frame(maxWidth: .infinity)
-                .id(index)
-                .transition(.opacity)
-        }
-        .scrollIndicators(.hidden)
-        .scrollBounceBehavior(.basedOnSize)
-        .frame(maxHeight: 280)
-        .defaultScrollAnchor(.center)
-    }
-
-    @ViewBuilder private var controls: some View {
-        if over {
-            AppButton(ending) { if let onEnd { onEnd() } else { dismiss() } }
-        } else {
-            Button { narrator.toggle(lines) } label: {
-                Image(systemName: narrator.playing ? "pause.fill" : "play.fill")
-                    .font(.system(size: 24, weight: .bold))
-                    .foregroundStyle(Palette.night)
-                    .frame(width: 64, height: 64)
-                    .background(Palette.gold, in: Circle())
-            }
-            .buttonStyle(PressStyle())
-            .accessibilityLabel(narrator.playing ? "Pause" : "Play")
-        }
-    }
-}
+// The things around a story: telling it, finding one for how you feel, and the
+// words that come up in them.
 
 // MARK: - Tell it
 
@@ -119,7 +25,7 @@ struct TellView: View {
     var body: some View {
         Page(title: "Tell it to someone") {
             ProgressBar(value: Double(index + 1) / Double(chapter.parts.count))
-            SamiSays(index == 0 ? "Put the phone between you, and tell it your way." : "And then?")
+            Txt(index == 0 ? "Put the phone between you, and tell it your way." : "And then?", .heading)
             CardBox(fill: Palette.green, border: Palette.gold) {
                 Txt(part.title, .hero, color: Palette.white, align: .center)
                     .frame(maxWidth: .infinity, minHeight: 170)
@@ -127,7 +33,10 @@ struct TellView: View {
             .id(index)
             .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)).combined(with: .opacity))
             if hint {
-                CardBox(fill: Palette.goldSoft, border: Palette.gold) { Txt(hintText, .story) }
+                CardBox(fill: Palette.goldSoft, border: Palette.gold) {
+                    Txt(hintText, .story)
+                    if let source = part.paras.first?.source { SourceLine(text: source) }
+                }
             } else {
                 AppButton("I'm stuck", icon: "lightbulb.fill", tone: .light) {
                     withAnimation(.easeOut(duration: 0.25)) { hint = true }
@@ -199,16 +108,17 @@ struct MoodView: View {
     private func row(_ chapter: Chapter, _ because: String) -> some View {
         let free = store.canOpen(chapter)
         return Button {
-            if free { open = chapter } else { offer = Offer(id: "Read \(chapter.title), and every other story.") }
+            if free { open = chapter } else { offer = Offer(chapter) }
         } label: {
             HStack(spacing: Space.md) {
-                TokenCoin(chapter: chapter, size: 74, unlocked: free && !store.isFree)
+                StoryWindow(art: Painting.name(for: chapter, lit: store.isDone(chapter)), frame: store.isDone(chapter) ? Lamp.amber : Color(hex: 0xA9A79C), thickness: 5, sillHeight: 5, overhang: 3)
+                    .frame(width: 66, height: 80)
                 VStack(alignment: .leading, spacing: 2) {
                     Txt(chapter.title, .question)
                     Txt(because, .small, color: Palette.muted)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: free ? "chevron.right" : "lock.fill").font(.system(size: 14, weight: .bold)).foregroundStyle(Palette.gold)
+                Image(systemName: free ? "chevron.right" : "lock.fill").font(.system(size: 14, weight: .bold)).foregroundStyle(Palette.muted)
             }
             .padding(Space.md)
             .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))

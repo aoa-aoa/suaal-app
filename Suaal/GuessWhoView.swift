@@ -30,7 +30,7 @@ struct GuessWhoView: View {
     }
 
     @ViewBuilder private var board: some View {
-        SamiSays(prompt, happy: wrong == 0)
+        Txt(prompt, .heading)
         LazyVGrid(columns: columns, spacing: Space.xs) {
             ForEach(GameContent.people) { person in
                 nameCard(person)
@@ -46,7 +46,7 @@ struct GuessWhoView: View {
 
     private var prompt: String {
         if wrong > 0 { return "Not them. Keep going!" }
-        return asked.isEmpty ? "I'm thinking of a Companion." : "\(remaining) left."
+        return asked.isEmpty ? "Suaal is thinking of a Companion. Ask questions to find out who." : "\(remaining) left."
     }
 
     private func nameCard(_ person: GameContent.Person) -> some View {
@@ -58,13 +58,13 @@ struct GuessWhoView: View {
             guess = chosen ? nil : person.id
         } label: {
             VStack(spacing: 6) {
-                LogoMark(height: 30)
+                LampWindow(height: 30)
                 Txt(person.id, .small, color: Palette.cream, align: .center)
             }
             .padding(Space.xs)
             .frame(maxWidth: .infinity, minHeight: 92)
             .background(chosen ? Palette.greenMid : Palette.green, in: shape)
-            .overlay(shape.strokeBorder(Palette.gold.opacity(chosen ? 1 : 0.35), lineWidth: chosen ? 3 : 1))
+            .overlay(shape.strokeBorder(Lamp.amber.opacity(chosen ? 1 : 0.35), lineWidth: chosen ? 3 : 1))
             .opacity(out ? 0.18 : 1)
             .scaleEffect(out ? 0.9 : 1)
         }
@@ -90,7 +90,7 @@ struct GuessWhoView: View {
 
     private var winPage: some View {
         VStack(spacing: Space.md) {
-            SamiView(size: 170)
+            LampWindow()
             Txt("It was \(secret.id)!", .hero, align: .center)
             Txt("You asked \(asked.count) questions.", .heading, color: Palette.goldDeep, align: .center)
             CardBox(fill: Palette.goldSoft, border: Palette.gold) { Txt(secret.about, .story) }

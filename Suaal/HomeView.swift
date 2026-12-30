@@ -1,123 +1,263 @@
 import SwiftUI
 
-/// The scene fills the whole screen. Small white boxes sit on top of it.
+/// One story and one yellow button. The stories either side wait at the edges,
+/// and the question of the day is always underneath.
 struct HomeView: View {
-    @Environment(Store.self) private var store
-    @State private var openChapter: Chapter?
-    @State private var showSettings = false
-    @State private var showBoard = false
-    @State private var showDaily = false
-    @State private var showRevisit = false
-    @State private var showReminder = false
-    @State private var offer: Offer?
-
-    /// The sky follows the real time of day.
-    private var sky: Double {
-        switch Calendar.current.component(.hour, from: Date()) {
-        case 5..<8: return 0.7
-        case 8..<16: return 1.4
-        case 16..<19: return 3
-        default: return 0.05
-        }
+    private struct Open: Identifiable {
+        let chapter: Chapter
+        let start: ChapterView.Start
+        var id: String { chapter.id }
     }
 
+    @Environment(Store.self) private var store
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown: String?
+    @State private var open: Open?
+    @State private var showSettings = false
+    @State private var showDaily = false
+    @State private var showRevisit = false
+    @State private var offer: Offer?
+
+    private var chapter: Chapter { shown.flatMap(Library.chapter) ?? store.homeStory }
+    private var world: World { World.of(chapter) }
+    private var done: Bool { store.isDone(chapter) }
+    private var locked: Bool { !store.canOpen(chapter) }
+    /// Going back over missed questions is part of the full version.
+    private var goesOver: Bool { !store.isFree && !store.data.toRevisit.isEmpty }
+    private var isNew: Bool { store.data.done.isEmpty && store.data.partsRead.isEmpty && (store.data.places ?? [:]).isEmpty }
+
     var body: some View {
-        ZStack {
-            SceneView(day: sky, shift: 0.1, horizon: 0.495, light: UnitPoint(x: 0.9, y: 0.7))
-                .ignoresSafeArea()
+        GeometryReader { geo in
             ScrollView {
-                VStack(spacing: Space.sm) {
-                    greeting
-                    if let next = store.nextChapter { continueBox(next) }
-                    WideBox(icon: "questionmark", title: "Question of the day", detail: store.dailyPick == nil ? "Tap to answer" : "Answered today", trailing: "") { showDaily = true }
-                    WideBox(icon: "arrow.counterclockwise", title: "Revisit questions", detail: store.isFree ? "The ones you got wrong" : revisitLine, trailing: "", locked: store.isFree) {
-                        if store.isFree { offer = Offer(id: "Go back over the questions you missed.") } else { showRevisit = true }
+                VStack(alignment: .leading, spacing: 0) {
+                    top.padding(.horizontal, 24)
+                    if typeSize.isAccessibilitySize {
+                        largeText.padding(.horizontal, 24)
+                    } else {
+                        windows(width: geo.size.width, height: min(336, max(180, geo.size.height - (goesOver ? 446 : 392))))
+                        story.padding(.horizontal, 24).padding(.top, 20)
                     }
-                    WideBox(icon: "trophy.fill", title: "Leaderboard", detail: "Worldwide and with friends", trailing: "\(store.data.points) pts", locked: store.isFree) {
-                        if store.isFree { offer = Offer(id: "Join the leaderboard, and start leagues with friends.") } else { showBoard = true }
-                    }
-                    WideBox(icon: "bell.fill", title: "Reminder", detail: store.data.reminder.summary, trailing: "Change") { showReminder = true }
+                    rows.padding(.horizontal, 24).padding(.top, 20)
                 }
-                .padding(.horizontal, Space.lg)
-                .padding(.bottom, Space.xl)
-                .frame(maxWidth: maxContentWidth)
+                .padding(.bottom, Space.md)
+                .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)
             }
+            .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
-            .fadedEdges()
         }
-        .fullScreenCover(item: $openChapter) { ChapterView(chapter: $0) }
+        .solidTop(world.wall)
+        .foregroundStyle(Lamp.cream)
+        .background(world.wall.ignoresSafeArea())
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.35), value: chapter.id)
+        .onAppear { if shown == nil { shown = store.homeStory.id } }
+        .onChange(of: store.homeStory.id) { _, now in shown = now }
+        .fullScreenCover(item: $open, onDismiss: { shown = store.homeStory.id }) { ChapterView(chapter: $0.chapter, start: $0.start) }
         .fullScreenCover(isPresented: $showDaily) { DailyView() }
         .fullScreenCover(isPresented: $showRevisit) { RevisitView() }
         .sheet(isPresented: $showSettings) { SettingsView() }
-        .sheet(isPresented: $showBoard) { LeaderboardView() }
-        .sheet(isPresented: $showReminder) { ReminderView() }
         .offer($offer)
     }
 
-    private var greeting: some View {
-        VStack(spacing: Space.xs) {
-            HStack {
-                Button { showSettings = true } label: {
-                    Image(systemName: "gearshape.fill")
-                        .font(.system(size: 20, weight: .semibold))
-                        .foregroundStyle(Palette.white)
-                        .frame(width: 44, height: 44)
-                }
-                .accessibilityLabel("Settings")
-                Spacer()
-                Label("\(store.streak) day streak", systemImage: "flame.fill")
-                    .font(TextStyle.small.font)
-                    .foregroundStyle(Palette.goldSoft)
+    private var top: some View {
+        HStack {
+            displayText("Suaal", size: 30).accessibilityAddTraits(.isHeader)
+            Spacer()
+            Button { showSettings = true } label: {
+                Image(systemName: "gearshape").iconSize(.title3).frame(minWidth: 44, minHeight: 44)
             }
-            Txt("As-salamu 'alaykum", .title, color: Palette.goldSoft, align: .center)
-            Text(verbatim: store.data.name.isEmpty ? (store.data.points == 0 ? "Welcome" : "Welcome back") : store.data.name)
-                .font(.custom(FontName.serifBold, size: 56, relativeTo: .largeTitle))
-                .minimumScaleFactor(0.5)
-                .lineLimit(1)
-                .foregroundStyle(Palette.white)
-            Txt(Date().formatted(.dateTime.weekday(.wide).day().month(.wide)), .body, color: Palette.white, align: .center)
+            .accessibilityLabel("Settings")
+            .padding(.trailing, -10)
         }
-        .shadow(color: Palette.night.opacity(0.5), radius: 8)
-        .frame(maxWidth: .infinity)
-        .padding(.bottom, 170)
+        .frame(minHeight: 44)
     }
 
-    private var revisitLine: String {
-        let count = store.data.toRevisit.count
-        if count == 0 { return "Nothing to redo" }
-        return count == 1 ? "You have 1 to redo" : "You have \(count) to redo"
+    // MARK: The windows
+
+    private func windows(width: CGFloat, height: CGFloat) -> some View {
+        let across = height * 0.824
+        return ScrollView(.horizontal) {
+            LazyHStack(alignment: .bottom, spacing: 26) {
+                ForEach(Library.chapters) { item in
+                    let lit = store.isDone(item)
+                    let color = lit ? Lamp.glow : World.of(item).frame
+                    StoryWindow(art: Painting.name(for: item, lit: lit), frame: color, sill: lit ? Lamp.glow : Color.white.opacity(0.18), sillHeight: 14)
+                        .frame(width: across, height: height + 14)
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            if item.id == chapter.id { act(.page) } else { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { shown = item.id } }
+                        }
+                        .scrollTransition(.interactive, axis: .horizontal) { content, phase in
+                            content.scaleEffect(phase.isIdentity ? 1 : 0.86, anchor: phase.value < 0 ? .trailing : .leading)
+                        }
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .contentMargins(.horizontal, max(0, (width - across) / 2), for: .scrollContent)
+        .scrollTargetBehavior(.viewAligned)
+        .scrollPosition(id: $shown, anchor: .center)
+        .scrollIndicators(.hidden)
+        .scrollClipDisabled()
+        .frame(height: height + 14)
+        .padding(.top, 8)
+        .accessibilityHidden(true)      // the name underneath does the same job
     }
 
-    private func continueBox(_ chapter: Chapter) -> some View {
-        let look = UnitLook.of(chapter)
-        let locked = !store.canOpen(chapter)
-        return Button {
-            if locked { offer = Offer(id: "Continue your path with \(chapter.title).") } else { openChapter = chapter }
-        } label: {
-            HStack(spacing: Space.md) {
-                IconBadge(icon: chapter.icon, size: 56, fill: look.fill, tint: look.accent)
-                VStack(alignment: .leading, spacing: 2) {
-                    Txt("Continue your path", .small, color: Palette.goldDeep)
-                    Txt(chapter.title, .question)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: locked ? "lock.fill" : "chevron.right").font(.system(size: 16, weight: .bold)).foregroundStyle(Palette.gold)
-            }
-            .padding(Space.md)
-            .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
+    /// VoiceOver moves between stories with a swipe up or down on the name.
+    private func move(_ by: Int) {
+        guard let here = Library.chapters.firstIndex(of: chapter), Library.chapters.indices.contains(here + by) else { return }
+        shown = Library.chapters[here + by].id
+    }
+
+    // MARK: Words and buttons
+
+    private var story: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            name(size: chapter.title.count < 9 ? 50 : (chapter.title.count < 14 ? 42 : 34))
+            details.padding(.top, 4)
+            HStack(spacing: 10) { buttons }.padding(.top, 16)
         }
-        .buttonStyle(PressStyle())
+    }
+
+    private var largeText: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            HStack(alignment: .center, spacing: 22) {
+                if chapter.title.count < 14 {
+                    StoryWindow(art: Painting.name(for: chapter, lit: done), frame: done ? Lamp.glow : world.frame, thickness: 6, sillHeight: 8, overhang: 6)
+                        .frame(width: 104, height: 132)
+                }
+                name(size: chapter.title.count < 9 ? 44 : 32)
+            }
+            .padding(.leading, 6)
+            details
+            VStack(spacing: Space.sm) { buttons }
+        }
+        .padding(.top, Space.sm)
+    }
+
+    private func name(size: CGFloat) -> some View {
+        StoryName(chapter: chapter, size: size)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityHint("Swipe up or down for another story")
+            .accessibilityAdjustableAction { move($0 == .increment ? 1 : -1) }
+    }
+
+    @ViewBuilder private var details: some View {
+        let parts = store.parts(of: chapter)
+        let next = store.nextPart(of: chapter)
+        VStack(alignment: .leading, spacing: 9) {
+            if locked {
+                Text(verbatim: chapter.subtitle).font(.system(.body, weight: .semibold))
+                Label("Full version, \(chapter.parts.count) chapters", systemImage: "lock.fill").font(.system(.subheadline))
+            } else if isNew {
+                Text(verbatim: "\(chapter.subtitle). \(store.isFree ? "Your first story, and it’s free." : "Your first story.")").font(.system(.body))
+            } else if store.isComplete(chapter) {
+                Text(verbatim: chapter.subtitle).font(.system(.body, weight: .semibold))
+                Text(verbatim: "Finished, and its window is lit").font(.system(.subheadline))
+            } else if ready {
+                Text(verbatim: "You’ve read every chapter").font(.system(.body, weight: .semibold))
+                if !typeSize.isAccessibilitySize { ChapterWindows(read: parts.map { _ in true }, now: nil) }
+            } else {
+                Text(verbatim: parts[next].title).font(.system(.body, weight: .semibold))
+                progress(parts, next)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func progress(_ parts: [StoryPart], _ next: Int) -> some View {
+        let length = spokenLength(Narrator.length(of: parts[next].paras))
+        let words = Text(verbatim: parts.count == 1 ? "Short version, \(length)" : "\(next + 1) of \(parts.count), \(length)")
+            .font(.system(.subheadline))
+            .lineLimit(1)
+        return ViewThatFits(in: .horizontal) {
+            if parts.count > 1 && !typeSize.isAccessibilitySize {
+                HStack(spacing: 12) {
+                    ChapterWindows(read: parts.indices.map { store.isRead($0, of: chapter) }, now: next)
+                    words.fixedSize()
+                }
+            }
+            words
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(parts.count == 1 ? "Short version, \(length)" : "Chapter \(next + 1) of \(parts.count), \(length)")
+    }
+
+    @ViewBuilder private var buttons: some View {
+        if locked {
+            WallButton("See the full version", icon: "lock.fill", main: true) { offer = Offer(chapter) }
+        } else if ready {
+            WallButton("Light the window", main: true) { act(.read) }
+        } else {
+            WallButton(store.isComplete(chapter) ? "Listen again" : (isNew ? "Start listening" : "Listen"), icon: "play.fill", main: true) { act(.listen) }
+            WallButton("Read") { act(.read) }
+                .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : 108)
+        }
+    }
+
+    private var ready: Bool { store.isReadyToLight(chapter) }
+
+    private func act(_ start: ChapterView.Start) {
+        if locked { offer = Offer(chapter) } else { open = Open(chapter: chapter, start: start) }
+    }
+
+    // MARK: Underneath
+
+    private var rows: some View {
+        VStack(spacing: 0) {
+            WallRow(title: "Question of the day", detail: store.dailyPick != nil ? "Answered" : (isNew ? "Try it" : "Not answered")) { showDaily = true }
+            if goesOver {
+                WallRow(title: "Questions to go over", detail: "\(store.data.toRevisit.count)") { showRevisit = true }
+            }
+        }
     }
 }
 
-/// Full-width white box, one line high.
+/// One line on a coloured wall that opens something.
+struct WallRow: View {
+    let title: String
+    var note: String? = nil
+    var detail: String = ""
+    var locked = false
+    let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 10))
+                layout {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(verbatim: title).font(.system(.body, weight: .semibold))
+                        if let note { Text(verbatim: note).font(.system(.subheadline)).opacity(0.92) }
+                    }
+                    if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                    if !detail.isEmpty { Text(verbatim: detail).font(.system(.subheadline)).opacity(0.92) }
+                }
+                if typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                Image(systemName: locked ? "lock.fill" : "chevron.right").iconSize(.footnote).opacity(0.9)
+            }
+            .multilineTextAlignment(.leading)
+            .padding(.vertical, 8)
+            .frame(minHeight: 54)
+            .contentShape(Rectangle())
+            .overlay(alignment: .top) { Rectangle().fill(Color.white.opacity(0.17)).frame(height: 1) }
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityValue(locked ? "Full version" : "")
+    }
+}
+
+/// A full-width white box that opens something, on the pale pages.
 struct WideBox: View {
     let icon: String
     let title: String
     let detail: String
     let trailing: String
-    var locked: Bool = false
     let action: () -> Void
 
     var body: some View {
@@ -129,10 +269,8 @@ struct WideBox: View {
                     Txt(detail, .small, color: Palette.muted)
                 }
                 Spacer(minLength: 0)
-                if locked {
-                    Image(systemName: "lock.fill").font(.system(size: 15, weight: .bold)).foregroundStyle(Palette.gold)
-                } else if trailing.isEmpty {
-                    Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Palette.gold)
+                if trailing.isEmpty {
+                    Image(systemName: "chevron.right").iconSize(.footnote).foregroundStyle(Palette.muted)
                 } else {
                     Txt(trailing, .small, color: Palette.goldDeep)
                 }
@@ -141,101 +279,5 @@ struct WideBox: View {
             .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
         }
         .buttonStyle(PressStyle())
-    }
-}
-
-// MARK: - Question of the day
-
-struct DailyView: View {
-    @Environment(Store.self) private var store
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        Page(title: "Question of the day") {
-            QuestionCard(question: store.dailyQuestion, picked: store.dailyPick) { store.answerDaily($0) }
-        } footer: {
-            AppButton(store.dailyPick == nil ? "Pick an answer" : "Done", disabled: store.dailyPick == nil) { dismiss() }
-        }
-    }
-}
-
-// MARK: - Revisit
-
-struct RevisitView: View {
-    @Environment(Store.self) private var store
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        let queue = store.data.toRevisit.compactMap { Library.question($0) }
-        QuizView(title: "Revisit questions", questions: queue) { dismiss() }
-    }
-}
-
-/// Runs through some questions one at a time. Used for questions to revisit and
-/// at the end of a chapter. Ends with how many they got right.
-struct QuizView: View {
-    let title: String
-    let onFinish: () -> Void
-    @Environment(Store.self) private var store
-    @State private var questions: [Question]
-    @State private var index = 0
-    @State private var picked: Int?
-    @State private var right = 0
-    @State private var finished = false
-
-    init(title: String, questions: [Question], onFinish: @escaping () -> Void) {
-        self.title = title
-        self.onFinish = onFinish
-        _questions = State(initialValue: questions)
-    }
-
-    var body: some View {
-        Page(title: title) {
-            if finished {
-                score
-            } else if index < questions.count {
-                ProgressBar(value: Double(index + 1) / Double(questions.count))
-                QuestionCard(question: questions[index], picked: picked) { pick in
-                    let correct = pick == questions[index].answer
-                    picked = pick
-                    if correct { right += 1 }
-                    store.record(questions[index], correct: correct)
-                }
-                .id(index)
-            } else {
-                Txt("Nothing to redo right now. Any question you get wrong will wait for you here.", .body, color: Palette.muted)
-            }
-        } footer: {
-            AppButton(finished ? "Continue" : (index + 1 < questions.count ? "Next" : "Finish"), disabled: !finished && picked == nil && !questions.isEmpty) {
-                if finished || questions.isEmpty {
-                    onFinish()
-                } else if index + 1 < questions.count {
-                    withAnimation(.spring(duration: 0.4)) {
-                        index += 1
-                        picked = nil
-                    }
-                } else {
-                    withAnimation(.spring(duration: 0.4)) { finished = true }
-                    Haptic.good()
-                }
-            }
-        }
-    }
-
-    private var score: some View {
-        VStack(spacing: Space.md) {
-            SamiView(size: 170)
-            Txt("You got \(right) of \(questions.count)", .hero, align: .center)
-            Txt(scoreLine, .body, color: Palette.muted, align: .center)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, Space.xl)
-    }
-
-    private var scoreLine: String {
-        let missed = questions.count - right
-        if missed == 0 { return "Every one of them. Well done!" }
-        if store.isFree { return missed == 1 ? "You missed 1. You can read the story again at any time." : "You missed \(missed). You can read the story again at any time." }
-        return missed == 1 ? "The one you missed is waiting in Revisit questions." : "The \(missed) you missed are waiting in Revisit questions."
     }
 }
