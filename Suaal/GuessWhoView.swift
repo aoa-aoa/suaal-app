@@ -66,7 +66,7 @@ struct GuessWhoView: View {
             .background(chosen ? Palette.greenMid : Palette.green, in: shape)
             .overlay(shape.strokeBorder(Palette.gold.opacity(chosen ? 1 : 0.35), lineWidth: chosen ? 3 : 1))
             .opacity(out ? 0.18 : 1)
-            .rotation3DEffect(.degrees(out ? 50 : 0), axis: (x: 1, y: 0, z: 0))
+            .scaleEffect(out ? 0.9 : 1)
         }
         .buttonStyle(PressStyle())
         .disabled(out)

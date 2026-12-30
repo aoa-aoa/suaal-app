@@ -82,6 +82,7 @@ struct GamesView: View {
                 .padding(Space.lg)
             }
             .scrollIndicators(.hidden)
+            .fadedEdges()
         }
         .fullScreenCover(item: $open) { GameDoor(game: $0) }
         .fullScreenCover(isPresented: $family) { FamilyNightView() }
@@ -271,6 +272,7 @@ struct CountdownRing: View {
                 .foregroundStyle(Palette.ink)
         }
         .frame(width: 74, height: 74)
+        .keepsAwake()
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(left) seconds left")
         .task {

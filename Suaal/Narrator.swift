@@ -18,25 +18,30 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
     @ObservationIgnored private var player: AVAudioPlayer?
     @ObservationIgnored private let synth = AVSpeechSynthesizer()
 
+    @ObservationIgnored private var watches: [NSObjectProtocol] = []
+    @ObservationIgnored private var resumeAfter = false     // it was playing when a call or Siri cut in
+
+    /// Only one story is read at a time.
+    @ObservationIgnored private static weak var speaking: Narrator?
+
     override init() {
         super.init()
         synth.delegate = self
     }
+
+    deinit { watches.forEach(NotificationCenter.default.removeObserver) }
 
     var playing: Bool { current != nil && !paused }
 
     func toggle(_ newLines: [Line]) {
         if current == nil {
             lines = newLines
-            try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
-            try? AVAudioSession.sharedInstance().setActive(true)
+            takeOver()
             play(0)
         } else if paused {
-            if let player { player.play() } else { synth.continueSpeaking() }
-            paused = false
+            resume()
         } else {
-            if let player { player.pause() } else { synth.pauseSpeaking(at: .word) }
-            paused = true
+            pause()
         }
     }
 
@@ -47,6 +52,76 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
         lines = []
         current = nil
         paused = false
+        resumeAfter = false
+        watches.forEach(NotificationCenter.default.removeObserver)
+        watches = []
+        if Self.speaking === self {
+            Self.speaking = nil
+            // Lets music or a podcast they had on carry on.
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
+    }
+
+    private func pause() {
+        guard playing else { return }
+        if let player { player.pause() } else { synth.pauseSpeaking(at: .immediate) }
+        paused = true
+        resumeAfter = false
+    }
+
+    private func resume() {
+        guard current != nil, paused else { return }
+        takeOver()
+        if let player {
+            paused = !player.play()
+        } else {
+            synth.continueSpeaking()
+            paused = false
+        }
+        resumeAfter = false
+    }
+
+    private func takeOver() {
+        if Self.speaking !== self { Self.speaking?.pause() }
+        Self.speaking = self
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+        try? AVAudioSession.sharedInstance().setActive(true)
+        if watches.isEmpty { watch() }
+    }
+
+    // MARK: Interruptions
+
+    /// Pauses for calls, Siri, headphones coming out and leaving the app, so
+    /// the button always says what is really happening.
+    private func watch() {
+        let center = NotificationCenter.default
+        let session = AVAudioSession.sharedInstance()
+        watches = [
+            center.addObserver(forName: AVAudioSession.interruptionNotification, object: session, queue: .main) { [weak self] note in
+                self?.interrupted(note)
+            },
+            center.addObserver(forName: AVAudioSession.routeChangeNotification, object: session, queue: .main) { [weak self] note in
+                let raw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
+                if raw == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue { self?.pause() }
+            },
+            center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+                self?.pause()
+            },
+        ]
+    }
+
+    private func interrupted(_ note: Notification) {
+        guard let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+              let type = AVAudioSession.InterruptionType(rawValue: raw) else { return }
+        if type == .began {
+            let was = playing
+            pause()
+            resumeAfter = was
+        } else {
+            let options = AVAudioSession.InterruptionOptions(rawValue: note.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0)
+            if resumeAfter && options.contains(.shouldResume) { resume() }
+            resumeAfter = false
+        }
     }
 
     private func play(_ index: Int) {
@@ -59,7 +134,7 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
            let sound = try? AVAudioPlayer(contentsOf: url) {
             sound.delegate = self
             player = sound
-            sound.play()
+            paused = !sound.play()
         } else {
             speak(line.text)
         }

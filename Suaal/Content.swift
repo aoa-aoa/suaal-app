@@ -112,6 +112,16 @@ enum Library {
 
     static let chapters: [Chapter] = units.flatMap(\.chapters)
 
+    /// Every question once, for the question of the day. Takes one story from
+    /// each unit in turn, so the same story never comes up two days running.
+    static let dailyOrder: [Question] = {
+        let longest = units.map(\.chapters.count).max() ?? 0
+        let mixed = (0..<longest).flatMap { i in units.compactMap { i < $0.chapters.count ? $0.chapters[i] : nil } }
+        let sets = mixed.map { questions(for: $0) }
+        let most = sets.map(\.count).max() ?? 0
+        return (0..<most).flatMap { i in sets.compactMap { i < $0.count ? $0[i] : nil } }
+    }()
+
     static func chapter(_ id: String) -> Chapter? { stories.first { $0.id == id } }
     static func unit(of chapter: Chapter) -> LearnUnit? { units.first { unit in unit.chapters.contains { $0.id == chapter.id } } }
     static func questions(for chapter: Chapter) -> [Question] { questions.filter { $0.chapter == chapter.id } }
@@ -119,8 +129,8 @@ enum Library {
 
     // MARK: What do you need today?
 
-    /// The first four are also used in onboarding, where the first story of
-    /// each is the well-known one and the second is less familiar.
+    /// The first four are also used in onboarding, which offers the ones that
+    /// are free, in this order.
     static let moods: [Mood] = [
         Mood(id: "patience", title: "Patience", icon: "hourglass", stories: [
             MoodStory(chapter: "nuh", because: "He called his people for 950 years, and he never gave up."),

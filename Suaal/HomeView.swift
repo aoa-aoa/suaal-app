@@ -23,7 +23,7 @@ struct HomeView: View {
 
     var body: some View {
         ZStack {
-            SceneView(day: sky, shift: 0.1, horizon: 0.46)
+            SceneView(day: sky, shift: 0.1, horizon: 0.495, light: UnitPoint(x: 0.9, y: 0.7))
                 .ignoresSafeArea()
             ScrollView {
                 VStack(spacing: Space.sm) {
@@ -44,6 +44,7 @@ struct HomeView: View {
                 .frame(maxWidth: .infinity)
             }
             .scrollIndicators(.hidden)
+            .fadedEdges()
         }
         .fullScreenCover(item: $openChapter) { ChapterView(chapter: $0) }
         .fullScreenCover(isPresented: $showDaily) { DailyView() }
@@ -70,7 +71,7 @@ struct HomeView: View {
                     .foregroundStyle(Palette.goldSoft)
             }
             Txt("As-salamu 'alaykum", .title, color: Palette.goldSoft, align: .center)
-            Text(verbatim: store.data.name.isEmpty ? "Welcome back" : store.data.name)
+            Text(verbatim: store.data.name.isEmpty ? (store.data.points == 0 ? "Welcome" : "Welcome back") : store.data.name)
                 .font(.custom(FontName.serifBold, size: 56, relativeTo: .largeTitle))
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
@@ -90,8 +91,9 @@ struct HomeView: View {
 
     private func continueBox(_ chapter: Chapter) -> some View {
         let look = UnitLook.of(chapter)
+        let locked = !store.canOpen(chapter)
         return Button {
-            if store.isFree { offer = Offer(id: "Continue your path with \(chapter.title).") } else { openChapter = chapter }
+            if locked { offer = Offer(id: "Continue your path with \(chapter.title).") } else { openChapter = chapter }
         } label: {
             HStack(spacing: Space.md) {
                 IconBadge(icon: chapter.icon, size: 56, fill: look.fill, tint: look.accent)
@@ -100,7 +102,7 @@ struct HomeView: View {
                     Txt(chapter.title, .question)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: store.isFree ? "lock.fill" : "chevron.right").font(.system(size: 16, weight: .bold)).foregroundStyle(Palette.gold)
+                Image(systemName: locked ? "lock.fill" : "chevron.right").font(.system(size: 16, weight: .bold)).foregroundStyle(Palette.gold)
             }
             .padding(Space.md)
             .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
@@ -170,7 +172,7 @@ struct RevisitView: View {
 }
 
 /// Runs through some questions one at a time. Used for questions to revisit and
-/// at the end of a chapter.
+/// at the end of a chapter. Ends with how many they got right.
 struct QuizView: View {
     let title: String
     let onFinish: () -> Void
@@ -178,6 +180,8 @@ struct QuizView: View {
     @State private var questions: [Question]
     @State private var index = 0
     @State private var picked: Int?
+    @State private var right = 0
+    @State private var finished = false
 
     init(title: String, questions: [Question], onFinish: @escaping () -> Void) {
         self.title = title
@@ -187,27 +191,51 @@ struct QuizView: View {
 
     var body: some View {
         Page(title: title) {
-            if index < questions.count {
+            if finished {
+                score
+            } else if index < questions.count {
                 ProgressBar(value: Double(index + 1) / Double(questions.count))
                 QuestionCard(question: questions[index], picked: picked) { pick in
+                    let correct = pick == questions[index].answer
                     picked = pick
-                    store.record(questions[index], correct: pick == questions[index].answer)
+                    if correct { right += 1 }
+                    store.record(questions[index], correct: correct)
                 }
                 .id(index)
             } else {
                 Txt("Nothing to redo right now. Any question you get wrong will wait for you here.", .body, color: Palette.muted)
             }
         } footer: {
-            AppButton(index + 1 < questions.count ? "Next" : "Finish", disabled: picked == nil && !questions.isEmpty) {
-                if index + 1 < questions.count {
+            AppButton(finished ? "Continue" : (index + 1 < questions.count ? "Next" : "Finish"), disabled: !finished && picked == nil && !questions.isEmpty) {
+                if finished || questions.isEmpty {
+                    onFinish()
+                } else if index + 1 < questions.count {
                     withAnimation(.spring(duration: 0.4)) {
                         index += 1
                         picked = nil
                     }
                 } else {
-                    onFinish()
+                    withAnimation(.spring(duration: 0.4)) { finished = true }
+                    Haptic.good()
                 }
             }
         }
+    }
+
+    private var score: some View {
+        VStack(spacing: Space.md) {
+            SamiView(size: 170)
+            Txt("You got \(right) of \(questions.count)", .hero, align: .center)
+            Txt(scoreLine, .body, color: Palette.muted, align: .center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, Space.xl)
+    }
+
+    private var scoreLine: String {
+        let missed = questions.count - right
+        if missed == 0 { return "Every one of them. Well done!" }
+        if store.isFree { return missed == 1 ? "You missed 1. You can read the story again at any time." : "You missed \(missed). You can read the story again at any time." }
+        return missed == 1 ? "The one you missed is waiting in Revisit questions." : "The \(missed) you missed are waiting in Revisit questions."
     }
 }

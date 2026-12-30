@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UserNotifications
 
 /// A private league, joined with a code, like in fantasy football.
@@ -58,6 +59,11 @@ struct SaveData: Codable {
     var toRevisit: [String] = []        // question ids answered wrong
     var leagues: [League] = []
     var rulesSeen: [String] = []        // games that have shown the house rule
+
+    // Added later, so these are optional: progress saved before they existed
+    // has to keep opening.
+    var dailyID: String? = nil          // the question `dailyPick` answers
+    var wordsUsed: [String]? = nil      // charades words already played
 }
 
 enum AppTab: Hashable { case home, learn, games, tokens }
@@ -67,12 +73,19 @@ final class Store {
     var data = SaveData() { didSet { persist() } }
     var tab: AppTab = .home
 
+    /// Goes up when the date changes, so an open screen moves on to the new day.
+    private var dayTick = 0
+    @ObservationIgnored private var dayWatch: NSObjectProtocol?
+
     private static let saveKey = "suaal.mockup3.v1"
 
     init() {
         if let raw = UserDefaults.standard.data(forKey: Self.saveKey),
            let saved = try? JSONDecoder().decode(SaveData.self, from: raw) {
             data = saved
+        }
+        dayWatch = NotificationCenter.default.addObserver(forName: UIApplication.significantTimeChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.dayTick += 1
         }
     }
 
@@ -92,10 +105,13 @@ final class Store {
         return f.string(from: date)
     }
 
-    var today: String { Self.dayKey() }
+    var today: String {
+        _ = dayTick
+        return Self.dayKey()
+    }
 
     var streak: Int {
-        let yesterday = Self.dayKey(Date().addingTimeInterval(-86_400))
+        let yesterday = Self.dayKey(Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date())
         return (data.lastActive == today || data.lastActive == yesterday) ? data.streak : 0
     }
 
@@ -133,10 +149,12 @@ final class Store {
         earn(isNew ? 20 : 5)
     }
 
-    /// The story picked for them in onboarding, then the path in order.
+    /// The story picked for them in onboarding, then the path in order. A
+    /// locked story only comes up once every story they can open is finished.
     var nextChapter: Chapter? {
-        if let first = Library.chapter(data.firstChapter), !isDone(first) { return first }
-        return Library.chapters.first { !isDone($0) }
+        if let first = Library.chapter(data.firstChapter), !isDone(first), canOpen(first) { return first }
+        let left = Library.chapters.filter { !isDone($0) }
+        return left.first { canOpen($0) } ?? left.first
     }
 
     func readPart(_ index: Int, of chapter: Chapter) {
@@ -167,19 +185,49 @@ final class Store {
     // MARK: Question of the day
 
     var dailyQuestion: Question {
-        let day = Int(Date().timeIntervalSince1970 / 86_400)
-        return Library.questions[day % Library.questions.count]
+        _ = dayTick
+        let order = Library.dailyOrder
+        return order[Self.dayNumber() % order.count]
     }
 
-    var dailyPick: Int? { data.dailyDay == today ? data.dailyPick : nil }
+    /// Whole days since 1 January 2001 on the phone's own calendar, so it goes
+    /// up at local midnight.
+    static func dayNumber(_ date: Date = Date(), calendar: Calendar = .current) -> Int {
+        var days = Calendar(identifier: .gregorian)
+        days.timeZone = calendar.timeZone
+        guard let first = days.date(from: DateComponents(year: 2001, month: 1, day: 1)) else { return 0 }
+        return max(0, days.dateComponents([.day], from: first, to: days.startOfDay(for: date)).day ?? 0)
+    }
+
+    var dailyPick: Int? {
+        data.dailyDay == today && data.dailyID == dailyQuestion.id ? data.dailyPick : nil
+    }
 
     func answerDaily(_ pick: Int) {
         guard dailyPick == nil else { return }
         let q = dailyQuestion
         data.dailyDay = today
+        data.dailyID = q.id
         data.dailyPick = pick
         record(q, correct: pick == q.answer)
         earn(pick == q.answer ? 10 : 3)
+    }
+
+    // MARK: Charades words
+
+    /// The words in a random order, with any not played yet first.
+    func wordDeck(_ words: [String]) -> [String] {
+        let used = Set(data.wordsUsed ?? [])
+        return words.filter { !used.contains($0) }.shuffled() + words.filter { used.contains($0) }.shuffled()
+    }
+
+    /// Remembers a word that's been shown. Once a whole list has been played,
+    /// all of it can come up again.
+    func played(_ word: String, from words: [String]) {
+        var used = data.wordsUsed ?? []
+        if !used.contains(word) { used.append(word) }
+        if words.allSatisfy(used.contains) { used.removeAll(where: words.contains) }
+        data.wordsUsed = used
     }
 
     // MARK: Leagues

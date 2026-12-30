@@ -20,7 +20,7 @@ func wrap(_ v: Double, _ span: Double) -> Double {
     return v - floor(v / span) * span
 }
 
-func drawScene(_ pen: Pen, _ fullW: Double, _ fullH: Double, _ t: Double, _ day: Double, _ shift: Double, _ horizon: Double) {
+func drawScene(_ pen: Pen, _ fullW: Double, _ fullH: Double, _ t: Double, _ day: Double, _ shift: Double, _ horizon: Double, _ moonX: Double = 0.78, _ moonY: Double = 0.17, _ fixed: Bool = false) {
     let u = min(min(fullW, 520.0) / 390.0, fullH / 300.0)
     let g = pen.at(0.0, 0.0, u)
     let W = fullW / u
@@ -41,18 +41,20 @@ func drawScene(_ pen: Pen, _ fullW: Double, _ fullH: Double, _ t: Double, _ day:
         let tw = 0.55 + 0.45 * sin(beat)
         g.oval(sx, sy, sr, sr, rgb(0xFBE9B8), dark * tw)
     }
-    if dark > 0.02 {
-        let mx: Double = W * 0.78 - shift * 8.0
-        let my = base * 0.17
+    // On a page with words over the sky, the sun and moon both keep to the
+    // same clear spot. Otherwise the sun climbs as the day goes on.
+    if dark > 0.02 && !(fixed && day > 0.3) {
+        let mx: Double = W * moonX - shift * 8.0
+        let my = base * moonY
         g.glow(mx, my, 90.0, rgb(0xFBE9B8), 0.30 * dark)
         crescent(g, mx, my, 23.0, rgb(0xFBE9B8), dark)
     }
     if day > 0.3 {
         let up = min(1.0, (day - 0.3) / 1.4)
         let down = max(0.0, day - 2.0)
-        let ox: Double = W * 0.22 + W * 0.18 * day
+        let ox: Double = fixed ? W * moonX : W * 0.22 + W * 0.18 * day
         let sunHeight: Double = 0.98 - 0.74 * up + 0.50 * down
-        let oy = base * sunHeight
+        let oy = base * (fixed ? moonY : sunHeight)
         g.glow(ox, oy, 170.0, rgb(0xFFE9B8), 0.45)
         g.oval(ox, oy, 20.0, 20.0, rgb(0xFBE6B4), 0.95)
     }
@@ -292,7 +294,7 @@ func drawCamp(_ pen: Pen, _ fullW: Double, _ fullH: Double, _ t: Double) {
     let mx: Double = W * 0.9 - go * W * 1.8
     let my: Double = y * 0.10 + go * y * 1.3
     g.curve(mx, my, mx + 26.0, my - 12.0, mx + 54.0, my - 25.0, 2.0, rgb(0xFFF3C4), trail)
-    crescent(g, W * 0.18, y * 0.34, 20.0, rgb(0xFBE9B8), 1.0)
+    crescent(g, W * 0.84, y * 0.34, 20.0, rgb(0xFBE9B8), 1.0)
     ridge(g, W, y + 10.0, 40.0, 60.0, 0.012, rgb(0x263A66), 1.0)
     dune(g, W, H, y + 6.0, 90.0, rgb(0x3A3A62))
     let cx = W * 0.5

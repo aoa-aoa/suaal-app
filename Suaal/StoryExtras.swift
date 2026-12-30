@@ -38,6 +38,8 @@ struct CinemaView: View {
             .padding(.bottom, Space.sm)
             .frame(maxWidth: maxContentWidth)
         }
+        .keepsAwake(narrator.playing)
+        .preferredColorScheme(.dark)
         .onAppear { narrator.toggle(lines) }
         .onDisappear { narrator.stop() }
         .onChange(of: narrator.current) { _, now in

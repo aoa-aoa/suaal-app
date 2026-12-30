@@ -106,6 +106,7 @@ struct SceneView: View, Animatable {
     var day: Double
     var shift: Double = 0
     var horizon: Double = 0.78
+    var light: UnitPoint? = nil     // keeps the sun or moon in one spot, clear of any words
     var fps: Double = 30
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -121,10 +122,12 @@ struct SceneView: View, Animatable {
         let d = day
         let s = shift
         let hz = horizon
+        let spot = light ?? UnitPoint(x: 0.78, y: 0.17)
+        let fixed = light != nil
         TimelineView(.animation(minimumInterval: 1.0 / fps, paused: reduceMotion)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 10000)
             Canvas { ctx, size in
-                drawScene(Pen(ctx: ctx), Double(size.width), Double(size.height), t, d, s, hz)
+                drawScene(Pen(ctx: ctx), Double(size.width), Double(size.height), t, d, s, hz, Double(spot.x), Double(spot.y), fixed)
             }
         }
         .accessibilityHidden(true)

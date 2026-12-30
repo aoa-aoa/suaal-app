@@ -35,6 +35,7 @@ struct LearnView: View {
                 .padding(Space.lg)
             }
             .scrollIndicators(.hidden)
+            .fadedEdges()
         }
         .fullScreenCover(item: $open) { ChapterView(chapter: $0) }
         .sheet(isPresented: $showMoods) { MoodView() }

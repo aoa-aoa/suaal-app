@@ -6,6 +6,7 @@ struct PaywallView: View {
     var reason: String? = nil
     let onClose: () -> Void
     @Environment(Store.self) private var store
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var yearly = true
 
     private struct Perk: Identifiable {
@@ -23,26 +24,25 @@ struct PaywallView: View {
     ]
 
     var body: some View {
-        ZStack {
-            SceneView(day: 0.05, horizon: 0.30).ignoresSafeArea()
+        GeometryReader { geo in
             VStack(spacing: Space.md) {
+                // The picture keeps its own space, so no words sit on top of it.
+                SceneView(day: 0.05, horizon: 0.84, light: UnitPoint(x: 0.88, y: 0.56))
+                    .frame(height: min(150, geo.size.height * 0.2) + geo.safeAreaInsets.top)
+                    .padding(.top, -geo.safeAreaInsets.top)
                 ScrollView {
                     VStack(spacing: Space.md) {
                         header
                         perks
-                        HStack(alignment: .top, spacing: Space.sm) {
-                            PlanBox(title: "Yearly", price: "£29.99", per: "a year", note: "£2.50 a month", selected: yearly) { yearly = true }
-                            PlanBox(title: "Monthly", price: "£4.99", per: "a month", note: "Stop any time", selected: !yearly) { yearly = false }
-                        }
-                        .fixedSize(horizontal: false, vertical: true)
+                        if bigText { plans }
                     }
                     .padding(.horizontal, Space.lg)
-                    .padding(.top, Space.xl)
                     .frame(maxWidth: maxContentWidth)
                     .frame(maxWidth: .infinity)
                 }
                 .scrollIndicators(.hidden)
                 VStack(spacing: Space.xs) {
+                    if !bigText { plans.padding(.bottom, Space.xs) }
                     AppButton("Get all of Suaal") {
                         store.data.paid = true
                         Haptic.good()
@@ -52,7 +52,7 @@ struct PaywallView: View {
                         Text(verbatim: reason == nil ? "Continue for free" : "Not now")
                             .font(TextStyle.bodyStrong.font)
                             .foregroundStyle(Palette.white)
-                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     Txt("Mock-up: nothing is charged. It would renew at \(yearly ? "£29.99 a year" : "£4.99 a month") until cancelled.", .small, color: Palette.goldSoft, align: .center)
                 }
@@ -60,16 +60,29 @@ struct PaywallView: View {
                 .padding(.bottom, Space.sm)
                 .frame(maxWidth: maxContentWidth)
             }
+            .frame(maxWidth: .infinity)
         }
+        .background(Color(hex: 0x092C38).ignoresSafeArea())
+        .preferredColorScheme(.dark)
+    }
+
+    /// At the largest text sizes the prices scroll with the page, so that the
+    /// buttons still fit.
+    private var bigText: Bool { typeSize >= .xxxLarge }
+
+    private var plans: some View {
+        HStack(alignment: .top, spacing: Space.sm) {
+            PlanBox(title: "Yearly", price: "£29.99", per: "a year", note: "£2.50 a month", selected: yearly) { yearly = true }
+            PlanBox(title: "Monthly", price: "£4.99", per: "a month", note: "Stop any time", selected: !yearly) { yearly = false }
+        }
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private var header: some View {
         VStack(spacing: Space.xs) {
-            LogoMark(height: 76)
-            Txt(title, .hero, color: Palette.white, align: .center)
+            Txt(title, .title, color: Palette.white, align: .center)
             Txt(reason ?? "Unit 1 and the question of the day are yours for free.", .body, color: Palette.goldSoft, align: .center)
         }
-        .shadow(color: Palette.night.opacity(0.6), radius: 8)
         .frame(maxWidth: .infinity)
     }
 
@@ -118,11 +131,13 @@ struct PlanBox: View {
                         .font(.system(size: 20, weight: .semibold))
                         .foregroundStyle(selected ? Palette.green : Palette.line)
                 }
-                Txt(price, .title)
-                Txt(per, .small, color: Palette.muted)
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Txt(price, .title)
+                    Txt(per, .small, color: Palette.muted)
+                }
                 Txt(note, .small, color: Palette.goldDeep)
             }
-            .padding(Space.md)
+            .padding(Space.sm)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(selected ? Palette.goldSoft : Palette.card, in: shape)
             .overlay(shape.strokeBorder(selected ? Palette.gold : Palette.line, lineWidth: selected ? 3 : 1))

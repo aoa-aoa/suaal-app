@@ -9,7 +9,6 @@ struct SuaalApp: App {
             RootView()
                 .environment(store)
                 .tint(Palette.green)
-                .preferredColorScheme(.light)
                 .dynamicTypeSize(.xSmall ... .accessibility1)
         }
     }
@@ -52,5 +51,7 @@ struct MainTabs: View {
                 .tabItem { Label("Tokens", systemImage: "circle.hexagongrid.fill") }
                 .tag(AppTab.tokens)
         }
+        .tint(Palette.gold)
+        .preferredColorScheme(.dark)     // every tab is a night scene
     }
 }

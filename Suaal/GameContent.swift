@@ -74,12 +74,21 @@ enum GameContent {
         "Ironing Eid clothes", "Cooking for iftar", "Building a mosque", "Planting a palm tree",
         "Feeding a hungry cat", "Carrying water in the desert", "Pitching a tent", "Finding your shoes after Jumu'ah",
         "Putting money in the sadaqah box",
+        "Folding a prayer mat", "Stirring a big pot of soup", "Pouring tea for guests", "Riding a camel",
+        "Baking bread", "Watering the plants", "Wrapping a present", "Blowing up balloons for Eid",
+        "Taking a family photo at Eid", "Sweeping the floor", "Watching the clock before iftar", "Putting up lanterns",
+        "Helping a neighbour move house", "Pulling a bucket up from a well", "Walking through a sandstorm", "Rowing a boat",
+        "Climbing a mountain", "Getting a stone out of your shoe", "Trying not to wake the baby", "Squeezing into a full car",
+        "Carrying too much shopping", "Choosing sweets in a shop", "Eating something far too hot", "Lighting a campfire",
     ]
 
     static let draw: [String] = [
         "The Ark", "A great fish", "The Kaaba", "A crescent moon", "A palm tree", "A minaret", "A lantern",
         "An elephant", "A well", "A cave in a mountain", "A shepherd's staff", "Dates on a plate",
         "A prayer mat", "A tent", "A sea split in two", "A gourd plant", "The seven fat cows",
+        "A camel", "A market stall", "A sand dune", "An oasis", "A bridge", "A campfire", "A water jug", "A teapot",
+        "A samosa", "A gift box", "A rainbow", "A bee", "An ant", "A key", "An open book", "A city gate",
+        "A bowl of soup", "A suitcase", "A sheep", "A donkey", "A bird's nest", "A bunch of grapes", "A shooting star", "A lighthouse",
     ]
 
     // MARK: Guess Who

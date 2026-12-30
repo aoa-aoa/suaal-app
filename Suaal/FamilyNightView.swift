@@ -172,7 +172,10 @@ struct FamilyNightView: View {
                 }
                 AppButton("Skip", tone: .light) { skip() }
             } else {
-                AppButton("Start the clock") { acting = true }
+                AppButton("Start the clock") {
+                    store.played(words.first ?? "", from: GameContent.act)
+                    acting = true
+                }
             }
         case .talk:
             AppButton("Finish") {
@@ -187,7 +190,7 @@ struct FamilyNightView: View {
 
     private func begin() {
         questions = Array(Library.questions(for: chapter).shuffled().prefix(5))
-        words = GameContent.act.shuffled()
+        words = store.wordDeck(GameContent.act)
         index = 0
         picked = nil
         right = 0
@@ -197,6 +200,7 @@ struct FamilyNightView: View {
     }
 
     private func skip() {
-        if words.count > 1 { words.removeFirst() } else { words = GameContent.act.shuffled() }
+        if words.count > 1 { words.removeFirst() } else { words = store.wordDeck(GameContent.act) }
+        store.played(words.first ?? "", from: GameContent.act)
     }
 }

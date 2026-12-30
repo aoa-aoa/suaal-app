@@ -96,6 +96,7 @@ struct HeadsUpView: View {
         .background(boardColor.ignoresSafeArea())
         .animation(.easeOut(duration: 0.15), value: flash)
         .statusBarHidden()
+        .keepsAwake()
     }
 
     private var boardColor: Color {

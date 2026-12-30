@@ -52,7 +52,7 @@ struct OnboardingView: View {
     @State private var minutes = ""
     @State private var depth = 1
     @State private var reminder = Reminder(often: .daily)
-    @State private var otherStory = false
+    @State private var pick = 0
     @State private var drag: CGFloat = 0
     @FocusState private var typing: Bool
 
@@ -85,6 +85,8 @@ struct OnboardingView: View {
             .padding(.bottom, Space.sm)
         }
         .simultaneousGesture(swipe)
+        .environment(\.colorScheme, .light)
+        .preferredColorScheme(.dark)
     }
 
     private var slide: AnyTransition {
@@ -177,6 +179,7 @@ struct OnboardingView: View {
             ForEach(options) { option in
                 OptionRow(title: option.title, icon: option.icon, selected: picked.wrappedValue == option.id) {
                     picked.wrappedValue = option.id
+                    pick = 0
                 }
             }
         }
@@ -207,11 +210,23 @@ struct OnboardingView: View {
 
     // MARK: The first story, and why
 
-    /// A well-known story for each theme, and a less familiar one.
-    private var match: MoodStory {
-        let mood = Library.moods.first { $0.id == theme } ?? Library.moods[0]
-        let knowsMany = level == "grew" || level == "tell"
-        return mood.stories[knowsMany != otherStory ? 1 : 0]
+    /// The free stories, the ones for their theme first. Nobody is sent to a
+    /// story they can't open.
+    private var matches: [MoodStory] {
+        let themed = Library.moods.first { $0.id == theme }?.stories ?? []
+        var out: [MoodStory] = []
+        for story in themed + Library.moods.flatMap(\.stories) {
+            guard let chapter = Library.chapter(story.chapter), store.canOpen(chapter) else { continue }
+            if !out.contains(where: { $0.chapter == story.chapter }) { out.append(story) }
+        }
+        return out.isEmpty ? Library.moods[0].stories : out
+    }
+
+    private var match: MoodStory { matches[pick % matches.count] }
+
+    /// Whether the story shown really is one of their theme's.
+    private var onTheme: Bool {
+        Library.moods.first { $0.id == theme }?.stories.contains(match) ?? false
     }
 
     private var matchChapter: Chapter { Library.chapter(match.chapter) ?? Library.chapters[0] }
@@ -220,12 +235,15 @@ struct OnboardingView: View {
         Self.themes.first { $0.id == theme }?.title.lowercased() ?? "patience"
     }
 
+    private var whyLine: String {
+        if onTheme { return "You said you could use more \(themeWord). \(match.because)" }
+        return match.because
+    }
+
     private var levelLine: String {
-        if otherStory { return "Here's another one on the same theme." }
-        switch level {
-        case "grew", "tell": return "You already know the famous stories, so this is one fewer people can tell."
-        default: return "It's a lovely one to begin with."
-        }
+        if onTheme { return "It's a lovely one to begin with." }
+        if pick == 0 { return "Our stories about \(themeWord) are in the full version. This one is free, and a lovely one to begin with." }
+        return "Here's another one you can read for free."
     }
 
     private var readyPage: some View {
@@ -240,10 +258,10 @@ struct OnboardingView: View {
                     }
                 }
                 Txt("Why this one?", .bodyStrong, color: Palette.goldDeep)
-                Txt("You said you could use more \(themeWord). \(match.because)", .body)
+                Txt(whyLine, .body)
                 Txt(levelLine, .body, color: Palette.muted)
                 Button {
-                    withAnimation(.easeInOut(duration: 0.25)) { otherStory.toggle() }
+                    withAnimation(.easeInOut(duration: 0.25)) { pick += 1 }
                 } label: {
                     Text(verbatim: "Show me a different one")
                         .font(TextStyle.bodyStrong.font)

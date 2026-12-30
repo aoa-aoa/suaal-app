@@ -79,8 +79,8 @@ struct CoinEdge: Shape {
 struct TokenUnlockView: View {
     let chapter: Chapter
     let line: String
-    var button: String = "Done"
     var hidden: Bool = false        // free version: the film plays, the token stays covered
+    var onOffer: (() -> Void)? = nil    // adds a way to the offer when it's covered
     let onDone: () -> Void
 
     private static let build = 3.6      // seconds before the bolt
@@ -110,6 +110,7 @@ struct TokenUnlockView: View {
             try? await Task.sleep(for: .seconds(Self.build))
             if !Task.isCancelled && struck == nil { strike() }
         }
+        .preferredColorScheme(.dark)
     }
 
     private var film: some View {
@@ -190,7 +191,11 @@ struct TokenUnlockView: View {
             .opacity(landed ? 1 : 0)
             .offset(y: landed ? 0 : 24)
             Spacer()
-            AppButton(button, action: onDone).opacity(landed ? 1 : 0)
+            VStack(spacing: Space.sm) {
+                AppButton("Done", action: onDone)
+                if hidden, let onOffer { AppButton("See the full version", tone: .light, action: onOffer) }
+            }
+            .opacity(landed ? 1 : 0)
         }
         .padding(Space.lg)
         .frame(maxWidth: maxContentWidth)
@@ -237,6 +242,7 @@ struct TokensView: View {
                 .padding(Space.lg)
             }
             .scrollIndicators(.hidden)
+            .fadedEdges()
             .blur(radius: store.isFree ? 14 : 0)
             .disabled(store.isFree)
             .accessibilityHidden(store.isFree)
@@ -282,7 +288,7 @@ struct TokensView: View {
                 IconBadge(icon: "lock.fill", size: 52)
                 Txt("Your tokens are waiting", .title)
             }
-            Txt(store.data.done.isEmpty ? "Every story has its own token to win." : "You've already won \(store.data.done.count). Open Suaal to see them.", .body, color: Palette.muted)
+            Txt(store.data.done.isEmpty ? "Every story has its own token to win." : "You've finished \(store.data.done.count) of \(Library.chapters.count) stories. Their tokens come with the full version.", .body, color: Palette.muted)
             AppButton("See the full version") { offer = Offer(id: "See and collect a token for every story.") }
         }
         .padding(Space.lg)

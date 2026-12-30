@@ -21,7 +21,6 @@ struct LeaderboardView: View {
             }
             .pickerStyle(.segmented)
             if worldwide {
-                Txt("Prize on 15 January. Free to enter.", .bodyStrong, color: Palette.goldDeep)
                 Standings(players: Self.world)
             } else {
                 leagues

@@ -37,12 +37,7 @@ struct ChapterView: View {
             case .quiz:
                 QuizView(title: "Quick check", questions: quizQuestions) { finish() }
             case .token:
-                TokenUnlockView(chapter: chapter, line: tokenLine, button: store.isFree ? "See my token" : "Done", hidden: store.isFree) {
-                    if store.isFree { offer = Offer(id: "You've won the \(chapter.title) token. Open Suaal to keep it.") } else { dismiss() }
-                }
-                .overlay(alignment: .topTrailing) {
-                    if store.isFree { RoundButton(icon: "xmark", label: "Close") { dismiss() }.padding(Space.lg) }
-                }
+                TokenUnlockView(chapter: chapter, line: tokenLine, hidden: store.isFree, onOffer: { offer = Offer(id: "Keep the \(chapter.title) token, and win one for every story.") }) { dismiss() }
             }
         }
         .animation(.easeInOut(duration: 0.3), value: stage)
@@ -51,7 +46,10 @@ struct ChapterView: View {
         .offer($offer)
     }
 
-    private var tokenLine: String { wasNew ? "You've won this token" : "Yours, from before" }
+    private var tokenLine: String {
+        if store.isFree { return "Story finished! Its token comes with the full version." }
+        return wasNew ? "You've won this token" : "Yours, from before"
+    }
 
     // MARK: The cover
 
@@ -177,6 +175,8 @@ struct TokenScene: View {
 struct StoryText: View {
     let paras: [Para]
     @Environment(Store.self) private var store
+    @Environment(\.storyScroll) private var scroll
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var narrator = Narrator()
     @State private var opened: Set<Int> = []
 
@@ -186,10 +186,22 @@ struct StoryText: View {
         VStack(alignment: .leading, spacing: Space.md) {
             listenBar
             ForEach(Array(paras.enumerated()), id: \.offset) { index, para in
-                paragraph(index, para)
+                paragraph(index, para).id(Self.spot(index))
             }
         }
+        .keepsAwake(narrator.playing)
+        .onChange(of: narrator.current) { _, now in follow(now) }
         .onDisappear { narrator.stop() }
+    }
+
+    private static func spot(_ index: Int) -> String { "paragraph\(index)" }
+
+    /// Keeps the paragraph being read near the top of the page.
+    private func follow(_ index: Int?) {
+        guard let index, index > 0 else { return }
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.6)) {
+            scroll?.scrollTo(Self.spot(index), anchor: .top)
+        }
     }
 
     private var listenBar: some View {
@@ -223,14 +235,27 @@ struct StoryText: View {
         return VStack(alignment: .leading, spacing: 4) {
             Txt(para.text, .story)
             if showing { SourceLine(text: para.source) }
-            if !always {
-                Button {
-                    withAnimation(.easeOut(duration: 0.2)) { toggle(index) }
-                } label: {
-                    Txt(showing ? "Hide source" : "Source", .small, color: Palette.goldDeep)
-                        .frame(minHeight: 32)
+            HStack {
+                if !always {
+                    Button {
+                        withAnimation(.easeOut(duration: 0.2)) { toggle(index) }
+                    } label: {
+                        Txt(showing ? "Hide source" : "Source", .small, color: Palette.goldDeep)
+                            .frame(minHeight: 32)
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
+                Spacer(minLength: 0)
+                // The listen button may have scrolled away by now.
+                if reading {
+                    Button { narrator.toggle(lines) } label: {
+                        Label(narrator.playing ? "Pause" : "Play", systemImage: narrator.playing ? "pause.fill" : "play.fill")
+                            .font(TextStyle.small.font)
+                            .foregroundStyle(Palette.green)
+                            .frame(minWidth: 88, minHeight: 44)
+                    }
+                    .buttonStyle(PressStyle())
+                }
             }
         }
         .padding(Space.sm)
@@ -243,6 +268,29 @@ struct StoryText: View {
             opened.remove(index)
         } else {
             opened.insert(index)
+        }
+    }
+}
+
+private struct StoryScrollKey: EnvironmentKey {
+    static let defaultValue: ScrollViewProxy? = nil
+}
+
+extension EnvironmentValues {
+    /// The page's scroll view, so a story can move it along as it's read aloud.
+    var storyScroll: ScrollViewProxy? {
+        get { self[StoryScrollKey.self] }
+        set { self[StoryScrollKey.self] = newValue }
+    }
+}
+
+/// A scroll view that a story inside it can move.
+struct FollowingScroll<Content: View>: View {
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView { content().environment(\.storyScroll, proxy) }
         }
     }
 }
@@ -263,7 +311,7 @@ struct PartView: View {
             }
             .padding(.horizontal, Space.lg)
             .padding(.vertical, Space.xs)
-            ScrollView {
+            FollowingScroll {
                 VStack(alignment: .leading, spacing: Space.md) {
                     Txt("\(chapter.title), chapter \(index + 1)", .small, color: Palette.goldDeep)
                     Txt(part.title, .hero)
@@ -281,6 +329,7 @@ struct PartView: View {
                 .padding(.bottom, Space.sm)
         }
         .background(Palette.cream.ignoresSafeArea())
+        .preferredColorScheme(.light)
     }
 }
 

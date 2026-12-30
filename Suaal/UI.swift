@@ -269,7 +269,7 @@ struct Page<Content: View, Footer: View>: View {
                 }
                 .scrollIndicators(.hidden)
             } else {
-                ScrollView {
+                FollowingScroll {
                     VStack(alignment: .leading, spacing: Space.md) { content() }
                         .frame(maxWidth: maxContentWidth, alignment: .leading)
                         .frame(maxWidth: .infinity)
@@ -290,6 +290,50 @@ struct Page<Content: View, Footer: View>: View {
                 Palette.cream.ignoresSafeArea()
             }
         }
+        // The page itself is always light. Only the clock and battery at the
+        // top change, so that they show up on the night camp.
+        .environment(\.colorScheme, .light)
+        .preferredColorScheme(camp ? .dark : .light)
+    }
+}
+
+extension View {
+    /// Fades a scrolling page out at its edges, so nothing slides under the
+    /// clock or the tab bar.
+    func fadedEdges() -> some View {
+        mask {
+            VStack(spacing: 0) {
+                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: 14)
+                Color.black
+                LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: 14)
+            }
+        }
+    }
+
+    /// Stops the screen going to sleep while `on` is true.
+    func keepsAwake(_ on: Bool = true) -> some View { modifier(KeepsAwake(on: on)) }
+}
+
+private struct KeepsAwake: ViewModifier {
+    let on: Bool
+    @State private var holding = false
+
+    /// How many views need the screen on. It can sleep again when none do.
+    @MainActor private static var holders = 0 {
+        didSet { UIApplication.shared.isIdleTimerDisabled = holders > 0 }
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear { hold(on) }
+            .onChange(of: on) { _, now in hold(now) }
+            .onDisappear { hold(false) }
+    }
+
+    @MainActor private func hold(_ want: Bool) {
+        guard want != holding else { return }
+        holding = want
+        Self.holders += want ? 1 : -1
     }
 }
 

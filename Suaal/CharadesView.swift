@@ -5,7 +5,7 @@ import SwiftUI
 struct CharadesView: View {
     @Environment(Store.self) private var store
 
-    private enum Stage { case setup, peek, playing, result }
+    private enum Stage { case setup, pass, peek, playing, result }
 
     @State private var stage: Stage = .setup
     @State private var drawing = false
@@ -17,12 +17,14 @@ struct CharadesView: View {
     @State private var gotIt = false
 
     private let rounds = 3
+    private var words: [String] { drawing ? GameContent.draw : GameContent.act }
     private var word: String { deck.first ?? "" }
 
     var body: some View {
         Page(title: "Charades & Draw", camp: true) {
             switch stage {
             case .setup: setup
+            case .pass: pass
             case .peek: peek
             case .playing: playing
             case .result: result
@@ -36,6 +38,19 @@ struct CharadesView: View {
     @ViewBuilder private var setup: some View {
         OptionRow(title: "Act it", subtitle: "Everyday moments, like looking for the moon", icon: "figure.walk", selected: !drawing) { drawing = false }
         OptionRow(title: "Draw it", subtitle: "Objects and places, like the Ark", icon: "pencil.tip", selected: drawing) { drawing = true }
+    }
+
+    /// Comes before every word, so the team that just played never sees it.
+    @ViewBuilder private var pass: some View {
+        scoreboard
+        VStack(spacing: Space.md) {
+            Txt("Round \(round) of \(rounds)", .label, color: Palette.goldDeep)
+            LogoMark(height: 110)
+            Txt("Pass the phone to Team \(team + 1)", .title, align: .center)
+            Txt("Give it to your \(drawing ? "artist" : "actor"), and make sure nobody else can see.", .body, color: Palette.muted, align: .center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, Space.md)
     }
 
     @ViewBuilder private var peek: some View {
@@ -91,6 +106,10 @@ struct CharadesView: View {
     @ViewBuilder private var footer: some View {
         switch stage {
         case .setup: AppButton("Start", icon: "play.fill", action: begin)
+        case .pass: AppButton("Show the word") {
+            store.played(word, from: words)
+            stage = .peek
+        }
         case .peek: AppButton("Hide it and start the clock") { stage = .playing }
         case .playing:
             AppButton("They got it!", icon: "checkmark") { finishTurn(true) }
@@ -100,12 +119,12 @@ struct CharadesView: View {
     }
 
     private func begin() {
-        deck = (drawing ? GameContent.draw : GameContent.act).shuffled()
+        deck = store.wordDeck(words)
         scores = [0, 0]
         team = 0
         round = 1
         lines = []
-        stage = .peek
+        stage = .pass
     }
 
     private func finishTurn(_ correct: Bool) {
@@ -124,7 +143,7 @@ struct CharadesView: View {
             store.earn(10)
             stage = .result
         } else {
-            stage = .peek
+            stage = .pass
         }
     }
 }
