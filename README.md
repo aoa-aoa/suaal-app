@@ -42,7 +42,8 @@ Titles are Rakkas (its line spacing was tightened), Arabic is Amiri, reading is 
 - `passages.json`: which paragraph answers each question, by its recording. Used to replay the exact passage. Four questions have no entry because their story never gives the answer, so they are only asked in the daily question and Online Battle.
 - `Window.swift`: the windows, the paintings, the patterned glass, and each story's two colours
 - `ReaderView.swift`, `ChapterView.swift`, `QuestionViews.swift`: a story from first page to lit window
-- `TutorialArt.swift` and `Film*.swift`: the films that show how each game is played. The paintings are `Assets.xcassets/film-*`, and all words are live text
+- `GameParts.swift`: the screen, chips, clock and large words every game is built from
+- `GameFilms.swift`: the films that show how each game is played, drawn from the same flat pieces
 - `Theme.swift`: shared colours, fonts and spacing
 - `Audio/`: one recording per paragraph, such as `nuh_0.m4a`. If you change a paragraph, delete its recording and the phone's voice reads the new words.
 - `generate_project.py`: run after adding or removing a Swift, font or JSON file

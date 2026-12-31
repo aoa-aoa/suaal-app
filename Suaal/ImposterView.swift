@@ -5,7 +5,7 @@ import SwiftUI
 /// imposter: they have to work it out from the clues.
 struct ImposterView: View {
     @Environment(Store.self) private var store
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
 
     private enum Stage { case setup, pass, clues, vote, result }
 
@@ -21,11 +21,12 @@ struct ImposterView: View {
     @State private var starter = 0
     @State private var accused: Int?
 
+    private let world = Game.imposter.world
     private var groupWord: String { swapped ? pair.b : pair.a }
     private var imposterWord: String { swapped ? pair.a : pair.b }
 
     var body: some View {
-        Page(title: "Imposter", camp: true) {
+        Group {
             switch stage {
             case .setup: setup
             case .pass: pass
@@ -33,10 +34,10 @@ struct ImposterView: View {
             case .vote: vote
             case .result: result
             }
-        } footer: {
-            footer
         }
-        .animation(.spring(duration: 0.4), value: stage)
+        .onChange(of: phase) { _, now in
+            if now != .active { showing = false }       // not in the app switcher
+        }
     }
 
     private func name(_ index: Int) -> String {
@@ -46,33 +47,41 @@ struct ImposterView: View {
 
     // MARK: Setup
 
-    @ViewBuilder private var setup: some View {
-        Txt("Players", .heading)
-        ForEach(names.indices, id: \.self) { index in
-            HStack(spacing: Space.xs) {
-                TextField("Player \(index + 1)", text: nameBinding(index))
-                    .font(TextStyle.body.font)
-                    .foregroundStyle(Palette.ink)
-                    .textInputAutocapitalization(.words)
-                    .autocorrectionDisabled()
-                    .padding(.horizontal, Space.md)
-                    .frame(minHeight: 48)
-                    .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: Radius.sm, style: .continuous).strokeBorder(Palette.line, lineWidth: 1))
-                if names.count > 3 && index == names.count - 1 {
-                    RoundButton(icon: "minus", label: "Remove last player") { names.removeLast() }
+    private var setup: some View {
+        GameScreen(title: "Imposter", world: world) {
+            displayText("Who’s playing?", size: 36).accessibilityAddTraits(.isHeader)
+            VStack(spacing: 8) {
+                ForEach(names.indices, id: \.self) { index in
+                    HStack(spacing: Space.xs) {
+                        TextField("Player \(index + 1)", text: nameBinding(index))
+                            .font(.system(.body, weight: .semibold))
+                            .textInputAutocapitalization(.words)
+                            .autocorrectionDisabled()
+                            .submitLabel(.done)
+                            .padding(.horizontal, Space.md)
+                            .frame(minHeight: 50)
+                            .background(world.frame, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        if names.count > 3 && index == names.count - 1 {
+                            Button { names.removeLast() } label: {
+                                Image(systemName: "minus").iconSize(.title3).frame(minWidth: 48, minHeight: 48).contentShape(Rectangle())
+                            }
+                            .accessibilityLabel("Remove last player")
+                        }
+                    }
+                }
+                if names.count < 10 {
+                    WallButton("Add a player", icon: "plus") { names.append("Player \(names.count + 1)") }
                 }
             }
-        }
-        if names.count < 10 {
-            AppButton("Add a player", icon: "plus", tone: .light) { names.append("Player \(names.count + 1)") }
-        }
-        Txt("Categories", .heading)
-        CategoryPicker(picked: $picked)
-        Txt("Imposter", .heading)
-        Flow {
-            Chip(label: "Doesn't know (harder)", selected: !tellImposter) { tellImposter = false }
-            Chip(label: "Is told, gets a hint", selected: tellImposter) { tellImposter = true }
+            gameHeading("Word packs")
+            CategoryPicker(picked: $picked, world: world)
+            gameHeading("The imposter")
+            Flow {
+                GameChip(label: "Doesn’t know (harder)", on: !tellImposter, world: world) { tellImposter = false }
+                GameChip(label: "Is told, gets a hint", on: tellImposter, world: world) { tellImposter = true }
+            }
+        } buttons: {
+            WallButton("Start the game", main: true, action: deal)
         }
     }
 
@@ -86,101 +95,155 @@ struct ImposterView: View {
 
     // MARK: Passing the phone
 
-    @ViewBuilder private var pass: some View {
-        VStack(spacing: Space.lg) {
-            Txt("\(turn + 1) of \(names.count)", .label, color: Palette.goldDeep)
-            Txt(showing ? name(turn) : "Pass the phone to \(name(turn))", .title, align: .center)
-            SecretCard(showing: showing, word: secretWord, note: secretNote)
-                .id(turn)
-            Txt(showing ? "Remember it. Don't say it out loud." : "Make sure nobody else can see.", .body, color: Palette.muted, align: .center)
+    /// Nothing here animates, so the next name can't be glimpsed.
+    private var pass: some View {
+        GameScreen(
+            title: "Imposter", world: world, progress: Double(turn + 1) / Double(names.count),
+            detail: "\(turn + 1)/\(names.count)", centred: true, asks: true
+        ) {
+            if showing {
+                secret
+            } else {
+                displayText("Pass the phone to \(name(turn))", size: 44).fixedSize(horizontal: false, vertical: true)
+                Text(verbatim: "Make sure nobody else can see.").font(.system(.title3))
+            }
+        } buttons: {
+            if showing {
+                WallButton(turn + 1 < names.count ? "Hide and pass on" : "Hide and start", main: true) {
+                    showing = false
+                    if turn + 1 < names.count { turn += 1 } else { stage = .clues }
+                }
+            } else {
+                WallButton("I’m \(name(turn)), show me", main: true) { showing = true }
+            }
         }
-        .frame(maxWidth: .infinity)
-        .padding(.top, Space.lg)
     }
+
+    private var secret: some View {
+        VStack(spacing: 8) {
+            Text(verbatim: "\(name(turn)), \(secretIsName ? "your name is" : "this is for you")").font(.system(.title3))
+            BigWord(word: secretWord, largest: 96).frame(height: 210)
+            Text(verbatim: secretNote).font(.system(.title3)).fixedSize(horizontal: false, vertical: true)
+        }
+        // Never read out just by landing on it, as the whole room could hear.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(name(turn)), your secret is on the screen.")
+        .accessibilityHint("Double tap to hear it. Use headphones if the others are near.")
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { AccessibilityNotification.Announcement("\(secretWord). \(secretNote)").post() }
+    }
+
+    private var secretIsName: Bool { turn != imposter || !tellImposter }
 
     private var secretWord: String {
         if turn != imposter { return groupWord }
-        return tellImposter ? "You're the imposter" : imposterWord
+        return tellImposter ? "You’re the imposter" : imposterWord
     }
 
     private var secretNote: String {
-        if turn == imposter && tellImposter { return "Hint: it's similar to \(imposterWord). Blend in!" }
-        return "Give one true fact when it's your turn."
+        if !secretIsName { return "Hint: it’s similar to \(imposterWord). Blend in!" }
+        return "Remember it. Don’t say it out loud."
     }
 
     // MARK: Clues and vote
 
-    @ViewBuilder private var clues: some View {
-        VStack(spacing: Space.md) {
-            Txt("\(name(starter)) goes first", .title, align: .center)
-            CountdownRing(seconds: names.count * 20) { Haptic.good() }
-            Txt("Take turns giving one true fact. Not too obvious, or the imposter will catch on.", .body, align: .center)
-        }
-        .frame(maxWidth: .infinity)
-        CardBox {
-            Txt("Order", .bodyStrong)
-            ForEach(0..<names.count, id: \.self) { step in
-                HStack(spacing: Space.sm) {
-                    Txt("\(step + 1)", .bodyStrong, color: Palette.goldDeep).frame(width: 24)
-                    Txt(name((starter + step) % names.count), .body)
+    private var clues: some View {
+        GameScreen(title: "Imposter", world: world, asks: true) {
+            displayText("\(name(starter)) goes first", size: 36).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+            Text(verbatim: "Take turns giving one true fact. Not too obvious, or the imposter will catch on.")
+                .font(.system(.body))
+                .fixedSize(horizontal: false, vertical: true)
+            GameClock(seconds: names.count * 20, onEnd: { Haptic.good() }) { left in
+                Text(verbatim: clock(Double(left)))
+                    .font(.custom(FontName.display, fixedSize: 88))
+                    .foregroundStyle(Lamp.glow)
+                    .frame(maxWidth: .infinity)
+            }
+            VStack(spacing: 0) {
+                ForEach(0..<names.count, id: \.self) { step in
+                    row {
+                        Text(verbatim: "\(step + 1)").foregroundStyle(Lamp.glow).frame(minWidth: 24, alignment: .leading)
+                        Text(verbatim: name((starter + step) % names.count))
+                        Spacer(minLength: 0)
+                    }
+                    .accessibilityElement(children: .combine)
                 }
             }
+        } buttons: {
+            WallButton("We’re ready to vote", main: true) { stage = .vote }
         }
     }
 
-    @ViewBuilder private var vote: some View {
-        Txt("Who has the odd one?", .title)
-        Txt("Count to three and point. Then tap the player with the most votes.", .body, color: Palette.muted)
-        ForEach(names.indices, id: \.self) { index in
-            OptionRow(title: name(index), icon: "person.fill", selected: accused == index) { accused = index }
-        }
+    private func row(@ViewBuilder _ content: () -> some View) -> some View {
+        HStack(spacing: 12) { content() }
+            .font(.system(.title3, weight: .semibold))
+            .multilineTextAlignment(.leading)
+            .padding(.vertical, 10)
+            .frame(minHeight: 54)
+            .overlay(alignment: .top) { Rectangle().fill(Color.white.opacity(0.18)).frame(height: 1) }
     }
 
-    @ViewBuilder private var result: some View {
-        let caught = accused == imposter
-        VStack(spacing: Space.md) {
-            LampWindow()
-            Txt(caught ? "You caught the imposter!" : "The imposter got away!", .hero, align: .center)
-            Txt("It was \(name(imposter)).", .heading, align: .center)
-        }
-        .frame(maxWidth: .infinity)
-        HStack(spacing: Space.sm) {
-            WordTile(label: "Everyone", word: groupWord)
-            WordTile(label: "Imposter", word: imposterWord)
-        }
-        CardBox(fill: Palette.goldSoft, border: Palette.gold) {
-            Txt("What links them", .bodyStrong)
-            Txt(pair.link, .body)
-        }
-    }
-
-    // MARK: Footer
-
-    @ViewBuilder private var footer: some View {
-        switch stage {
-        case .setup:
-            AppButton("Start the game", icon: "play.fill", action: deal)
-        case .pass:
-            if showing {
-                AppButton(turn + 1 < names.count ? "Hide and pass on" : "Hide and start", tone: .green) {
-                    showing = false     // no animation, so the next name can't be glimpsed
-                    if turn + 1 < names.count { turn += 1 } else { stage = .clues }
+    private var vote: some View {
+        GameScreen(title: "Imposter", world: world, asks: true) {
+            displayText("Who is the imposter?", size: 36).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+            Text(verbatim: "On three, everyone points. Then tap the name most people chose.")
+                .font(.system(.body))
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(spacing: 0) {
+                ForEach(names.indices, id: \.self) { index in
+                    let on = accused == index
+                    Button {
+                        Haptic.tap()
+                        accused = index
+                    } label: {
+                        row {
+                            Text(verbatim: name(index))
+                            Spacer(minLength: 0)
+                            if on { Image(systemName: "checkmark").iconSize(.title3, .bold) }
+                        }
+                        .padding(.horizontal, on ? 18 : 0)
+                        .foregroundStyle(on ? world.frame : Lamp.cream)
+                        .background(on ? Lamp.cream : .clear, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityAddTraits(on ? .isSelected : [])
                 }
-            } else {
-                AppButton("Show my name") { withAnimation(.spring(duration: 0.5)) { showing = true } }
             }
-        case .clues:
-            AppButton("We're ready to vote") { stage = .vote }
-        case .vote:
-            AppButton("Reveal", disabled: accused == nil) {
+        } buttons: {
+            WallButton(accused.map { "Reveal \(name($0))" } ?? "Pick a name", main: accused != nil) {
                 stage = .result
                 if accused == imposter { Haptic.good() } else { Haptic.bad() }
                 store.earn(10)
             }
-        case .result:
-            AppButton("Play again", icon: "arrow.clockwise", action: deal)
-            AppButton("Change players", tone: .light) { stage = .setup }
+            .disabled(accused == nil)
         }
+    }
+
+    private var result: some View {
+        GameScreen(title: "Imposter", world: world) {
+            displayText(accused == imposter ? "You caught \(name(imposter))!" : "\(name(imposter)) got away!", size: 40)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            word("Everyone had", groupWord)
+            word("\(name(imposter)) had", imposterWord)
+            gameHeading("What links them")
+            Text(verbatim: pair.link.glued).font(.system(.title3, design: .serif)).fixedSize(horizontal: false, vertical: true)
+        } buttons: {
+            WallButton("Play again", main: true, action: deal)
+            WallButton("Change players") { stage = .setup }
+        }
+    }
+
+    private func word(_ label: String, _ word: String) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(verbatim: label).font(.system(.body))
+            displayText(word, size: 34).foregroundStyle(Lamp.glow).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(world.frame, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityElement(children: .combine)
     }
 
     private func deal() {
@@ -193,40 +256,6 @@ struct ImposterView: View {
         showing = false
         accused = nil
         stage = .pass
-    }
-}
-
-struct SecretCard: View {
-    let showing: Bool
-    let word: String
-    let note: String
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 28, style: .continuous)
-        ZStack {
-            VStack {
-                LampWindow(height: 110)
-            }
-            .frame(width: 260, height: 320)
-            .background(Palette.green, in: shape)
-            .overlay(shape.inset(by: 10).strokeBorder(Lamp.amber.opacity(0.7), lineWidth: 1))
-            .overlay(shape.strokeBorder(Lamp.amber, lineWidth: 2))
-            .opacity(showing ? 0 : 1)
-            VStack(spacing: Space.md) {
-                Txt("Your secret", .label, color: Palette.goldDeep)
-                Txt(word, .hero, align: .center)
-                Txt(note, .small, color: Palette.muted, align: .center)
-            }
-            .padding(Space.lg)
-            .frame(width: 260, height: 320)
-            .background(Palette.card, in: shape)
-            .overlay(shape.inset(by: 10).strokeBorder(Lamp.amber.opacity(0.5), lineWidth: 1))
-            .overlay(shape.strokeBorder(Lamp.amber, lineWidth: 2))
-            .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
-            .opacity(showing ? 1 : 0)
-            .accessibilityHidden(!showing)
-        }
-        .rotation3DEffect(.degrees(showing ? 180 : 0), axis: (x: 0, y: 1, z: 0))
     }
 }
 

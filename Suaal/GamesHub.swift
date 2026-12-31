@@ -21,7 +21,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .headsUp: return "Friends give you clues"
         case .charades: return "Act it or draw it"
         case .guessWho: return "Find the Companion"
-        case .battle: return "Fastest right answer wins"
+        case .battle: return "Light the most windows"
         }
     }
 
@@ -41,8 +41,8 @@ enum Game: String, CaseIterable, Identifiable {
         case .imposter: return ["Everyone gets the same name.", "One person's is different.", "Give a clue about yours.", "Vote for the odd one out."]
         case .headsUp: return ["Phone on your forehead.", "Friends give you clues.", "Got it? Tilt down.", "Stuck? Tilt up."]
         case .charades: return ["Only you see the word.", "Act it, without a sound.", "Or draw it.", "Your team guesses in time."]
-        case .guessWho: return ["We pick a Companion.", "You ask yes or no.", "Names drop away.", "Guess who's left."]
-        case .battle: return ["You both get one question.", "Faster means more points.", "Highest score wins."]
+        case .guessWho: return ["We pick a Companion.", "You ask yes or no.", "Names fade away.", "Guess who's left."]
+        case .battle: return ["You both get the same question.", "A right answer lights a window.", "Most windows wins."]
         }
     }
 }
@@ -120,11 +120,11 @@ struct GameDoor: View {
             case .battle: BattleView()
             }
         } else {
-            Page(title: game.title, camp: true) {
+            GameScreen(title: game.title, world: game.world, centred: true) {
                 TutorialFilm(game: game)
-                Txt(game.players, .small, color: Palette.goldDeep, align: .center).frame(maxWidth: .infinity)
-            } footer: {
-                AppButton("Play", icon: store.isFree ? "lock.fill" : "play.fill") {
+                Text(verbatim: game.players).font(.system(.body))
+            } buttons: {
+                WallButton("Play", icon: store.isFree ? "lock.fill" : nil, main: true) {
                     if store.isFree { offer = Offer(id: "Open \(game.title) and four more games") } else { playing = true }
                 }
             }
@@ -168,13 +168,14 @@ struct TutorialFilm: View {
         return VStack(spacing: Space.md) {
             TutorialArt(game: game, step: step, phase: phase)
                 .aspectRatio(340.0 / 290.0, contentMode: .fit)
-                .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-            Txt(game.steps[step], .title, align: .center)
+                .frame(maxWidth: 420)
+            displayText(game.steps[step], size: 30, relativeTo: .title)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, minHeight: 82, alignment: .top)
             HStack(spacing: Space.xs) {
                 ForEach(game.steps.indices, id: \.self) { i in
                     Capsule()
-                        .fill(i == step ? Lamp.amber : Palette.line)
+                        .fill(i == step ? Lamp.glow : Color.white.opacity(0.3))
                         .frame(width: i == step ? 26 : 9, height: 9)
                 }
             }
@@ -217,25 +218,6 @@ struct HouseRule: ViewModifier {
             AppButton("Got it") {
                 if !store.data.rulesSeen.contains(game.id) { store.data.rulesSeen.append(game.id) }
                 withAnimation(.easeOut(duration: 0.2)) { showing = false }
-            }
-        }
-    }
-}
-
-/// Category chips shared by the games.
-struct CategoryPicker: View {
-    @Binding var picked: Set<GameCategory>
-
-    var body: some View {
-        Flow {
-            ForEach(GameCategory.allCases) { category in
-                Chip(label: category.title, selected: picked.contains(category)) {
-                    if picked.contains(category) {
-                        if picked.count > 1 { picked.remove(category) }
-                    } else {
-                        picked.insert(category)
-                    }
-                }
             }
         }
     }

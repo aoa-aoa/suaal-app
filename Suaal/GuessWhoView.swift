@@ -1,109 +1,126 @@
 import SwiftUI
 
-/// Suaal picks a Companion. Ask yes or no questions, then guess. Name cards
-/// only, never pictures.
+/// Suaal picks a Companion. Ask yes or no questions, then guess. Names only,
+/// never pictures.
 struct GuessWhoView: View {
     @Environment(Store.self) private var store
-    @State private var secret = GameContent.people[0]
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var secret = GameContent.people.randomElement() ?? GameContent.people[0]
     @State private var asked: [String: Bool] = [:]
+    @State private var order: [String] = []         // the newest question first
     @State private var ruledOut: Set<String> = []
     @State private var guess: String?
-    @State private var wrong = 0
+    @State private var missed: String?              // the last wrong guess, until the next question
     @State private var won = false
 
-    private let columns = [GridItem(.adaptive(minimum: 100), spacing: Space.xs)]
+    private let world = Game.guessWho.world
     private var remaining: Int { GameContent.people.count - ruledOut.count }
 
     var body: some View {
-        Page(title: "Guess Who", camp: true) {
-            if won { winPage } else { board }
-        } footer: {
-            if won {
-                AppButton("Play again", icon: "arrow.clockwise", action: deal)
-            } else {
-                AppButton(guess.map { "Guess \($0)" } ?? "Pick a name to guess", disabled: guess == nil, action: check)
-            }
-        }
-        .onAppear(perform: deal)
-        .animation(.spring(duration: 0.35), value: ruledOut)
-        .animation(.spring(duration: 0.35), value: won)
+        if won { winPage } else { board }
     }
 
-    @ViewBuilder private var board: some View {
-        Txt(prompt, .heading)
-        LazyVGrid(columns: columns, spacing: Space.xs) {
-            ForEach(GameContent.people) { person in
-                nameCard(person)
+    private var board: some View {
+        GameScreen(title: "Guess Who", world: world, asks: !asked.isEmpty) {
+            displayText(prompt, size: 32).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 220 : 100), spacing: 8)], spacing: 8) {
+                ForEach(GameContent.people) { nameCard($0) }
             }
-        }
-        Txt("Ask a question", .heading)
-        Flow {
-            ForEach(GameContent.clues, id: \.id) { clue in
-                clueChip(clue.id, clue.ask)
+            gameHeading("Ask a question")
+            Flow {
+                ForEach(GameContent.clues.filter { asked[$0.id] == nil }, id: \.id) { clue in
+                    Button { ask(clue.id) } label: { question(clue.ask, nil) }.buttonStyle(PressStyle())
+                }
+                ForEach(order, id: \.self) { id in
+                    question(GameContent.clues.first { $0.id == id }?.ask ?? "", asked[id]).accessibilityElement(children: .combine)
+                }
             }
+        } buttons: {
+            WallButton(guess.map { "Guess \($0)" } ?? "Pick a name to guess", main: guess != nil, action: check)
+                .disabled(guess == nil)
         }
+        .animation(reduceMotion ? nil : .spring(duration: 0.35), value: ruledOut)
     }
 
     private var prompt: String {
-        if wrong > 0 { return "Not them. Keep going!" }
-        return asked.isEmpty ? "Suaal is thinking of a Companion. Ask questions to find out who." : "\(remaining) left."
+        let left = remaining == 1 ? "1 name left" : "\(remaining) names left"
+        if let missed { return "Not \(missed). \(left)" }
+        guard let last = order.first, let yes = asked[last] else { return "Who is Suaal thinking of?" }
+        return "\(yes ? "Yes" : "No"). \(left)"
     }
 
+    /// A ruled-out name fades back. It's never crossed out.
     private func nameCard(_ person: GameContent.Person) -> some View {
         let out = ruledOut.contains(person.id)
         let chosen = guess == person.id
-        let shape = RoundedRectangle(cornerRadius: Radius.sm, style: .continuous)
         return Button {
             Haptic.tap()
             guess = chosen ? nil : person.id
         } label: {
-            VStack(spacing: 6) {
-                LampWindow(height: 30)
-                Txt(person.id, .small, color: Palette.cream, align: .center)
-            }
-            .padding(Space.xs)
-            .frame(maxWidth: .infinity, minHeight: 92)
-            .background(chosen ? Palette.greenMid : Palette.green, in: shape)
-            .overlay(shape.strokeBorder(Lamp.amber.opacity(chosen ? 1 : 0.35), lineWidth: chosen ? 3 : 1))
-            .opacity(out ? 0.18 : 1)
-            .scaleEffect(out ? 0.9 : 1)
+            Text(verbatim: person.id)
+                .font(.system(.callout, weight: .semibold))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(out ? Color(hex: 0xD5D8BE) : (chosen ? Lamp.ink : Color(hex: 0x26300C)))
+                .padding(.horizontal, 5)
+                .padding(.vertical, 6)
+                .frame(maxWidth: .infinity, minHeight: 62)
+                .background(out ? world.frame : (chosen ? Lamp.glow : Lamp.cream), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
         .buttonStyle(PressStyle())
         .disabled(out)
         .accessibilityValue(out ? "Ruled out" : "")
+        .accessibilityAddTraits(chosen ? .isSelected : [])
     }
 
-    private func clueChip(_ id: String, _ ask: String) -> some View {
-        let reply = asked[id]
-        let label = reply.map { ask + ($0 ? "  Yes" : "  No") } ?? ask
-        return Chip(label: label, selected: reply != nil) {
-            guard asked[id] == nil else { return }
-            let yes = secret.facts.contains(id)
-            asked[id] = yes
-            wrong = 0
-            for person in GameContent.people where person.facts.contains(id) != yes {
-                ruledOut.insert(person.id)
-            }
-            if let current = guess, ruledOut.contains(current) { guess = nil }
+    private func question(_ ask: String, _ reply: Bool?) -> some View {
+        HStack(spacing: 8) {
+            Text(verbatim: ask.glued)
+            if let reply { Text(verbatim: reply ? "Yes" : "No").foregroundStyle(Lamp.glow) }
         }
+        .font(.system(.callout, weight: .semibold))
+        .multilineTextAlignment(.leading)
+        .foregroundStyle(reply == nil ? Color(hex: 0x26300C) : Lamp.cream)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .frame(minHeight: 46)
+        .background(reply == nil ? Lamp.cream : world.frame, in: RoundedRectangle(cornerRadius: 23, style: .continuous))
     }
 
     private var winPage: some View {
-        VStack(spacing: Space.md) {
-            LampWindow()
-            Txt("It was \(secret.id)!", .hero, align: .center)
-            Txt("You asked \(asked.count) questions.", .heading, color: Palette.goldDeep, align: .center)
-            CardBox(fill: Palette.goldSoft, border: Palette.gold) { Txt(secret.about, .story) }
+        GameScreen(title: "Guess Who", world: world, centred: true) {
+            Text(verbatim: "It was").font(.system(.title3))
+            BigWord(word: secret.id, largest: 96).frame(height: 190)
+            Text(verbatim: secret.about.glued).font(.system(.title3, design: .serif)).fixedSize(horizontal: false, vertical: true)
+            Text(verbatim: asked.count == 1 ? "You asked 1 question." : "You asked \(asked.count) questions.")
+                .font(.system(.body, weight: .semibold))
+                .foregroundStyle(Lamp.glow)
+        } buttons: {
+            WallButton("Play again", main: true, action: deal)
         }
-        .frame(maxWidth: .infinity)
+    }
+
+    private func ask(_ id: String) {
+        guard asked[id] == nil else { return }
+        Haptic.tap()
+        let yes = secret.facts.contains(id)
+        asked[id] = yes
+        order.insert(id, at: 0)
+        missed = nil
+        for person in GameContent.people where person.facts.contains(id) != yes {
+            ruledOut.insert(person.id)
+        }
+        if let current = guess, ruledOut.contains(current) { guess = nil }
+        AccessibilityNotification.Announcement(prompt).post()
     }
 
     private func deal() {
-        secret = GameContent.people.randomElement() ?? GameContent.people[0]
+        secret = GameContent.people.filter { $0.id != secret.id }.randomElement() ?? GameContent.people[0]
         asked = [:]
+        order = []
         ruledOut = []
         guess = nil
-        wrong = 0
+        missed = nil
         won = false
     }
 
@@ -115,7 +132,7 @@ struct GuessWhoView: View {
             store.earn(max(5, 15 - asked.count))
         } else {
             Haptic.bad()
-            wrong += 1
+            missed = name
             ruledOut.insert(name)
             guess = nil
         }
