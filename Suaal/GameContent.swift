@@ -4,7 +4,7 @@ import Foundation
 // Companion. Their names only appear in games played with spoken facts.
 
 enum GameCategory: String, CaseIterable, Identifiable {
-    case prophets, seerah, sahaba, places
+    case prophets, seerah, sahaba, places, everyday
 
     var id: String { rawValue }
 
@@ -14,6 +14,7 @@ enum GameCategory: String, CaseIterable, Identifiable {
         case .seerah: return "Seerah"
         case .sahaba: return "Sahaba"
         case .places: return "Places & worship"
+        case .everyday: return "Everyday things"
         }
     }
 }
@@ -24,6 +25,7 @@ struct ImposterPair: Hashable {
     let a: String
     let b: String
     let link: String
+    var key: String { a + "/" + b }
 
     init(_ category: GameCategory, _ a: String, _ b: String, _ link: String) {
         self.category = category
@@ -59,6 +61,26 @@ enum GameContent {
         ImposterPair(.places, "Fajr", "Maghrib", "Prayers at either end of the daylight."),
         ImposterPair(.places, "Eid al-Fitr", "Eid al-Adha", "The two Eids."),
         ImposterPair(.places, "Suhoor", "Iftar", "The meals on either side of a fast."),
+        ImposterPair(.everyday, "Camel", "Horse", "Both are animals people ride."),
+        ImposterPair(.everyday, "Samosa", "Spring roll", "Both are fried, folded and full of filling."),
+        ImposterPair(.everyday, "Tea", "Coffee", "Both are hot drinks."),
+        ImposterPair(.everyday, "Beach", "Desert", "Both are full of sand."),
+        ImposterPair(.everyday, "Moon", "Sun", "Both are in the sky, and both light the earth."),
+        ImposterPair(.everyday, "Bus", "Train", "Both carry lots of people at once."),
+        ImposterPair(.everyday, "Pillow", "Blanket", "Both are on a bed."),
+        ImposterPair(.everyday, "Umbrella", "Raincoat", "Both keep the rain off."),
+        ImposterPair(.everyday, "Library", "Bookshop", "Both are full of books."),
+        ImposterPair(.everyday, "Biryani", "Pilau", "Both are rice dishes with spices."),
+        ImposterPair(.everyday, "Football", "Basketball", "Both are team games with a ball."),
+        ImposterPair(.everyday, "Lemon", "Lime", "Both are sour fruit."),
+        ImposterPair(.everyday, "Honey", "Date syrup", "Both are sweet and sticky."),
+        ImposterPair(.everyday, "Mountain", "Volcano", "Both are very high."),
+        ImposterPair(.everyday, "Doctor", "Dentist", "Both look after your health."),
+        ImposterPair(.everyday, "Lion", "Tiger", "Both are big cats."),
+        ImposterPair(.everyday, "Aeroplane", "Helicopter", "Both fly."),
+        ImposterPair(.everyday, "Snow", "Rain", "Both fall from the clouds."),
+        ImposterPair(.everyday, "Kitchen", "Restaurant", "Both are where food is cooked."),
+        ImposterPair(.everyday, "Ladder", "Stairs", "Both take you up."),
     ]
 
     static let headsUp: [GameCategory: [String]] = [
@@ -66,6 +88,7 @@ enum GameContent {
         .seerah: ["Cave of Hira'", "The Hijrah", "Badr", "Uhud", "The Trench", "Khaybar", "Abyssinia", "Hudaybiyyah", "The conquest of Makkah", "Cave of Thawr", "The Farewell Hajj", "al-Isra'"],
         .sahaba: ["Abu Bakr", "'Umar", "'Uthman", "'Ali", "Khadijah", "'A'ishah", "Bilal", "Khalid ibn al-Walid", "Mus'ab ibn 'Umayr", "Talhah", "az-Zubayr", "Abu 'Ubaydah", "Salman", "Anas ibn an-Nadr"],
         .places: ["Zamzam", "The Kaaba", "Iftar", "Suhoor", "Wudu", "Eid", "Zakah", "Tawaf", "Minaret", "Miswak", "Dates", "Prayer mat", "Adhan", "Arafah"],
+        .everyday: ["Camel", "Samosa", "Umbrella", "Volcano", "Helicopter", "Penguin", "Toothbrush", "Trampoline", "Pizza", "Lion", "Rainbow", "Astronaut", "Library", "Popcorn", "Football", "Dentist", "Elephant", "Sunglasses", "Ice cream", "Bicycle", "Butterfly", "Teapot", "Lighthouse", "Spaghetti", "Wheelbarrow"],
     ]
 
     static let act: [String] = [

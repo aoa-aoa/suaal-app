@@ -1,13 +1,14 @@
 import SwiftUI
 
-/// Pass-and-play. Everyone gets the same name except one player, who gets a
+/// Pass-and-play. Everyone gets the same word except one player, who gets a
 /// closely related one. In the default mode nobody is told they're the
 /// imposter: they have to work it out from the clues.
 struct ImposterView: View {
     @Environment(Store.self) private var store
     @Environment(\.scenePhase) private var phase
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    private enum Stage { case setup, pass, clues, vote, result }
+    private enum Stage { case setup, pass, clues, forgot, vote, result }
 
     @State private var stage: Stage = .setup
     @State private var names = ["Player 1", "Player 2", "Player 3", "Player 4"]
@@ -20,6 +21,10 @@ struct ImposterView: View {
     @State private var showing = false
     @State private var starter = 0
     @State private var accused: Int?
+    @State private var scores: [Int] = []
+    @State private var left = 0             // seconds of clues, kept while someone looks again
+    @State private var clockRun = 0
+    @State private var looking: Int?        // who is looking at their word again
 
     private let world = Game.imposter.world
     private var groupWord: String { swapped ? pair.b : pair.a }
@@ -31,12 +36,16 @@ struct ImposterView: View {
             case .setup: setup
             case .pass: pass
             case .clues: clues
+            case .forgot: forgot
             case .vote: vote
             case .result: result
             }
         }
         .onChange(of: phase) { _, now in
             if now != .active { showing = false }       // not in the app switcher
+        }
+        .onAppear {
+            if let last = store.data.players, last.count >= 3 { names = last }
         }
     }
 
@@ -53,7 +62,7 @@ struct ImposterView: View {
             VStack(spacing: 8) {
                 ForEach(names.indices, id: \.self) { index in
                     HStack(spacing: Space.xs) {
-                        TextField("Player \(index + 1)", text: nameBinding(index))
+                        TextField("Player \(index + 1)", text: nameBinding(index), prompt: Text(verbatim: "Player \(index + 1)").foregroundStyle(Lamp.cream.opacity(0.8)))
                             .font(.system(.body, weight: .semibold))
                             .textInputAutocapitalization(.words)
                             .autocorrectionDisabled()
@@ -81,7 +90,11 @@ struct ImposterView: View {
                 GameChip(label: "Is told, gets a hint", on: tellImposter, world: world) { tellImposter = true }
             }
         } buttons: {
-            WallButton("Start the game", main: true, action: deal)
+            WallButton("Start the game", main: true) {
+                scores = names.map { _ in 0 }
+                store.data.players = names
+                deal()
+            }
         }
     }
 
@@ -102,7 +115,7 @@ struct ImposterView: View {
             detail: "\(turn + 1)/\(names.count)", centred: true, asks: true
         ) {
             if showing {
-                secret
+                secret(turn)
             } else {
                 displayText("Pass the phone to \(name(turn))", size: 44).fixedSize(horizontal: false, vertical: true)
                 Text(verbatim: "Make sure nobody else can see.").font(.system(.title3))
@@ -111,7 +124,7 @@ struct ImposterView: View {
             if showing {
                 WallButton(turn + 1 < names.count ? "Hide and pass on" : "Hide and start", main: true) {
                     showing = false
-                    if turn + 1 < names.count { turn += 1 } else { stage = .clues }
+                    if turn + 1 < names.count { turn += 1 } else { startClues() }
                 }
             } else {
                 WallButton("I’m \(name(turn)), show me", main: true) { showing = true }
@@ -119,46 +132,97 @@ struct ImposterView: View {
         }
     }
 
-    private var secret: some View {
-        VStack(spacing: 8) {
-            Text(verbatim: "\(name(turn)), \(secretIsName ? "your name is" : "this is for you")").font(.system(.title3))
-            BigWord(word: secretWord, largest: 96).frame(height: 210)
-            Text(verbatim: secretNote).font(.system(.title3)).fixedSize(horizontal: false, vertical: true)
+    private func secret(_ player: Int) -> some View {
+        let told = player == imposter && tellImposter
+        let word = told ? "You’re the imposter" : (player == imposter ? imposterWord : groupWord)
+        let note = told ? "Hint: it’s similar to \(imposterWord). Blend in!" : "Remember it. Don’t say it out loud."
+        return VStack(spacing: 8) {
+            Text(verbatim: "\(name(player)), this is for you").font(.system(.title3))
+            BigWord(word: word, largest: 96).frame(height: 210)
+            Text(verbatim: note).font(.system(.title3)).fixedSize(horizontal: false, vertical: true)
         }
         // Never read out just by landing on it, as the whole room could hear.
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(name(turn)), your secret is on the screen.")
+        .accessibilityLabel("\(name(player)), your secret is on the screen.")
         .accessibilityHint("Double tap to hear it. Use headphones if the others are near.")
         .accessibilityAddTraits(.isButton)
-        .accessibilityAction { AccessibilityNotification.Announcement("\(secretWord). \(secretNote)").post() }
+        .accessibilityAction { AccessibilityNotification.Announcement("\(word). \(note)").post() }
     }
 
-    private var secretIsName: Bool { turn != imposter || !tellImposter }
-
-    private var secretWord: String {
-        if turn != imposter { return groupWord }
-        return tellImposter ? "You’re the imposter" : imposterWord
-    }
-
-    private var secretNote: String {
-        if !secretIsName { return "Hint: it’s similar to \(imposterWord). Blend in!" }
-        return "Remember it. Don’t say it out loud."
+    /// A private second look, without spoiling the round.
+    private var forgot: some View {
+        GameScreen(title: "Imposter", world: world, centred: looking != nil) {
+            if let looking {
+                if showing {
+                    secret(looking)
+                } else {
+                    displayText("Pass the phone to \(name(looking))", size: 44).fixedSize(horizontal: false, vertical: true)
+                    Text(verbatim: "Make sure nobody else can see.").font(.system(.title3))
+                }
+            } else {
+                displayText("Who forgot?", size: 36).accessibilityAddTraits(.isHeader)
+                Text(verbatim: "The clock has stopped.").font(.system(.body))
+                VStack(spacing: 0) {
+                    ForEach(names.indices, id: \.self) { index in
+                        Button { looking = index } label: {
+                            row {
+                                Text(verbatim: name(index))
+                                Spacer(minLength: 0)
+                                Image(systemName: "chevron.right").iconSize(.footnote)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(PressStyle())
+                    }
+                }
+            }
+        } buttons: {
+            if let looking, !showing {
+                WallButton("I’m \(name(looking)), show me", main: true) { showing = true }
+            }
+            WallButton(showing ? "Hide and carry on" : "Back to the clues", main: showing) {
+                showing = false
+                looking = nil
+                stage = .clues
+            }
+        }
     }
 
     // MARK: Clues and vote
 
+    private func startClues() {
+        left = names.count * 20
+        stage = .clues
+    }
+
     private var clues: some View {
         GameScreen(title: "Imposter", world: world, asks: true) {
             displayText("\(name(starter)) goes first", size: 36).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+            if left > 0 {
+                GameClock(seconds: left, onEnd: {
+                    Haptic.good()
+                    left = 0
+                }) { now in
+                    Text(verbatim: clock(Double(now)))
+                        .font(.custom(FontName.display, fixedSize: 88))
+                        .foregroundStyle(Lamp.glow)
+                        .frame(maxWidth: .infinity)
+                        .onChange(of: now) { if now > 0 { left = now } }
+                }
+                .id(clockRun)
+            } else {
+                VStack(spacing: 10) {
+                    displayText("Time to vote", size: 48).foregroundStyle(Lamp.glow).fixedSize(horizontal: false, vertical: true)
+                    GameChip(label: "Add 30 seconds", on: false, world: world) {
+                        left = 30
+                        clockRun += 1
+                    }
+                }
+                .frame(maxWidth: .infinity)
+            }
             Text(verbatim: "Take turns giving one true fact. Not too obvious, or the imposter will catch on.")
                 .font(.system(.body))
                 .fixedSize(horizontal: false, vertical: true)
-            GameClock(seconds: names.count * 20, onEnd: { Haptic.good() }) { left in
-                Text(verbatim: clock(Double(left)))
-                    .font(.custom(FontName.display, fixedSize: 88))
-                    .foregroundStyle(Lamp.glow)
-                    .frame(maxWidth: .infinity)
-            }
             VStack(spacing: 0) {
                 ForEach(0..<names.count, id: \.self) { step in
                     row {
@@ -169,10 +233,14 @@ struct ImposterView: View {
                     .accessibilityElement(children: .combine)
                 }
             }
+            if typeSize.isAccessibilitySize { forgotButton }        // leaves room for the clock
         } buttons: {
             WallButton("We’re ready to vote", main: true) { stage = .vote }
+            if !typeSize.isAccessibilitySize { forgotButton }
         }
     }
+
+    private var forgotButton: some View { WallButton("Forgotten yours?") { stage = .forgot } }
 
     private func row(@ViewBuilder _ content: () -> some View) -> some View {
         HStack(spacing: 12) { content() }
@@ -213,7 +281,9 @@ struct ImposterView: View {
         } buttons: {
             WallButton(accused.map { "Reveal \(name($0))" } ?? "Pick a name", main: accused != nil) {
                 stage = .result
-                if accused == imposter { Haptic.good() } else { Haptic.bad() }
+                let caught = accused == imposter
+                if caught { Haptic.good() } else { Haptic.bad() }
+                for index in scores.indices where (index == imposter) != caught { scores[index] += caught ? 1 : 2 }
                 store.earn(10)
             }
             .disabled(accused == nil)
@@ -229,6 +299,18 @@ struct ImposterView: View {
             word("\(name(imposter)) had", imposterWord)
             gameHeading("What links them")
             Text(verbatim: pair.link.glued).font(.system(.title3, design: .serif)).fixedSize(horizontal: false, vertical: true)
+            gameHeading("Points so far")
+            VStack(spacing: 0) {
+                ForEach(scores.indices.sorted { (scores[$1], $0) < (scores[$0], $1) }, id: \.self) { index in
+                    row {
+                        Text(verbatim: name(index))
+                        Spacer(minLength: 0)
+                        Text(verbatim: "\(scores[index])").foregroundStyle(Lamp.glow).monospacedDigit()
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            Text(verbatim: "Catch the imposter and everyone else gets 1. Get away and the imposter gets 2.").font(.system(.subheadline)).fixedSize(horizontal: false, vertical: true)
         } buttons: {
             WallButton("Play again", main: true, action: deal)
             WallButton("Change players") { stage = .setup }
@@ -247,14 +329,19 @@ struct ImposterView: View {
     }
 
     private func deal() {
-        let pool = GameContent.pairs.filter { picked.contains($0.category) && $0 != pair }
-        pair = pool.randomElement() ?? GameContent.pairs[0]
+        // Any pair not played yet comes first.
+        let pool = GameContent.pairs.filter { picked.contains($0.category) }
+        let keys = pool.map(\.key)
+        let next = store.wordDeck(keys).first { $0 != pair.key }
+        pair = pool.first { $0.key == next } ?? pool[0]
+        store.played(pair.key, from: keys)
         swapped = Bool.random()
         imposter = Int.random(in: 0..<names.count)
         starter = Int.random(in: 0..<names.count)
         turn = 0
         showing = false
         accused = nil
+        looking = nil
         stage = .pass
     }
 }

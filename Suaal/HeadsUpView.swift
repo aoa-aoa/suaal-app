@@ -8,6 +8,8 @@ struct HeadsUpView: View {
 
     private enum Stage { case setup, ready, playing, result }
 
+    private enum Source { case packs, stories, mine }
+
     private struct Guess: Identifiable {
         let id = UUID()
         let word: String
@@ -16,7 +18,12 @@ struct HeadsUpView: View {
 
     @State private var stage: Stage = .setup
     @State private var picked: Set<GameCategory> = [.prophets, .places]
-    @State private var myStories = false
+    @State private var source: Source = .packs
+    @State private var newWord = ""
+    @State private var teams = false
+    @State private var scores = [0, 0]
+    @State private var team = 0
+    @FocusState private var typing: Bool
     @State private var seconds = 60
     @State private var deck: [String] = []
     @State private var index = 0
@@ -26,6 +33,17 @@ struct HeadsUpView: View {
 
     private let world = Game.headsUp.world
     private var ownDeck: [String] { Library.chapters.filter { store.isDone($0) }.map(\.title) }
+    private var myWords: [String] { store.data.myWords ?? [] }
+
+    /// Every word they could get with what's picked.
+    private var pool: [String] {
+        switch source {
+        case .packs: return GameCategory.allCases.filter(picked.contains).flatMap { GameContent.headsUp[$0] ?? [] }
+        case .stories: return ownDeck
+        case .mine: return myWords
+        }
+    }
+
     private var score: Int { guesses.filter(\.correct).count }
 
     var body: some View {
@@ -46,15 +64,25 @@ struct HeadsUpView: View {
         GameScreen(title: "Heads Up", world: world) {
             displayText("What are you guessing?", size: 36).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             Flow {
-                GameChip(label: "Word packs", on: !myStories, world: world) { myStories = false }
-                GameChip(label: "My stories (\(ownDeck.count))", on: myStories, world: world) { if ownDeck.count >= 3 { myStories = true } }
+                GameChip(label: "Word packs", on: source == .packs, world: world) { source = .packs }
+                GameChip(label: "Stories you’ve finished", on: source == .stories, world: world) { source = .stories }
+                GameChip(label: "Your own words", on: source == .mine, world: world) { source = .mine }
             }
-            if ownDeck.count < 3 {
-                Text(verbatim: "Finish 3 stories to play with your own.").font(.system(.body)).fixedSize(horizontal: false, vertical: true)
-            }
-            if !myStories {
+            switch source {
+            case .packs:
                 gameHeading("Pick your packs")
                 CategoryPicker(picked: $picked, world: world)
+            case .stories:
+                Text(verbatim: ownDeck.count < 3 ? "Finish 3 stories to play with them. You’ve finished \(ownDeck.count)." : "\(ownDeck.count) stories to guess.")
+                    .font(.system(.body))
+                    .fixedSize(horizontal: false, vertical: true)
+            case .mine:
+                ownWords
+            }
+            gameHeading("Keep score?")
+            Flow {
+                GameChip(label: "Just for fun", on: !teams, world: world) { teams = false }
+                GameChip(label: "Two teams", on: teams, world: world) { teams = true }
             }
             gameHeading("How long?")
             Flow {
@@ -63,17 +91,73 @@ struct HeadsUpView: View {
                 }
             }
         } buttons: {
-            WallButton("Start", main: true, action: begin)
+            WallButton(pool.count < 3 ? "You need at least 3 words" : "Start", main: pool.count >= 3) {
+                scores = [0, 0]
+                team = 0
+                begin()
+            }
+            .disabled(pool.count < 3)
         }
     }
 
+    @ViewBuilder private var ownWords: some View {
+        gameHeading("Your words")
+        HStack(spacing: Space.xs) {
+            TextField("Add a word", text: $newWord, prompt: Text(verbatim: "Add a word").foregroundStyle(Lamp.cream.opacity(0.8)))
+                .font(.system(.body, weight: .semibold))
+                .textInputAutocapitalization(.sentences)
+                .submitLabel(.done)
+                .focused($typing)
+                .onSubmit(addWord)
+                .padding(.horizontal, Space.md)
+                .frame(minHeight: 50)
+                .background(world.frame, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            Button(action: addWord) {
+                Image(systemName: "plus").iconSize(.title3).frame(minWidth: 48, minHeight: 48).contentShape(Rectangle())
+            }
+            .accessibilityLabel("Add this word")
+        }
+        if myWords.isEmpty {
+            Text(verbatim: "Family jokes, places you’ve been, favourite foods. They stay on this phone.").font(.system(.body)).fixedSize(horizontal: false, vertical: true)
+        } else {
+            Flow {
+                ForEach(myWords, id: \.self) { word in
+                    Button { store.data.myWords = myWords.filter { $0 != word } } label: {
+                        HStack(spacing: 8) {
+                            Text(verbatim: word)
+                            Image(systemName: "xmark").iconSize(.footnote, .bold)
+                        }
+                        .font(.system(.callout, weight: .semibold))
+                        .multilineTextAlignment(.leading)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .frame(minHeight: 46)
+                        .background(world.frame, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityLabel("Remove \(word)")
+                }
+            }
+        }
+    }
+
+    /// Keeps the keyboard up, so several can be added in a row.
+    private func addWord() {
+        let word = String(newWord.trimmingCharacters(in: .whitespacesAndNewlines).prefix(40))
+        newWord = ""
+        guard !word.isEmpty else { return typing = false }
+        typing = true
+        if !myWords.contains(where: { $0.caseInsensitiveCompare(word) == .orderedSame }) { store.data.myWords = [word] + myWords }
+    }
+
     private var results: some View {
-        GameScreen(title: "Heads Up", world: world) {
+        GameScreen(title: teams ? "Team \(team + 1)" : "Heads Up", world: world) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: "\(score)").font(.custom(FontName.display, fixedSize: 120)).foregroundStyle(Lamp.glow)
-                Text(verbatim: "correct in \(seconds) seconds").font(.system(.title3, weight: .semibold))
+                Text(verbatim: guesses.count >= deck.count ? "correct, and that’s every word" : "correct in \(seconds) seconds").font(.system(.title3, weight: .semibold))
             }
             .accessibilityElement(children: .combine)
+            if teams { scoreboard }
             VStack(spacing: 0) {
                 ForEach(guesses) { guess in
                     HStack(spacing: 12) {
@@ -93,8 +177,26 @@ struct HeadsUpView: View {
                 }
             }
         } buttons: {
-            WallButton("Next player", main: true, action: begin)
+            WallButton(teams ? "Pass to Team \(2 - team)" : "Next player", main: true) {
+                if teams { team = 1 - team }
+                begin()
+            }
             WallButton("Change words") { stage = .setup }
+        }
+    }
+
+    private var scoreboard: some View {
+        HStack(spacing: 12) {
+            ForEach(0..<2, id: \.self) { index in
+                VStack(spacing: 0) {
+                    Text(verbatim: "Team \(index + 1)").font(.system(.subheadline, weight: .semibold))
+                    displayText("\(scores[index])", size: 40)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 10)
+                .background(world.frame, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .accessibilityElement(children: .combine)
+            }
         }
     }
 
@@ -137,8 +239,8 @@ struct HeadsUpView: View {
 
     private var getReady: some View {
         VStack(spacing: Space.sm) {
-            Text(verbatim: "Phone on your forehead").font(.custom(FontName.display, fixedSize: 56))
-            Text(verbatim: "Screen facing your friends. Tap anywhere to start.").font(.system(size: 22, weight: .medium))
+            Text(verbatim: teams ? "Team \(team + 1)" : "Phone on your forehead").font(.custom(FontName.display, fixedSize: teams ? 96 : 56))
+            Text(verbatim: (teams ? "Phone on your forehead, screen" : "Screen") + " facing your friends. Tap anywhere to start.").font(.system(size: 22, weight: .medium))
         }
         .multilineTextAlignment(.center)
         .minimumScaleFactor(0.6)
@@ -185,11 +287,8 @@ struct HeadsUpView: View {
     // MARK: Playing
 
     private func begin() {
-        var words = ownDeck
-        if !myStories || words.count < 3 {
-            words = picked.flatMap { GameContent.headsUp[$0] ?? [] }
-        }
-        deck = words.shuffled()
+        typing = false
+        deck = store.wordDeck(pool)
         index = 0
         guesses = []
         flash = nil
@@ -204,6 +303,7 @@ struct HeadsUpView: View {
     private func answer(_ correct: Bool) {
         guard stage == .playing, flash == nil else { return }
         guesses.append(Guess(word: word, correct: correct))
+        store.played(word, from: pool)
         if correct { Haptic.good() } else { Haptic.tap() }
         flash = correct
         Task {
@@ -217,6 +317,7 @@ struct HeadsUpView: View {
         guard stage == .playing else { return }
         tilt.stop()
         store.earn(5 + score)
+        if teams { scores[team] += score }
         stage = .result
     }
 }

@@ -6,7 +6,7 @@ struct OnboardingView: View {
     @Environment(Store.self) private var store
 
     private enum Step: Int, CaseIterable {
-        case welcome, name, reason, level, theme, people, time, depth, reminder, when, ready
+        case welcome, name, theme, depth, reminder, when, ready
     }
 
     private struct Choice: Identifiable {
@@ -15,39 +15,12 @@ struct OnboardingView: View {
         let icon: String
     }
 
-    private static let reasons = [
-        Choice(id: "learn", title: "I want to know my deen better", icon: "book.fill"),
-        Choice(id: "scroll", title: "Something better than scrolling", icon: "iphone"),
-        Choice(id: "family", title: "Something to do with my family", icon: "house.fill"),
-        Choice(id: "teach", title: "I want to pass it on to others", icon: "person.2.fill"),
-    ]
-    private static let levels = [
-        Choice(id: "new", title: "They're new to me", icon: "leaf.fill"),
-        Choice(id: "some", title: "I know a few of them", icon: "book.fill"),
-        Choice(id: "grew", title: "I grew up hearing them", icon: "moon.stars.fill"),
-        Choice(id: "tell", title: "I could tell them myself", icon: "books.vertical.fill"),
-    ]
     private static let themes = Library.moods.prefix(4).map { Choice(id: $0.id, title: $0.title, icon: $0.icon) }
-    private static let people = [
-        Choice(id: "family", title: "My family", icon: "house.fill"),
-        Choice(id: "friends", title: "Friends", icon: "person.3.fill"),
-        Choice(id: "solo", title: "Just me", icon: "person.fill"),
-        Choice(id: "learn", title: "I'm mainly here to learn", icon: "book.fill"),
-    ]
-    private static let times = [
-        Choice(id: "5", title: "5 minutes", icon: "cup.and.saucer.fill"),
-        Choice(id: "10", title: "10 minutes", icon: "clock.fill"),
-        Choice(id: "15", title: "15 minutes or more", icon: "hourglass"),
-    ]
 
     @State private var step: Step = .welcome
     @State private var forward = true
     @State private var name = ""
-    @State private var reason = ""
-    @State private var level = ""
     @State private var theme = ""
-    @State private var playsWith = ""
-    @State private var minutes = ""
     @State private var depth = 1
     @State private var reminder = Reminder(often: .daily)
     @State private var pick = 0
@@ -124,11 +97,7 @@ struct OnboardingView: View {
         switch step {
         case .welcome: welcome
         case .name: namePage
-        case .reason: choices(firstName.isEmpty ? "What brings you here?" : "Nice to meet you, \(firstName). What brings you here?", Self.reasons, $reason)
-        case .level: choices("How well do you know the stories of our prophets and the Sahaba?", Self.levels, $level)
-        case .theme: choices("Which of these could you use more of right now?", Self.themes, $theme)
-        case .people: choices("Suaal has Islamic games too. Who will you play them with?", Self.people, $playsWith)
-        case .time: choices("How much time do you have on a normal day?", Self.times, $minutes)
+        case .theme: choices(firstName.isEmpty ? "Which of these could you use more of right now?" : "Nice to meet you, \(firstName). Which of these could you use more of right now?", Self.themes, $theme)
         case .depth: depthPage
         case .reminder: reminderPage
         case .when: whenPage
@@ -271,11 +240,7 @@ struct OnboardingView: View {
 
     private var canContinue: Bool {
         switch step {
-        case .reason: return !reason.isEmpty
-        case .level: return !level.isEmpty
         case .theme: return !theme.isEmpty
-        case .people: return !playsWith.isEmpty
-        case .time: return !minutes.isEmpty
         default: return true
         }
     }
@@ -320,11 +285,7 @@ struct OnboardingView: View {
     private func finish() {
         var d = store.data
         d.name = firstName
-        d.reason = reason
-        d.level = level
         d.theme = theme
-        d.playsWith = playsWith
-        d.minutes = Int(minutes) ?? 10
         d.depth = depth
         d.firstChapter = match.chapter
         d.onboarded = true

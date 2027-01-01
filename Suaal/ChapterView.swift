@@ -8,6 +8,7 @@ struct ChapterView: View {
     private enum Stage: Equatable {
         case page
         case reading(Int)
+        case whole                  // every chapter in one go, with no questions
         case asking(Int, Int)       // chapter, then which of its questions
         case lessons
         case lit
@@ -36,12 +37,18 @@ struct ChapterView: View {
         ZStack {
             switch stage {
             case .page:
-                StoryPage(chapter: chapter, onClose: { dismiss() }, onTell: { telling = true }, onLight: { stage = .lessons }) { index, listen in
+                StoryPage(chapter: chapter, onClose: { dismiss() }, onTell: { telling = true }, onLight: { stage = .lessons }, onWhole: { stage = .whole }) { index, listen in
                     listening = listen
                     read(index)
                 }
             case .reading(let index):
                 reader(index).id(number)
+            case .whole:
+                ReaderView(
+                    chapter: chapter, part: StoryPart(title: "The whole story", paras: parts.flatMap(\.paras)),
+                    line: chapter.title, shortLine: chapter.title, startAt: 0, listen: true,
+                    action: "Done", onClose: { stage = .page }, sleeps: true
+                ) { _ in stage = .page }
             case .asking(let index, let which):
                 ask(index, which).id("\(index)-\(which)")
             case .lessons:
@@ -171,6 +178,7 @@ struct StoryPage: View {
     let onClose: () -> Void
     let onTell: () -> Void
     let onLight: () -> Void
+    let onWhole: () -> Void
     let onOpen: (Int, Bool) -> Void
     @Environment(Store.self) private var store
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -202,25 +210,16 @@ struct StoryPage: View {
                     Text("Short version").tag(true)
                 }
                 .pickerStyle(.segmented)
+                if parts.count > 1 {
+                    more("Hear the whole story", "\(spokenLength(Narrator.length(of: parts.flatMap(\.paras)))), plays with the screen off", onWhole)
+                }
                 VStack(spacing: 0) {
                     ForEach(Array(parts.enumerated()), id: \.offset) { index, part in
                         row(index, part, read: store.isRead(index, of: chapter), now: index == next && !complete && !store.isReadyToLight(chapter))
                     }
                 }
                 if done && !store.isShort {
-                    Button(action: onTell) {
-                        HStack {
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(verbatim: "Tell it to someone").font(.system(.body, weight: .semibold))
-                                Text(verbatim: "We'll help you remember").font(.system(.subheadline)).opacity(0.9)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").iconSize(.body)
-                        }
-                        .padding(Space.md)
-                        .background(Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    }
-                    .buttonStyle(PressStyle())
+                    more("Tell it to someone", "We'll help you remember", onTell)
                 }
                 if done, let dua = chapter.dua { DuaCard(dua: dua) }
             }
@@ -244,6 +243,23 @@ struct StoryPage: View {
         .foregroundStyle(Lamp.cream)
         .background(world.wall.ignoresSafeArea())
         .preferredColorScheme(.dark)
+    }
+
+    private func more(_ title: String, _ detail: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(verbatim: title).font(.system(.body, weight: .semibold))
+                    Text(verbatim: detail).font(.system(.subheadline)).opacity(0.9)
+                }
+                .multilineTextAlignment(.leading)
+                Spacer()
+                Image(systemName: "chevron.right").iconSize(.body)
+            }
+            .padding(Space.md)
+            .background(Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(PressStyle())
     }
 
     private var listenLabel: String {

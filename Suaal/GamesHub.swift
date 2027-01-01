@@ -17,7 +17,7 @@ enum Game: String, CaseIterable, Identifiable {
 
     var line: String {
         switch self {
-        case .imposter: return "Find who has a different name"
+        case .imposter: return "Find who has a different word"
         case .headsUp: return "Friends give you clues"
         case .charades: return "Act it or draw it"
         case .guessWho: return "Find the Companion"
@@ -38,7 +38,7 @@ enum Game: String, CaseIterable, Identifiable {
     /// One short line for each scene of the film.
     var steps: [String] {
         switch self {
-        case .imposter: return ["Everyone gets the same name.", "One person's is different.", "Give a clue about yours.", "Vote for the odd one out."]
+        case .imposter: return ["Everyone gets the same word.", "One person's is different.", "Give a clue about yours.", "Vote for the odd one out."]
         case .headsUp: return ["Phone on your forehead.", "Friends give you clues.", "Got it? Tilt down.", "Stuck? Tilt up."]
         case .charades: return ["Only you see the word.", "Act it, without a sound.", "Or draw it.", "Your team guesses in time."]
         case .guessWho: return ["We pick a Companion.", "You ask yes or no.", "Names fade away.", "Guess who's left."]

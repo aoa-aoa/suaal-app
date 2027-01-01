@@ -24,7 +24,7 @@ struct HomeView: View {
     private var done: Bool { store.isDone(chapter) }
     private var locked: Bool { !store.canOpen(chapter) }
     /// Going back over missed questions is part of the full version.
-    private var goesOver: Bool { !store.isFree && !store.data.toRevisit.isEmpty }
+    private var goesOver: Bool { !store.isFree && !store.toGoOver.isEmpty }
     private var isNew: Bool { store.data.done.isEmpty && store.data.partsRead.isEmpty && (store.data.places ?? [:]).isEmpty }
 
     var body: some View {
@@ -209,7 +209,7 @@ struct HomeView: View {
         VStack(spacing: 0) {
             WallRow(title: "Question of the day", detail: store.dailyPick != nil ? "Answered" : (isNew ? "Try it" : "Not answered")) { showDaily = true }
             if goesOver {
-                WallRow(title: "Questions to go over", detail: "\(store.data.toRevisit.count)") { showRevisit = true }
+                WallRow(title: "Questions to go over", detail: "\(store.toGoOver.count)") { showRevisit = true }
             }
         }
     }

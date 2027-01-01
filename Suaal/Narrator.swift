@@ -1,4 +1,5 @@
 import AVFoundation
+import MediaPlayer
 import SwiftUI
 
 /// Plays a chapter's recordings one after another as if they were a single
@@ -23,7 +24,12 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
     private(set) var total: Double = 0
     private(set) var ended = false
 
-    var rate: Double = 1 { didSet { player?.rate = Float(rate) } }
+    var rate: Double = 1 {
+        didSet {
+            player?.rate = Float(rate)
+            updateCard()
+        }
+    }
 
     /// Anything has been played, so there's a place to go back to.
     var started: Bool { playing || time > 0.5 }
@@ -77,6 +83,51 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
         return seconds
     }
 
+    // MARK: The lock screen
+
+    /// What the lock screen shows. Without one, the audio stops when they
+    /// leave the app.
+    @ObservationIgnored private var card: [String: Any]?
+    @ObservationIgnored private var commands: [(MPRemoteCommand, Any)] = []
+
+    func showOnLockScreen(_ title: String, detail: String, art: String?) {
+        var card: [String: Any] = [MPMediaItemPropertyTitle: title, MPMediaItemPropertyArtist: detail]
+        if let image = art.flatMap({ UIImage(named: $0) }) {
+            card[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: image.size) { _ in image }
+        }
+        self.card = card
+    }
+
+    private func updateCard() {
+        guard Self.speaking === self, var card else { return }
+        card[MPMediaItemPropertyPlaybackDuration] = total
+        card[MPNowPlayingInfoPropertyElapsedPlaybackTime] = time
+        card[MPNowPlayingInfoPropertyPlaybackRate] = playing ? rate : 0
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = card
+    }
+
+    private func listenForCommands() {
+        guard card != nil, commands.isEmpty else { return }
+        let center = MPRemoteCommandCenter.shared()
+        func on(_ command: MPRemoteCommand, _ action: @escaping (Narrator, MPRemoteCommandEvent) -> Void) {
+            commands.append((command, command.addTarget { [weak self] event in
+                guard let self else { return .commandFailed }
+                action(self, event)
+                return .success
+            }))
+        }
+        center.skipBackwardCommand.preferredIntervals = [10]
+        center.skipForwardCommand.preferredIntervals = [10]
+        on(center.playCommand) { me, _ in me.play() }
+        on(center.pauseCommand) { me, _ in me.pause() }
+        on(center.togglePlayPauseCommand) { me, _ in me.toggle() }
+        on(center.skipBackwardCommand) { me, _ in me.skip(-10) }
+        on(center.skipForwardCommand) { me, _ in me.skip(10) }
+        on(center.changePlaybackPositionCommand) { me, event in
+            if let to = (event as? MPChangePlaybackPositionCommandEvent)?.positionTime { me.seek(to: to) }
+        }
+    }
+
     // MARK: Controls
 
     /// Gets a chapter ready without playing it.
@@ -102,6 +153,7 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
             playing = true
         }
         if playing { tick() }
+        updateCard()
     }
 
     func pause() {
@@ -111,6 +163,7 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
         playing = false
         ticker?.invalidate()
         updateTime()
+        updateCard()
     }
 
     /// When a paragraph begins, in seconds into the chapter.
@@ -129,11 +182,13 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
         current = starts.lastIndex { $0 <= target } ?? 0
         ended = false
         open(current, at: target - starts[current])
-        if was { play() }
+        if was { play() } else { updateCard() }
     }
 
     func stop() {
         halt()
+        commands.forEach { $0.0.removeTarget($0.1) }
+        commands = []
         watches.forEach(NotificationCenter.default.removeObserver)
         watches = []
         release()
@@ -202,16 +257,18 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
         try? AVAudioSession.sharedInstance().setActive(true)
         if watches.isEmpty { watch() }
+        listenForCommands()
     }
 
     /// Lets music or a podcast they had on carry on.
     private func release() {
         guard Self.speaking === self else { return }
         Self.speaking = nil
+        if card != nil { MPNowPlayingInfoCenter.default().nowPlayingInfo = nil }
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
-    /// Pauses for calls, Siri, headphones coming out and leaving the app, so
+    /// Pauses for calls, Siri and headphones coming out, so
     /// the button always says what is really happening.
     private func watch() {
         let center = NotificationCenter.default
@@ -225,7 +282,7 @@ final class Narrator: NSObject, AVAudioPlayerDelegate, AVSpeechSynthesizerDelega
                 if raw == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue { self?.pause() }
             },
             center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
-                self?.pause()
+                if self?.card == nil { self?.pause() }
             },
         ]
     }

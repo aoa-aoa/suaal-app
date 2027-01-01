@@ -38,11 +38,7 @@ struct Reminder: Codable, Hashable {
 struct SaveData: Codable {
     var onboarded = false
     var name = ""
-    var reason = ""
-    var level = ""
     var theme = ""
-    var playsWith = "family"
-    var minutes = 10
     var depth = 1                       // 0 short, 1 full, 2 full with every source open
     var firstChapter = ""
     var reminder = Reminder()
@@ -52,8 +48,6 @@ struct SaveData: Codable {
     var told: [String] = []             // stories they have told someone
     var done: [String] = []             // finished chapter ids
     var points = 0
-    var streak = 0
-    var lastActive = ""
     var dailyDay = ""
     var dailyPick: Int? = nil
     var toRevisit: [String] = []        // question ids answered wrong
@@ -69,6 +63,10 @@ struct SaveData: Codable {
     var darkPage: Bool? = nil           // reading in the dark
     var textStep: Int? = nil            // reading size, 0 is normal
     var speed: Double? = nil            // how fast the voice reads
+    var gotBack: [String: String]? = nil    // missed questions since answered right, and the day
+    var familyStories: [String]? = nil  // stories heard on a Family Night, the latest last
+    var players: [String]? = nil        // who played Imposter last
+    var myWords: [String]? = nil        // their own words for Heads Up
 }
 
 /// Where they stopped in a story.
@@ -111,7 +109,7 @@ final class Store {
         }
     }
 
-    // MARK: Days and streaks
+    // MARK: Days and points
 
     static func dayKey(_ date: Date = Date()) -> String {
         let f = DateFormatter()
@@ -126,21 +124,7 @@ final class Store {
         return Self.dayKey()
     }
 
-    var streak: Int {
-        let yesterday = Self.dayKey(Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date())
-        return (data.lastActive == today || data.lastActive == yesterday) ? data.streak : 0
-    }
-
-    /// Reading, playing or answering all keep the streak going.
-    func earn(_ points: Int) {
-        var d = data
-        if d.lastActive != today {
-            d.streak = streak + 1
-            d.lastActive = today
-        }
-        d.points += points
-        data = d
-    }
+    func earn(_ points: Int) { data.points += points }
 
     // MARK: Free and full
 
@@ -247,16 +231,48 @@ final class Store {
     }
 
     func told(_ chapter: Chapter) {
-        if !data.told.contains(chapter.id) { data.told.append(chapter.id) }
+        guard !data.told.contains(chapter.id) else { return }
+        data.told.append(chapter.id)
         earn(10)
     }
 
+    /// A missed question goes once it's been answered right on two different
+    /// days, so it's remembered and not just repeated.
     func record(_ question: Question, correct: Bool) {
-        if correct {
-            data.toRevisit.removeAll { $0 == question.id }
-        } else if !data.toRevisit.contains(question.id) {
-            data.toRevisit.append(question.id)
+        var d = data
+        var gotBack = d.gotBack ?? [:]
+        if !correct {
+            if !d.toRevisit.contains(question.id) { d.toRevisit.append(question.id) }
+            gotBack[question.id] = nil
+        } else if d.toRevisit.contains(question.id) {
+            if let day = gotBack[question.id], day != today {
+                d.toRevisit.removeAll { $0 == question.id }
+                gotBack[question.id] = nil
+            } else {
+                gotBack[question.id] = today
+            }
         }
+        d.gotBack = gotBack
+        data = d
+    }
+
+    /// The missed questions to ask today.
+    var toGoOver: [Question] {
+        data.toRevisit.filter { data.gotBack?[$0] != today }.compactMap(Library.question)
+    }
+
+    // MARK: Family Night
+
+    /// The next story in the path they haven't heard together. Once they've
+    /// heard them all, the one from longest ago.
+    var familyStory: Chapter {
+        let heard = data.familyStories ?? []
+        let open = Library.chapters.filter(canOpen)
+        return open.first { !heard.contains($0.id) } ?? heard.compactMap(Library.chapter).first(where: canOpen) ?? Library.chapters[0]
+    }
+
+    func heardTogether(_ chapter: Chapter) {
+        data.familyStories = (data.familyStories ?? []).filter { $0 != chapter.id } + [chapter.id]
     }
 
     // MARK: Question of the day
@@ -289,7 +305,7 @@ final class Store {
         earn(pick == q.answer ? 10 : 3)
     }
 
-    // MARK: Charades words
+    // MARK: Game words
 
     /// The words in a random order, with any not played yet first.
     func wordDeck(_ words: [String]) -> [String] {
@@ -337,8 +353,8 @@ final class Store {
         center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
             guard granted else { return }
             let content = UNMutableNotificationContent()
-            content.title = "Your story is waiting"
-            content.body = "A few minutes with Suaal keeps your streak going."
+            content.title = "A story when you’re ready"
+            content.body = "A few minutes with Suaal."
             content.sound = .default
             let days: [Int?] = reminder.often == .daily ? [nil] : reminder.days.map { Optional($0) }
             for day in days {

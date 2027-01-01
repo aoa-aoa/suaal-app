@@ -64,6 +64,15 @@ struct Question: Codable, Identifiable, Hashable {
         let unit = Library.units.first { unit in unit.chapters.contains { $0.id == chapter } }
         return (about ?? unit?.title ?? "Suaal").uppercased()
     }
+
+    /// The same question with its answers in another order.
+    func mixed() -> Question {
+        let order = Array(options.indices).shuffled()
+        return Question(
+            id: id, chapter: chapter, stars: stars, text: text, options: order.map { options[$0] },
+            answer: order.firstIndex(of: answer) ?? answer, why: why, source: source, about: about
+        )
+    }
 }
 
 /// Something a person might need today, and the stories that speak to it.

@@ -42,7 +42,10 @@ struct FamilyNightView: View {
                     chapter: chapter, part: StoryPart(title: chapter.subtitle, paras: chapter.short),
                     line: "\(chapter.title), for Family Night", shortLine: chapter.title, startAt: 0, listen: true,
                     action: "On to the questions", onClose: { stage = .welcome }
-                ) { _ in stage = .questions }
+                ) { _ in
+                    store.heardTogether(chapter)
+                    stage = .questions
+                }
             } else {
                 Page(title: "Family Night", camp: true) {
                     switch stage {
@@ -64,7 +67,7 @@ struct FamilyNightView: View {
             showing = false
             if turn == .look { turn = .choose }
         }
-        .onAppear { chapter = store.nextChapter ?? Library.chapters[0] }
+        .onAppear { chapter = store.familyStory }
     }
 
     // MARK: Pages
@@ -93,7 +96,9 @@ struct FamilyNightView: View {
                 ForEach(Library.units) { unit in
                     Menu(unit.title) {
                         ForEach(unit.chapters) { item in
-                            Button(item.title) { chapter = item }
+                            Button { chapter = item } label: {
+                                if store.data.familyStories?.contains(item.id) ?? false { Label("\(item.title), heard", systemImage: "checkmark") } else { Text(verbatim: item.title) }
+                            }
                         }
                     }
                 }

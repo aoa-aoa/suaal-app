@@ -402,7 +402,7 @@ struct DailyView: View {
     }
 }
 
-/// The questions they missed, one at a time.
+/// The questions they missed, one at a time, with the answers in a new order.
 struct RevisitView: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -410,7 +410,7 @@ struct RevisitView: View {
     @State private var index = 0
 
     var body: some View {
-        let queue = queue ?? store.data.toRevisit.compactMap(Library.question)
+        let queue = queue ?? []
         ZStack {
             if index < queue.count {
                 QuestionPage(
@@ -423,11 +423,11 @@ struct RevisitView: View {
                 .id(index)
             } else {
                 Page(title: "Questions to go over") {
-                    Txt("Nothing to go over right now. Any question you miss will wait for you here.", .body, color: Palette.muted)
+                    Txt("Nothing to go over right now. Any question you miss will wait for you here, until you’ve got it right on two different days.", .body, color: Palette.muted)
                 } footer: { AppButton("Done") { dismiss() } }
             }
         }
-        .onAppear { self.queue = queue }
+        .onAppear { if self.queue == nil { self.queue = store.toGoOver.map { $0.mixed() } } }
         .preferredColorScheme(.light)
     }
 }

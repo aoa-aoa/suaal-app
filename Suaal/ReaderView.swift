@@ -13,6 +13,7 @@ struct ReaderView: View {
     let onClose: () -> Void
     var onChapters: (() -> Void)? = nil
     var onStop: (Double) -> Void = { _ in }
+    var sleeps = false              // lets the screen turn off while it plays
     let onAction: (Bool) -> Void    // whether they were listening
 
     @Environment(Store.self) private var store
@@ -104,6 +105,7 @@ struct ReaderView: View {
             .onAppear {
                 narrator.rate = store.data.speed ?? 1
                 narrator.load(part.paras, at: startAt)
+                narrator.showOnLockScreen(chapter.title, detail: part.title, art: Painting.name(for: chapter, lit: true))
                 if listen {
                     expanded = !big
                     narrator.play()
@@ -114,7 +116,7 @@ struct ReaderView: View {
         }
         .foregroundStyle(paper.ink)
         .background(paper.page.ignoresSafeArea())
-        .keepsAwake(narrator.playing)
+        .keepsAwake(narrator.playing && !sleeps)
         .onChange(of: phase) { _, now in if now != .active { onStop(stopping) } }
         .onDisappear {
             onStop(stopping)
